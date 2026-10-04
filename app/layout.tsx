@@ -42,6 +42,7 @@ export const metadata: Metadata = {
       "Appliance, TV, audio & commercial microwave repair in Lincoln, NE. BBB A+ accredited. Serving Nebraska since 1947.",
   },
   robots: { index: true, follow: true },
+  verification: { google: "p2oFIaNV71-MGplPAWMYmRuQvp8VqQCt_P0Z49oa9oM" },
 };
 
 function localBusinessJsonLd() {
