@@ -1,0 +1,121 @@
+.hero {
+  background: var(--gradient-hero);
+  color: var(--color-text);
+}
+
+.heroInner {
+  max-width: 46rem;
+  padding-block: clamp(var(--sp-12), 6vw, var(--sp-20));
+}
+
+.title {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-weight: var(--fw-black);
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  margin-bottom: var(--sp-5);
+  color: var(--color-text);
+}
+
+.lede {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-base);
+  color: var(--color-text-muted);
+  max-width: 40rem;
+}
+
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-8);
+}
+
+.jumpLink {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+  padding: var(--sp-2) var(--sp-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-raised);
+  transition: border-color var(--action-duration) var(--action-ease);
+}
+
+.jumpLink:hover {
+  border-color: var(--color-accent);
+}
+
+.group {
+  background: var(--color-bg);
+}
+
+.group:nth-of-type(even) {
+  background: var(--color-surface);
+}
+
+.h2 {
+  font-size: var(--fs-3xl);
+  color: var(--color-text);
+  margin-bottom: var(--sp-8);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-6);
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-6) var(--sp-8);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--card-radius);
+  scroll-margin-top: var(--sp-24);
+}
+
+.q {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  color: var(--color-text);
+}
+
+.a,
+.try {
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+  color: var(--color-text);
+}
+
+.notNormal {
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+  color: var(--color-text);
+  padding-left: var(--sp-4);
+  border-left: 3px solid var(--color-accent);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: auto;
+  padding-top: var(--sp-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-text);
+}
+
+.more:hover {
+  text-decoration: underline;
+}

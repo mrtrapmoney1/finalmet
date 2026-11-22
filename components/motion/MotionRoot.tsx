@@ -36,8 +36,12 @@ export function MotionRoot() {
           if (entry.isIntersecting) reveal(entry.target);
         });
       },
-      // Pre-trigger 120px before entry so fast scrollers never see blank content.
-      { rootMargin: "0px 0px 120px 0px", threshold: 0 },
+      // Pre-trigger well before entry so fast scrollers never see blank content.
+      // 120px wasn't enough — a single fast wheel/trackpad flick can move the
+      // viewport 500-1000px+ between paints, outrunning a small buffer and
+      // landing a section in view before its reveal transition has even
+      // started. This margin is sized to outrun that, not just a slow scroll.
+      { rootMargin: "0px 0px 600px 0px", threshold: 0 },
     );
 
     els.forEach((el) => {
@@ -56,8 +60,8 @@ export function MotionRoot() {
     const update = () => {
       const doc = document.documentElement;
       const max = doc.scrollHeight - doc.clientHeight;
-      const pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
-      bar.style.setProperty("--progress", `${pct}%`);
+      const fraction = max > 0 ? doc.scrollTop / max : 0;
+      bar.style.setProperty("--progress", `${fraction}`);
       ticking = false;
     };
     const onScroll = () => {

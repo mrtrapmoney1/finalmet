@@ -4,19 +4,28 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MotionRoot } from "@/components/motion/MotionRoot";
 import { Analytics } from "@/components/Analytics";
+import { ConversionEvents } from "@/components/ConversionEvents";
 import { BUSINESS } from "@/lib/business";
+import { jsonLdScript } from "@/lib/schema";
 import { SERVED_CITIES, SERVED_COUNTIES } from "@/lib/service-area";
+import { assertContentRules } from "@/lib/content-rules";
+
+// Fails the build if any content rule in CLAUDE.md is broken. Runs once per
+// server process; the layout is a server module, so this never ships to the client.
+assertContentRules();
 
 export const metadata: Metadata = {
   metadataBase: new URL(BUSINESS.url),
   title: {
-    // Kept ≤60 chars so Google doesn't truncate it (was 63) while retaining
-    // brand + primary keyword + locale.
-    default: `${BUSINESS.name} | Authorized Repair, Lincoln NE`,
+    // Kept ≤60 chars so Google doesn't truncate it. Leads with the query the
+    // homepage already shows for ("appliance repair lincoln ne": ~120
+    // impressions, positions 1-9, zero clicks in Search Console, 2026-10-10),
+    // which the old "Authorized Repair" title never said.
+    default: `Appliance & TV Repair in Lincoln, NE | ${BUSINESS.name}`,
     template: `%s | ${BUSINESS.name}`,
   },
   description:
-    "Factory-authorized appliance, TV, audio, and commercial microwave repair in Lincoln, NE. BBB A+ accredited. Serving Nebraska since 1947. Call (402) 466-9090.",
+    `Factory-authorized appliance, TV, audio, and commercial microwave repair in Lincoln, NE. BBB A+ accredited. Serving Nebraska since ${BUSINESS.founded}. Call ${BUSINESS.phone}.`,
   keywords: [
     "appliance repair Lincoln NE",
     "TV repair Lincoln Nebraska",
@@ -55,9 +64,9 @@ function localBusinessJsonLd() {
     description:
       "Factory-authorized appliance, TV, audio, and commercial microwave repair in Lincoln, NE. Serving Nebraska since 1947.",
     url: BUSINESS.url,
-    telephone: "+1-402-466-9090",
-    faxNumber: "+1-402-466-2757",
-    foundingDate: "1947",
+    telephone: BUSINESS.phoneIntl,
+    faxNumber: BUSINESS.faxIntl,
+    foundingDate: String(BUSINESS.founded),
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",
@@ -102,9 +111,9 @@ function localBusinessJsonLd() {
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "08:30",
-        closes: "18:00",
+        dayOfWeek: BUSINESS.openingHours.days,
+        opens: BUSINESS.openingHours.opens,
+        closes: BUSINESS.openingHours.closes,
       },
     ],
     sameAs: [BUSINESS.social.facebook, BUSINESS.social.instagram, BUSINESS.social.bbb],
@@ -120,8 +129,8 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="geo.region" content="US-NE" />
-        <meta name="geo.placename" content="Lincoln, Nebraska" />
-        <meta name="geo.position" content="40.8241127;-96.6336259" />
+        <meta name="geo.placename" content={`${BUSINESS.city}, Nebraska`} />
+        <meta name="geo.position" content={`${BUSINESS.geo.lat};${BUSINESS.geo.lng}`} />
         {/* Set the JS flag + restore the saved theme before paint (no flash). */}
         <script
           dangerouslySetInnerHTML={{
@@ -129,12 +138,7 @@ export default function RootLayout({
               "(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t='light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}document.documentElement.classList.add('js');})()",
           }}
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(localBusinessJsonLd()),
-          }}
-        />
+        <script {...jsonLdScript(localBusinessJsonLd())} />
       </head>
       <body>
         <div id="reading-progress" className="reading-progress" aria-hidden="true" />
@@ -146,6 +150,7 @@ export default function RootLayout({
         <Footer />
         <MotionRoot />
         <Analytics />
+        <ConversionEvents />
       </body>
     </html>
   );

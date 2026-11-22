@@ -1,0 +1,273 @@
+.wrap {
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+}
+
+.label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  margin-bottom: var(--sp-3);
+}
+
+.input {
+  width: 100%;
+  min-height: 3.5rem;
+  padding: var(--sp-4) var(--sp-5);
+  font: inherit;
+  font-size: var(--fs-lg);
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  transition: border-color var(--action-duration) var(--action-ease),
+    box-shadow var(--action-duration) var(--action-ease);
+}
+
+.input::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 22%, transparent);
+}
+
+/* ---- Suggestions ---- */
+.results {
+  margin-top: var(--sp-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+.result + .result {
+  border-top: 1px solid var(--color-border);
+}
+
+.resultBtn {
+  display: block;
+  width: 100%;
+  text-align: start;
+  padding: var(--sp-3) var(--sp-4);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--action-duration) var(--action-ease);
+}
+
+.resultBtn[data-active="true"],
+.resultBtn:hover {
+  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+  color: var(--color-accent-text);
+}
+
+.miss {
+  margin-top: var(--sp-4);
+  font-size: var(--fs-base);
+  color: var(--color-text-muted);
+  line-height: var(--lh-base);
+}
+
+.missLink {
+  color: var(--color-accent-text);
+  font-weight: var(--fw-bold);
+}
+
+/* ---- The answer: three facts, then a phone number ---- */
+.answer {
+  margin-top: var(--sp-5);
+  padding: var(--sp-6);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--card-radius);
+  background: var(--gradient-card);
+}
+
+.answerHead {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  margin-bottom: var(--sp-5);
+}
+
+.answerIcon {
+  flex-shrink: 0;
+  color: var(--color-success);
+}
+
+.answerIconWeak {
+  flex-shrink: 0;
+  color: var(--color-text-subtle);
+}
+
+.answerHeadWeak {
+  margin-bottom: var(--sp-2);
+}
+
+.answerHint {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  line-height: var(--lh-base);
+  margin-bottom: var(--sp-5);
+}
+
+/* The diagnostic insight — leads the card, ahead of cost/logistics, styled
+   with more weight than a footnote so it reads as "we know this equipment,"
+   not an afterthought under a price and a phone number. */
+.diagnosis {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin-top: var(--sp-5);
+  padding: var(--sp-4) var(--sp-5);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+}
+
+.diagnosisLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent-text);
+}
+
+.diagnosisText {
+  font-size: var(--fs-base);
+  color: var(--color-text);
+  line-height: var(--lh-base);
+}
+
+.facts {
+  display: grid;
+  gap: var(--sp-4);
+  margin-top: var(--sp-5);
+  padding-bottom: var(--sp-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.factLabel {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  margin-bottom: var(--sp-1);
+}
+
+.factValue {
+  font-size: var(--fs-base);
+  color: var(--color-text);
+  line-height: var(--lh-base);
+}
+
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-4);
+  margin-top: var(--sp-6);
+}
+
+.call {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--tap-min);
+  padding: 0 var(--sp-6);
+  border-radius: var(--radius-full);
+  background: var(--gradient-accent);
+  color: var(--color-on-accent);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.02em;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-text);
+}
+
+.more:hover {
+  text-decoration: underline;
+}
+
+/* ---- Server-rendered index: the no-JS, crawlable half ---- */
+.index {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-8);
+}
+
+.indexTitle {
+  font-size: var(--fs-lg);
+  color: var(--color-text);
+  margin-bottom: var(--sp-1);
+}
+
+.indexMeta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent-text);
+  margin-bottom: var(--sp-4);
+}
+
+.indexList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--sp-4);
+}
+
+.indexItem {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-base);
+}
+
+.indexLink {
+  color: var(--color-text-muted);
+  transition: color var(--action-duration) var(--action-ease);
+}
+
+.indexLink:hover,
+.indexLink:focus-visible {
+  color: var(--color-accent-text);
+}
+
+@media (min-width: 760px) {
+  .facts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .index {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-10) var(--sp-12);
+  }
+}
+
+@media (min-width: 1100px) {
+  .index {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

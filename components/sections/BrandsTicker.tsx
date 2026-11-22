@@ -55,23 +55,32 @@ export function BrandsTicker({ brands }: { brands: string[] }) {
       dragging = false;
       delete el.dataset.dragging;
     };
+    const onLeave = () => {
+      resume();
+      onUp();
+    };
 
     el.addEventListener("pointerenter", pause);
-    el.addEventListener("pointerleave", () => { resume(); onUp(); });
+    el.addEventListener("pointerleave", onLeave);
     el.addEventListener("focusin", pause);
     el.addEventListener("focusout", resume);
     el.addEventListener("pointerdown", onDown);
     el.addEventListener("pointermove", onMove);
     el.addEventListener("pointerup", onUp);
+    // A touch scroll or OS gesture can steal the pointer mid-drag; without this
+    // the ticker would stay frozen in its dragging state.
+    el.addEventListener("pointercancel", onUp);
 
     return () => {
       cancelAnimationFrame(raf);
       el.removeEventListener("pointerenter", pause);
+      el.removeEventListener("pointerleave", onLeave);
       el.removeEventListener("focusin", pause);
       el.removeEventListener("focusout", resume);
       el.removeEventListener("pointerdown", onDown);
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerup", onUp);
+      el.removeEventListener("pointercancel", onUp);
     };
   }, [reduced]);
 

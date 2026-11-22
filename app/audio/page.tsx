@@ -2,9 +2,9 @@ import { ServiceDetail } from "@/components/ServiceDetail";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Audio Equipment Repair — Lincoln, NE",
+  title: "Audio Equipment Repair, Lincoln, NE",
   description:
-    "Our deepest specialty: receiver, amplifier and turntable repair — RIAA phono preamps, ESR checks, VTA and azimuth alignment. Drop-off; typically 1–3 months.",
+    "Our deepest specialty: receiver, amplifier and turntable repair. RIAA phono preamps, ESR checks, VTA and azimuth alignment. Drop-off; typically 1–3 months.",
   path: "/audio",
 });
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SERVICES } from "@/lib/business";
+import { SERVICES, deliveryLabel } from "@/lib/business";
 import { pageMeta } from "@/lib/seo";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Figure } from "@/components/ui/Figure";
@@ -11,7 +11,7 @@ const PHOTO_BY_SLUG: Record<string, ImageName> = {
   appliance: "washer",
   tv: "tv-living",
   commercial: "kitchen",
-  audio: "speaker",
+  audio: "bookshelf-speakers",
 };
 
 export const metadata = pageMeta({
@@ -42,9 +42,7 @@ export default function ServicesPage() {
             manufacturer parts. In-home for appliances; shop drop-off for TVs, audio
             and commercial microwaves.
           </p>
-          <p className={styles.headMeta}>
-            // 4 specialties · 50+ authorized brands · OEM parts only
-          </p>
+          <p className={styles.headMeta}>4 specialties, 13+ authorized brands, OEM parts only</p>
         </div>
       </section>
 
@@ -58,7 +56,7 @@ export default function ServicesPage() {
                 </span>
                 <div>
                   <p className={styles.delivery}>
-                    {s.delivery === "in-home" ? "In-home service" : "Shop drop-off"}
+                    {deliveryLabel(s)}
                     {" · "}
                     {s.audience}
                   </p>
@@ -100,7 +98,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <CTA />
+      <CTA photo="commercial-kitchen" />
     </>
   );
 }

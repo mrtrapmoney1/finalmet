@@ -17,6 +17,20 @@
   margin-top: var(--sp-8);
 }
 
+/* audit §4e — the four specialties, indexed beside the answers. */
+.asideServices {
+  margin-top: var(--sp-8);
+}
+
+.asideServicesLabel {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: var(--sp-3);
+}
+
 .title {
   font-size: clamp(2.75rem, 6vw, 4.75rem);
   color: var(--color-text);
@@ -153,4 +167,31 @@
     position: sticky;
     top: 5.5rem;
   }
+}
+
+/* Glossary pointer — sits under the service index in the aside. */
+.asideGlossary {
+  margin-top: var(--sp-6);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  line-height: var(--lh-base);
+}
+
+.asideGlossaryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--color-accent);
+}
+
+.asideGlossaryLink svg {
+  transition: transform var(--dur-fast) var(--ease-out-expo);
+}
+
+.asideGlossaryLink:hover svg {
+  transform: translateX(3px);
 }

@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Commercial Microwave Repair, Lincoln",
   description:
-    "Authorized commercial microwave repair for restaurants and food service — Amana, Sharp, Panasonic and Menumaster. Built for busy kitchens.",
+    "Authorized commercial microwave repair for restaurants and food service: Menumaster, Amana Commercial (ACP), Sharp and Panasonic. Built for busy kitchens.",
   path: "/commercial",
 });
 

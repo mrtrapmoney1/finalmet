@@ -1,0 +1,180 @@
+/* Hero — same shape as /home-warranty's, so the two informational pages read as a set. */
+.hero {
+  background: var(--gradient-hero);
+  color: var(--color-text);
+}
+
+.heroInner {
+  max-width: 48rem;
+  padding-block: clamp(var(--sp-16), 8vw, var(--sp-32));
+}
+
+.heroEyebrow {
+  color: var(--color-text-muted);
+  margin-bottom: var(--sp-5);
+}
+
+.heroTitle {
+  font-size: var(--fs-display);
+  font-weight: var(--fw-black);
+  letter-spacing: -0.03em;
+  margin-bottom: var(--sp-5);
+  color: var(--color-text);
+}
+
+.heroSub {
+  font-size: var(--fs-lg);
+  color: var(--color-text-muted);
+  line-height: var(--lh-base);
+  margin-bottom: var(--sp-8);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+}
+
+.heroMeta {
+  margin-top: var(--sp-10);
+  padding-top: var(--sp-6);
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  letter-spacing: -0.01em;
+  color: var(--color-text-muted);
+}
+
+/* Shared section heads */
+.groupHead {
+  max-width: 44rem;
+  margin-bottom: var(--sp-10);
+}
+
+.h2 {
+  font-size: var(--fs-3xl);
+  color: var(--color-text);
+  margin-bottom: var(--sp-4);
+}
+
+.lede {
+  font-size: var(--fs-lg);
+  color: var(--color-text-muted);
+  line-height: var(--lh-base);
+}
+
+/* Alternate the ground between groups so eight stacked sections don't read as
+   one undifferentiated wall. :nth-of-type is on the section element itself. */
+.group {
+  background: var(--color-bg);
+}
+
+.group:nth-of-type(even) {
+  background: var(--gradient-feature);
+}
+
+/* ---- Definition list ----
+   A real <dl>: this is the one page on the site where the content genuinely is
+   term/definition pairs, so the markup says so. Hairline rows rather than cards,
+   matching components/ServiceLinks.module.css. */
+.list {
+  margin: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.entry {
+  padding-block: var(--sp-6);
+  border-bottom: 1px solid var(--color-border);
+  /* Anchor targets from "See also" land below the sticky header. */
+  scroll-margin-top: 6rem;
+}
+
+.termRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2) var(--sp-4);
+  margin-bottom: var(--sp-3);
+}
+
+.term {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+/* The thesaurus layer: what customers call it when they phone in. */
+.akaWrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2);
+}
+
+.akaLabel,
+.seeAlsoLabel {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.aka {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--color-text);
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.def {
+  margin: 0;
+  max-width: 68ch;
+}
+
+.short {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+  line-height: var(--lh-base);
+}
+
+.body {
+  font-size: var(--fs-base);
+  color: var(--color-text-muted);
+  line-height: var(--lh-base);
+  margin-top: var(--sp-3);
+}
+
+.body a {
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--color-accent);
+}
+
+.seeAlso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2) var(--sp-3);
+  margin-top: var(--sp-4);
+}
+
+.seeAlsoLink {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--color-accent);
+}
+
+.more {
+  background: var(--color-bg);
+}

@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { SERVICES } from "@/lib/business";
+import { SERVICES, deliveryLabel } from "@/lib/business";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Figure } from "@/components/ui/Figure";
 import type { ImageName } from "@/lib/images";
+import { cssVars } from "@/lib/css-vars";
 import styles from "./ServicesGrid.module.css";
 
 const ICON_BY_SLUG: Record<string, IconName> = {
@@ -16,7 +17,7 @@ const PHOTO_BY_SLUG: Record<string, ImageName> = {
   appliance: "washer",
   tv: "tv-living",
   commercial: "kitchen",
-  audio: "speaker",
+  audio: "bookshelf-speakers",
 };
 
 export function ServicesGrid() {
@@ -29,7 +30,7 @@ export function ServicesGrid() {
             Four specialties<span className="dot">.</span> One standard<span className="dot">.</span>
           </h2>
           <p className={styles.lede}>
-            In-home visit or shop drop-off — diagnosed to the root cause and
+            In-home visit or shop drop-off, diagnosed to the root cause and
             repaired with original manufacturer parts.
           </p>
         </div>
@@ -41,7 +42,7 @@ export function ServicesGrid() {
 
         <ul className={styles.grid}>
           {SERVICES.map((s, i) => (
-            <li key={s.slug} className="reveal" style={{ ["--reveal-delay" as string]: `${i * 80}ms` }}>
+            <li key={s.slug} className="reveal" style={cssVars({ "--reveal-delay": `${i * 80}ms` })}>
               <Link href={`/${s.slug}`} className={styles.card}>
                 <span className={styles.media}>
                   <Figure
@@ -58,7 +59,7 @@ export function ServicesGrid() {
                 </span>
                 <span className={styles.body}>
                   <span className={styles.delivery}>
-                    {s.delivery === "in-home" ? "In-home service" : "Shop drop-off"}
+                    {deliveryLabel(s)}
                   </span>
                   <h3 className={styles.cardTitle}>{s.title}</h3>
                   <p className={styles.cardText}>{s.description}</p>

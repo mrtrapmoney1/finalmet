@@ -30,7 +30,7 @@
   background: var(--gradient-accent);
   color: var(--color-on-accent);
   transform: translateX(0);
-  transition: transform var(--dur-base) var(--ease-spring);
+  transition: transform var(--dur-base) var(--ease-out-expo);
 }
 
 /* In night mode the thumb slides to the right */

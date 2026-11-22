@@ -46,6 +46,15 @@
   margin-top: 2px;
 }
 
+/* Legal pages (/terms, /privacy-policy) only — CLAUDE.md reserves the serif family for
+   long-form article body. Applied to running body copy (lede + paragraphs/list items),
+   not the bold uppercase display headline or h2 subheads, which stay in the brand sans. */
+.legal .lede,
+.legal .prose p,
+.legal .prose li {
+  font-family: var(--font-serif);
+}
+
 /* ---- Prose blocks ---- */
 .prose {
   margin-top: var(--sp-12);

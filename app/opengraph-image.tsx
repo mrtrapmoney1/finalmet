@@ -3,7 +3,7 @@ import { BUSINESS } from "@/lib/business";
 
 // Dynamic 1200x630 social share image (also used as the Twitter card image).
 // Pure code — no external font or asset needed; matches the brand red on ink.
-export const alt = `${BUSINESS.name} — Factory-Authorized Repair, Lincoln NE`;
+export const alt = `${BUSINESS.name}, Factory-Authorized Repair, Lincoln NE`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

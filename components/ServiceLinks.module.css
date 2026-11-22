@@ -1,0 +1,92 @@
+/* Hairline rows, not cards: every page that uses this list already spends its card
+   budget elsewhere, and another card cluster would read as filler rather than as a
+   way out. See DECISIONS.md 2026-09-12. */
+.list {
+  border-top: 1px solid var(--color-border);
+}
+
+.item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.link {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-4);
+  padding: var(--sp-5) var(--sp-2);
+  text-decoration: none;
+  transition: background var(--action-duration) var(--action-ease);
+}
+
+/* The hover indent is a transform on the text, not animated padding — animating
+   padding-inline-start relayouts the row on every frame. */
+.title {
+  grid-column: 1;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  transition: transform var(--action-duration) var(--action-ease),
+    color var(--action-duration) var(--action-ease);
+}
+
+.tagline {
+  grid-column: 1;
+  font-size: var(--fs-base);
+  color: var(--color-text-muted);
+  line-height: var(--lh-base);
+  transition: transform var(--action-duration) var(--action-ease);
+}
+
+.arrow {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  color: var(--color-text-muted);
+  transition: transform var(--action-duration) var(--action-ease),
+    color var(--action-duration) var(--action-ease);
+}
+
+.link:hover {
+  background: color-mix(in srgb, var(--color-accent) 4%, transparent);
+}
+
+.link:hover .title,
+.link:hover .tagline {
+  transform: translateX(var(--sp-2));
+}
+
+.link:hover .title {
+  color: var(--color-accent-text);
+}
+
+.link:hover .arrow {
+  color: var(--color-accent);
+  transform: translateX(4px);
+}
+
+/* Narrow columns (the /faq aside): no tagline, tighter rows, smaller title. */
+.compact .link {
+  padding: var(--sp-4) var(--sp-1);
+}
+
+.compact .title {
+  font-size: var(--fs-base);
+}
+
+@media (min-width: 760px) {
+  /* Title and tagline sit on one line at width — reads as a service index rather
+     than a stack of two-line blocks. The compact variant stays stacked: it lives
+     in a narrow column where there is no room to split. */
+  .list:not(.compact) .link {
+    grid-template-columns: 18rem 1fr auto;
+  }
+
+  .list:not(.compact) .tagline {
+    grid-column: 2;
+  }
+
+  .list:not(.compact) .arrow {
+    grid-column: 3;
+  }
+}

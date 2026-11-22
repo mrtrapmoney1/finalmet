@@ -5,13 +5,12 @@
   justify-content: center;
   gap: var(--sp-2);
   min-height: var(--tap-min);
-  padding: 0 var(--sp-6);
+  padding: var(--sp-2) var(--sp-6);
   border-radius: var(--radius-full);
   font-weight: var(--fw-bold);
   font-size: var(--fs-sm);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  line-height: 1;
   border: 1.5px solid transparent;
   overflow: hidden;
   isolation: isolate;
@@ -20,7 +19,19 @@
     border-color var(--action-duration) var(--action-ease),
     box-shadow var(--action-duration) var(--action-ease),
     transform var(--dur-fast) var(--action-ease);
-  white-space: nowrap;
+  /* Phones: a long label (e.g. "How warranty service works" at lg) wraps onto
+     balanced lines instead of forcing its column past the viewport. Single-line
+     buttons look the same: min-height still sets their height. */
+  max-width: 100%;
+  text-align: center;
+  text-wrap: balance;
+  line-height: var(--lh-snug);
+}
+
+@media (min-width: 600px) {
+  .btn {
+    white-space: nowrap;
+  }
 }
 
 /* Sweep fill that expands from the left on hover */
@@ -113,17 +124,4 @@
 }
 .ghost::before {
   display: none;
-}
-
-/* On-dark inverts borders to light (works on any dark gradient panel) */
-.onDark.outline {
-  color: var(--color-on-dark);
-  border-color: rgba(255, 255, 255, 0.4);
-}
-.onDark.outline:hover {
-  color: var(--color-on-accent);
-  border-color: transparent;
-}
-.onDark.ghost {
-  color: var(--color-on-dark);
 }

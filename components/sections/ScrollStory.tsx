@@ -4,9 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./ScrollStory.module.css";
 
 interface Panel {
-  eyebrow: string;
+  /** Section label, shown once. Omit on later panels so it doesn't repeat. */
+  eyebrow?: string;
   title: React.ReactNode;
   body: string;
+  /** Short supporting facts — give the pinned stage something to hold. */
+  points?: string[];
 }
 
 interface ScrollStoryProps {
@@ -64,9 +67,25 @@ export function ScrollStory({ panels }: ScrollStoryProps) {
         <div className={`container ${styles.stage}`}>
           {panels.map((p, i) => (
             <div key={i} className={`${styles.panel} ${i === 0 ? styles.first : styles.last}`}>
-              <p className="eyebrow">{p.eyebrow}</p>
+              <p className={styles.step} aria-hidden="true">
+                <span className={styles.stepNum}>{String(i + 1).padStart(2, "0")}</span>
+                <span className={styles.stepRule} />
+                <span className={styles.stepTotal}>
+                  {String(panels.length).padStart(2, "0")}
+                </span>
+              </p>
+              {p.eyebrow && <p className="eyebrow">{p.eyebrow}</p>}
               <h2 className={`${styles.title} display`}>{p.title}</h2>
               <p className={styles.body}>{p.body}</p>
+              {p.points && (
+                <ul className={styles.points}>
+                  {p.points.map((pt) => (
+                    <li key={pt} className={styles.point}>
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
         </div>

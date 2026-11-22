@@ -1,27 +1,41 @@
 import type { MetadataRoute } from "next";
 import { BUSINESS, SERVICES } from "@/lib/business";
+import { SYMPTOMS } from "@/lib/symptoms";
+import { BRANDS, brandAppliancePairs } from "@/lib/brands";
+import { RETAILERS } from "@/lib/retailers";
+import { SERVICE_AREA_PAGES } from "@/lib/service-area";
 
-// Generates /sitemap.xml. Lists indexable canonical pages only — the
-// noindex legal pages (privacy, terms) are intentionally excluded.
+// Generates /sitemap.xml: indexable canonical pages only. The noindex legal
+// pages (privacy, terms) are left out on purpose.
+//
+// No `lastModified`: there is no honest per-page source for it, and build time
+// would claim every page changed on every deploy (same rule as `dateModified`
+// in lib/schema.ts). Google ignores `changeFrequency` and `priority`, so those
+// are omitted too.
+const STATIC_PATHS = [
+  "",
+  "/fix",
+  "/is-this-normal",
+  "/about",
+  "/services",
+  "/home-warranty",
+  "/service-area",
+  "/brands",
+  "/bought-at",
+  "/faq",
+  "/glossary",
+  "/contact",
+] as const;
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = BUSINESS.url;
-  const now = new Date();
-
-  const staticPaths = [
-    "",
-    "/services",
-    "/home-warranty",
-    "/service-area",
-    "/how-it-works",
-    "/faq",
-    "/contact",
+  const paths = [
+    ...STATIC_PATHS,
+    ...SERVICES.map((s) => `/${s.slug}`),
+    ...SYMPTOMS.map((s) => `/fix/${s.slug}`),
+    ...BRANDS.map((b) => `/brands/${b.slug}`),
+    ...brandAppliancePairs().map(({ brand, appliance }) => `/brands/${brand.slug}/${appliance.slug}`),
+    ...SERVICE_AREA_PAGES.map((a) => `/service-area/${a.slug}`),
+    ...RETAILERS.map((r) => `/bought-at/${r.slug}`),
   ];
-  const servicePaths = SERVICES.map((s) => `/${s.slug}`);
-
-  return [...staticPaths, ...servicePaths].map((path) => ({
-    url: `${base}${path}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: path === "" ? 1 : 0.7,
-  }));
+  return paths.map((path) => ({ url: `${BUSINESS.url}${path}` }));
 }

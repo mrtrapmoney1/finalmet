@@ -60,9 +60,11 @@
 .meterFill {
   position: absolute;
   inset: 0 auto 0 0;
-  width: var(--level, 0%);
+  width: 100%;
+  transform: scaleX(var(--level, 0%));
+  transform-origin: left;
   background: var(--gradient-accent);
-  transition: width var(--dur-slow) var(--ease-out-expo);
+  transition: transform var(--dur-slow) var(--ease-out-expo);
 }
 
 .meterTick {

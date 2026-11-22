@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Figure } from "@/components/ui/Figure";
 import type { ImageName } from "@/lib/images";
+import { cssVars } from "@/lib/css-vars";
 import styles from "./DiagnosticSlider.module.css";
 
 /**
@@ -24,7 +25,7 @@ export function DiagnosticSlider({
   const [v, setV] = useState(50);
 
   return (
-    <div className={styles.wrap} style={{ ["--reveal" as string]: `${v}%` }}>
+    <div className={styles.wrap} style={cssVars({ "--reveal": `${v}%` })}>
       <Figure
         name={name}
         alt={label}

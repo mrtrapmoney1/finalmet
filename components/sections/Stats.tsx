@@ -1,5 +1,6 @@
 import { STATS } from "@/lib/business";
 import { CountUp } from "@/components/ui/CountUp";
+import { cssVars } from "@/lib/css-vars";
 import { StatMeter } from "./StatMeter";
 import styles from "./Stats.module.css";
 
@@ -14,13 +15,13 @@ export function Stats() {
           <div
             key={stat.label}
             className={`${styles.item} reveal`}
-            style={{ ["--reveal-delay" as string]: `${i * 70}ms` }}
+            style={cssVars({ "--reveal-delay": `${i * 70}ms` })}
           >
             <p className={styles.value}>
               <CountUp value={stat.value} />
             </p>
             <p className={styles.label}>{stat.label}</p>
-            <StatMeter level={METER_LEVELS[i % METER_LEVELS.length]} />
+            <StatMeter level={METER_LEVELS[i % METER_LEVELS.length]!} />
           </div>
         ))}
       </div>

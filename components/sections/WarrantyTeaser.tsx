@@ -1,23 +1,37 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Figure } from "@/components/ui/Figure";
 import styles from "./WarrantyTeaser.module.css";
 
-const POINTS = [
+/* Situation Picker: a native radio group drives which panel shows via CSS
+   sibling selectors alone, no client JS, no React state. Unselected panels
+   fall back to `display: block` (all stacked, fully visible) the moment the
+   stylesheet doesn't load, which is also the reduced-motion/no-JS shape. */
+const SITUATIONS = [
   {
-    icon: "doc" as const,
-    title: "Parts prices swing by brand & model",
-    body: "A control board on one brand can cost a fraction of the same part on another. A home warranty can help smooth out that surprise.",
-  },
-  {
+    id: "warranty",
     icon: "shield" as const,
-    title: "We work with your warranty",
-    body: "From in-home appliance claims to extended plans like SquareTrade, we handle the paperwork so covered repairs keep moving.",
+    label: "I have a home warranty",
+    body: "Open a claim with your provider (home warranty, extended plan, or Allstate SquareTrade), then ask for Metro TV & Appliances by name. We handle the paperwork on covered repairs.",
+    href: "/home-warranty#first-steps",
+    action: "See your first steps",
   },
   {
-    icon: "check" as const,
-    title: "Authorized for the brands we service",
-    body: "Factory authorization means direct access to original manufacturer parts and service documentation.",
+    id: "unsure",
+    icon: "doc" as const,
+    label: "Not sure what I have",
+    body: "Some home-insurance policies quietly cover appliances, and manufacturers often let you check warranty status online. A two-minute look could cover the repair before you pay out of pocket.",
+    href: "/home-warranty#first-steps",
+    action: "Where to look first",
+  },
+  {
+    id: "cod",
+    icon: "wrench" as const,
+    label: "Paying out of pocket",
+    body: "No problem. We repair plenty of equipment without coverage, with original manufacturer parts and a written estimate before any work begins.",
+    href: "/faq#what-does-a-diagnostic-cost",
+    action: "See diagnostic pricing",
   },
 ];
 
@@ -26,14 +40,13 @@ export function WarrantyTeaser() {
     <section className={`section ${styles.wrap}`} aria-labelledby="warranty-heading">
       <div className={`container ${styles.inner}`}>
         <div className={`${styles.copy} reveal`}>
-          <p className="eyebrow">Home Warranty Help</p>
           <h2 id="warranty-heading" className={`${styles.title} display`}>
             Got a warranty? Start here<span className="dot">.</span>
           </h2>
           <p className={styles.lede}>
             Parts pricing swings hard by brand, so repair bills are tough to
-            predict. Carry a home warranty and we can help you put it to work — and
-            if you don&apos;t, we&apos;ll walk you through the options before any
+            predict. Carry a home warranty and we can help you put it to work. If
+            you don&apos;t, we&apos;ll walk you through the options before any
             work begins.
           </p>
           <Button href="/home-warranty" variant="accent" size="lg">
@@ -49,34 +62,43 @@ export function WarrantyTeaser() {
           />
         </div>
 
-        <ul className={styles.points}>
-          {POINTS.map((p, i) => (
-            <li
-              key={p.title}
-              className={`${styles.point} reveal`}
-              style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}
-            >
-              {/* Flip card: the headline point is on the front; the detail flips
-                  into view on hover or keyboard focus. Reduced-motion shows both. */}
-              <div className={styles.flip} tabIndex={0} role="group" aria-label={p.title}>
-                <div className={styles.flipInner}>
-                  <div className={`${styles.face} ${styles.front}`}>
-                    <span className={styles.pointIcon} aria-hidden="true">
-                      <Icon name={p.icon} size={22} />
-                    </span>
-                    <h3 className={styles.pointTitle}>{p.title}</h3>
-                    <span className={styles.flipHint} aria-hidden="true">
-                      Hover or focus to read
-                    </span>
-                  </div>
-                  <div className={`${styles.face} ${styles.back}`}>
-                    <p className={styles.pointBody}>{p.body}</p>
-                  </div>
-                </div>
-              </div>
-            </li>
+        <div
+          className={`${styles.picker} reveal`}
+          role="radiogroup"
+          aria-label="Which situation matches you?"
+        >
+          {SITUATIONS.map((s, i) => (
+            <input
+              key={s.id}
+              type="radio"
+              name="warranty-situation"
+              id={`situation-${s.id}`}
+              data-situation={s.id}
+              className={styles.tabInput}
+              defaultChecked={i === 0}
+            />
           ))}
-        </ul>
+          {SITUATIONS.map((s) => (
+            <label
+              key={s.id}
+              htmlFor={`situation-${s.id}`}
+              data-situation={s.id}
+              className={styles.tab}
+            >
+              <Icon name={s.icon} size={20} className={styles.tabIcon} />
+              {s.label}
+            </label>
+          ))}
+          {SITUATIONS.map((s) => (
+            <div key={s.id} id={`panel-${s.id}`} className={`${styles.panel} ${styles[`panel_${s.id}`]}`}>
+              <p className={styles.panelBody}>{s.body}</p>
+              <Link href={s.href} className={styles.panelLink}>
+                {s.action}
+                <Icon name="arrow" size={16} />
+              </Link>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

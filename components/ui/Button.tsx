@@ -11,10 +11,10 @@ interface ButtonProps {
   variant?: Variant;
   size?: Size;
   className?: string;
-  onDark?: boolean;
   /** Native button props (only used when no href is provided). */
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
+  onClick?: () => void;
 }
 
 export function Button({
@@ -23,15 +23,14 @@ export function Button({
   variant = "primary",
   size = "md",
   className = "",
-  onDark = false,
   type = "submit",
   disabled = false,
+  onClick,
 }: ButtonProps) {
   const cls = [
     styles.btn,
     styles[variant],
     styles[size],
-    onDark ? styles.onDark : "",
     className,
   ]
     .filter(Boolean)
@@ -53,7 +52,13 @@ export function Button({
     );
   }
   return (
-    <button className={cls} type={type} disabled={disabled} aria-busy={disabled}>
+    <button
+      className={cls}
+      type={type}
+      disabled={disabled}
+      aria-busy={disabled}
+      onClick={onClick}
+    >
       {children}
     </button>
   );

@@ -11,11 +11,11 @@ export interface ImageMeta {
   blurDataURL: string;
 }
 
-export const IMAGES = manifest as Record<string, ImageMeta>;
 export type ImageName = keyof typeof manifest;
+export const IMAGES = manifest as Record<ImageName, ImageMeta>;
 
 export function img(name: ImageName): ImageMeta {
-  const m = IMAGES[name as string];
-  if (!m) throw new Error(`Unknown image "${String(name)}" — run scripts/fetch-images.mjs`);
+  const m = IMAGES[name];
+  if (!m) throw new Error(`Unknown image "${String(name)}", run scripts/fetch-images.mjs`);
   return m;
 }

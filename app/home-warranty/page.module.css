@@ -75,6 +75,7 @@
 }
 
 .segCard {
+  position: relative;
   display: flex;
   flex-direction: column;
   background: var(--color-surface);
@@ -83,6 +84,12 @@
   overflow: hidden;
   transition: border-color var(--action-duration) var(--action-ease),
     transform var(--action-duration) var(--action-ease);
+}
+
+/* The card carries one stretched link (.segLink), so keyboard focus lands on that
+   link while the ring reads as the whole card. */
+.segCard:focus-within {
+  border-color: var(--color-accent);
 }
 
 /* Category photo bleeds to the card's top edge; the body keeps the inset. */
@@ -99,7 +106,43 @@
 }
 
 .segCard > .pills {
+  margin-bottom: var(--sp-6);
+}
+
+/* margin-top:auto pins the action to the card's bottom edge so all four align
+   regardless of how many lines the copy above runs to. */
+.segCard > .segLink {
+  margin-top: auto;
   margin-bottom: var(--sp-8);
+}
+
+.segLink {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--color-accent);
+}
+
+/* Stretched hit area: the whole card is clickable, but only this link is in the
+   tab order and the accessible name stays the named action, not the card's text. */
+.segLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.segLink svg {
+  transition: transform var(--dur-fast) var(--ease-out-expo);
+}
+
+.segCard:hover .segLink svg {
+  transform: translateX(3px);
 }
 
 .segCard:hover {
@@ -190,6 +233,100 @@
   line-height: var(--lh-base);
 }
 
+/* Prep checklist + the three questions. Both sit under .stepGrid inside
+   #first-steps, so they share its type scale and use hairline separation
+   rather than a second card grid competing with .step. */
+.prep,
+.ask {
+  margin-top: var(--sp-10);
+  padding-top: var(--sp-8);
+  border-top: 1px solid var(--color-border);
+}
+
+.prepTitle {
+  font-size: var(--fs-lg);
+  color: var(--color-text);
+  margin-bottom: var(--sp-2);
+}
+
+.prepLede {
+  font-size: var(--fs-base);
+  color: var(--color-text-muted);
+  line-height: var(--lh-base);
+  max-width: 44rem;
+  margin-bottom: var(--sp-6);
+}
+
+.prepGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-5);
+}
+
+.prepItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
+}
+
+.prepIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--color-accent-text);
+}
+
+.prepLabel {
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  margin-bottom: var(--sp-1);
+}
+
+.prepBody {
+  font-size: var(--fs-base);
+  color: var(--color-text-muted);
+  line-height: var(--lh-base);
+}
+
+.askList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-6);
+}
+
+.askItem {
+  padding-left: var(--sp-5);
+  border-left: 2px solid var(--color-accent);
+}
+
+.askQ {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  margin-bottom: var(--sp-2);
+}
+
+.askA {
+  font-size: var(--fs-base);
+  color: var(--color-text-muted);
+  line-height: var(--lh-base);
+}
+
+.askLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-text);
+  padding-block: var(--sp-1);   /* >=24px tap target */
+  transition: gap var(--action-duration) var(--action-ease);
+}
+
+.askLink:hover {
+  gap: var(--sp-3);
+}
+
 /* Covered / out-of-pocket split */
 .split {
   display: grid;
@@ -225,7 +362,7 @@
 }
 
 .splitLink svg {
-  transition: transform var(--dur-fast) var(--ease-spring);
+  transition: transform var(--dur-fast) var(--ease-out-expo);
 }
 
 .splitLink:hover svg {
@@ -271,11 +408,24 @@
   padding: var(--sp-5) var(--sp-6);
   background: var(--color-surface-2);
   border-radius: var(--radius-md);
-  border-left: 3px solid var(--color-border-strong);
+  border: 1px solid var(--color-border-strong);
+  max-width: 52rem;
+}
+
+.disclaimerLabel {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: var(--sp-2);
+}
+
+.disclaimerBody {
   font-size: var(--fs-sm);
   color: var(--color-text-muted);
   line-height: var(--lh-base);
-  max-width: 52rem;
 }
 
 /* FAQ */
@@ -346,6 +496,14 @@
   .split {
     grid-template-columns: 1fr 1fr;
     align-items: center;
+  }
+  .prepGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-6) var(--sp-8);
+  }
+  .askList {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-8);
   }
 }
 

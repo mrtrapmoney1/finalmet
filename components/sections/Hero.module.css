@@ -93,7 +93,8 @@
   grid-template-columns: 1fr;
   gap: var(--sp-12);
   align-items: center;
-  padding-block: clamp(var(--sp-20), 10vw, var(--sp-32));
+  padding-top: clamp(var(--sp-20), 10vw, var(--sp-32));
+  padding-bottom: var(--sp-12);
 }
 
 .copy {
@@ -119,19 +120,46 @@
   max-width: 38rem;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-4);
+.triage {
   margin-bottom: var(--sp-10);
 }
 
+/* HeroLocal: sits inside the Triage's bottom margin, with its line height
+   always reserved so filling it in after the geo fetch can't shift the layout. */
+.local {
+  margin-top: calc(-1 * var(--sp-6));
+  min-height: calc(var(--fs-base) * var(--lh-base));
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+.localLink {
+  color: var(--color-accent-text);
+}
+
+.localLink:hover {
+  text-decoration: underline;
+}
+
+
+
+
+
+
 /* Credential plate — a segmented instrument-label readout. Monospace, hairline
-   dividers between fields, no rounded pills and no repeated check glyph. */
+   dividers between fields, no rounded pills and no repeated check glyph.
+   Lives as a footer strip under the hero grid, not stacked into the copy
+   column, so it reads as a trust footnote rather than another hero CTA. */
 .creds {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-2) 0;
+  padding-top: var(--sp-6);
+  padding-bottom: var(--sp-10);
+  border-top: 1px solid var(--color-border);
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   letter-spacing: 0.08em;
@@ -150,22 +178,23 @@
   border-left: 0;
 }
 
-/* Right column: a framed bench photo with the pricing card tucked over its
-   lower edge — an editorial overlap that reads as "the live bench + the offer." */
-.media {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
+/* A badge that can be verified links to its proof. The dotted underline marks
+   it as checkable without turning the credential strip into four loud links,
+   and inherits the strip's muted color so the claim reads before the link does. */
+.credLink {
+  color: inherit;
+  text-decoration: underline dotted var(--color-border-strong);
+  text-underline-offset: 0.35em;
+  transition: color var(--action-duration) var(--ease-out-expo);
 }
 
-.heroPhoto {
-  width: 100%;
+.credLink:hover {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
 }
 
-/* Pricing card — the hero's focal anchor. A crisp red top cap gives the
-   panel a deliberate, broadcast-on-air signature that carries the brand on a
-   clean light ground (where ambient glow would only smudge). */
+/* "Most asked in Lincoln" card: the hero's second beat, a direct way into the
+   repair guides (was the coverage/pricing card until 2026-09-23). */
 .card {
   position: relative;
   z-index: 2;
@@ -174,21 +203,27 @@
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-xl);
   padding: var(--sp-8);
-  box-shadow: var(--shadow-3);
+  /* --card-shadow (the standard card weight), not --shadow-3: at the heaviest
+     tier this card out-competed the headline for the first glance instead of
+     following it as the second reassurance beat. */
+  box-shadow: var(--card-shadow);
   max-width: 28rem;
   width: 100%;
-  /* Tuck the card up over the bottom edge of the photo. */
-  margin-top: calc(-1 * var(--sp-10));
   align-self: center;
 }
 
+/* On-air indicator dot, echoing the eyebrow bullet motif used sitewide —
+   a corner mark reads as an intentional broadcast signature; a full-width
+   top edge reads as a generic dashboard-card border. */
 .card::before {
   content: "";
   position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
+  top: var(--sp-5);
+  right: var(--sp-5);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
   background: var(--color-accent);
-  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
 }
 
 .cardEyebrow {
@@ -200,62 +235,68 @@
   margin-bottom: var(--sp-2);
 }
 
-.price {
-  display: flex;
-  align-items: baseline;
-  gap: var(--sp-3);
-  font-size: var(--fs-4xl);
-  font-weight: var(--fw-black);
-  color: var(--color-text);
-  letter-spacing: -0.02em;
-  margin-bottom: var(--sp-3);
-}
 
-.priceNote {
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
-  color: var(--color-text-muted);
-}
 
-.cardBody {
-  font-size: var(--fs-sm);
-  color: var(--color-text-muted);
-  margin-bottom: var(--sp-5);
-}
 
-.cardList {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-3);
-  margin-bottom: var(--sp-6);
-}
-
-.cardList li {
-  display: flex;
-  align-items: flex-start;
+.cardLink {
+  display: inline-flex;
+  align-items: center;
   gap: var(--sp-2);
   font-size: var(--fs-sm);
-  color: var(--color-text);
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-text);
 }
 
-.cardList svg {
-  flex-shrink: 0;
-  color: var(--color-accent-bright);
-  margin-top: 1px;
-}
-
-.cardButton {
-  width: 100%;
+.cardLink:hover {
+  text-decoration: underline;
 }
 
 @media (min-width: 960px) {
   .inner {
     grid-template-columns: 1.35fr 1fr;
+    align-items: start;
   }
   .card {
-    align-self: flex-end;
-    margin-top: calc(-1 * var(--sp-16));
-    margin-right: var(--sp-6);
+    align-self: start;
+    /* Pushed below the headline's cap-height so the question ("What's it
+       doing?") wins the first glance; the guides card reads as the second
+       beat, not a tie. */
+    margin-top: var(--sp-16);
     max-width: 24rem;
   }
+}
+
+/* Most-asked guides list (the card is a way into the resource, not a pitch) */
+.guideList {
+  display: flex;
+  flex-direction: column;
+  margin-block: var(--sp-3) var(--sp-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.guideLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-block: var(--sp-3);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+  transition: color var(--action-duration) var(--action-ease);
+}
+
+.guideLink:hover {
+  color: var(--color-accent-text);
+}
+
+.guideArrow {
+  flex-shrink: 0;
+  color: var(--color-accent-text);
+  transition: transform var(--action-duration) var(--action-ease);
+}
+
+.guideLink:hover .guideArrow {
+  transform: translateX(3px);
 }

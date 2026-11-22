@@ -1,0 +1,86 @@
+/* Ranked share meters. One hue: --meter-fill on a lighter track of the same red
+   (--meter-track). The value is always printed beside the label, so the bar
+   only reinforces it. Mobile first: label and value share a line (wrapping if
+   the label is long), and the meter runs full width underneath. */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.row {
+  padding-block: var(--sp-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-4);
+}
+
+.label {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+.value {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-accent-text);
+  white-space: nowrap;
+}
+
+.track {
+  display: block;
+  height: 8px;
+  margin-top: var(--sp-3);
+  border-radius: var(--radius-full);
+  background: var(--meter-track);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  width: var(--share);
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--meter-fill);
+  transform-origin: left;
+}
+
+/* The meter grows in when its row reveals. Static at full width without JS
+   and under reduced motion (durations collapse to 1ms centrally). */
+:global(html.js) .row:not([data-revealed="true"]) .fill {
+  transform: scaleX(0);
+}
+
+:global(html.js) .fill {
+  transition: transform var(--dur-slow) var(--ease-out-expo);
+  transition-delay: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html.js) .row .fill {
+    transform: none;
+  }
+}
+
+.note {
+  margin-top: var(--sp-3);
+  max-width: 40rem;
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 900px) {
+  .label {
+    font-size: var(--fs-xl);
+  }
+}

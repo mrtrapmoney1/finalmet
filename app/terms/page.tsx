@@ -6,7 +6,7 @@ import styles from "@/components/content/Content.module.css";
 export const metadata: Metadata = {
   title: "Terms of Use",
   description:
-    "Terms of use governing the Metro TV & Appliances website — acceptable use, intellectual property, third-party links, disclaimers, and limitations of liability.",
+    "Terms of use governing the Metro TV & Appliances website: acceptable use, intellectual property, third-party links, disclaimers, and limitations of liability.",
   alternates: { canonical: `${BUSINESS.url}/terms` },
   robots: { index: false, follow: true },
 };
@@ -16,7 +16,7 @@ const UPDATED = "June 22, 2026";
 export default function TermsPage() {
   return (
     <section className={`section ${styles.wrap}`}>
-      <div className={`container ${styles.inner}`}>
+      <div className={`container ${styles.inner} ${styles.legal}`}>
         <p className="eyebrow">Terms of Use</p>
         <h1 className={`${styles.title} display`}>
           The fine print, kept simple<span className="dot">.</span>
@@ -37,13 +37,13 @@ export default function TermsPage() {
           <h2>Using this site</h2>
           <p>
             This website provides information about {BUSINESS.name} and our repair
-            services. We aim to keep it accurate, but content — including pricing and
-            availability — may change without notice.
+            services. We aim to keep it accurate, but content, including pricing and
+            availability, may change without notice.
           </p>
 
           <h2>Repair services & estimates</h2>
           <p>
-            Submitting a request through this site is not a binding service contract.
+            Contacting us through this site is not a binding service contract.
             Any repair is performed only after a diagnosis and a written estimate that
             you approve. Diagnostic fees and pricing shown here are current figures and
             may vary by equipment and condition.

@@ -1,0 +1,106 @@
+.hero {
+  background: var(--gradient-hero);
+  color: var(--color-text);
+}
+
+.heroInner {
+  max-width: 46rem;
+  padding-block: clamp(var(--sp-12), 6vw, var(--sp-20));
+}
+
+.title {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-weight: var(--fw-black);
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  margin-bottom: var(--sp-5);
+  color: var(--color-text);
+}
+
+.lede {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-base);
+  color: var(--color-text-muted);
+  max-width: 40rem;
+}
+
+.group {
+  background: var(--color-bg);
+}
+
+.group:nth-of-type(even) {
+  background: var(--color-surface);
+}
+
+.h2 {
+  font-size: var(--fs-3xl);
+  color: var(--color-text);
+  margin-bottom: var(--sp-8);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 var(--sp-10);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (min-width: 900px) {
+  .list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.item {
+  padding-block: var(--sp-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.link {
+  display: block;
+  color: var(--color-text);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  transition: color var(--action-duration) var(--action-ease);
+}
+
+.link:hover .label {
+  color: var(--color-accent-text);
+}
+
+.arrow {
+  flex-shrink: 0;
+  color: var(--color-accent-text);
+  transition: transform var(--action-duration) var(--action-ease);
+}
+
+.link:hover .arrow {
+  transform: translateX(4px);
+}
+
+.tldr {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-base);
+  color: var(--color-text-muted);
+  max-width: 38rem;
+}
+
+.normalLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-6);
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--color-accent);
+}

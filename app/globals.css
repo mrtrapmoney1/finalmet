@@ -147,8 +147,11 @@ p {
 html.js .reveal {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity var(--dur-slow) var(--ease-out-expo),
-    transform var(--dur-slow) var(--ease-out-expo);
+  /* --dur-base, not --dur-slow: a fast scroller can still outrun the
+     IntersectionObserver's rootMargin buffer, and a shorter transition
+     shrinks that window instead of leaving it faded for over half a second. */
+  transition: opacity var(--dur-base) var(--ease-out-expo),
+    transform var(--dur-base) var(--ease-out-expo);
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
@@ -156,6 +159,9 @@ html.js .reveal {
 html.js .reveal[data-revealed="true"] {
   opacity: 1;
   transform: none;
+  /* Transition has settled — release the compositor layer instead of promoting
+     every revealed section for the rest of the page's life. */
+  will-change: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -189,10 +195,12 @@ html.js .reveal[data-revealed="true"] {
   top: 0;
   left: 0;
   height: 3px;
-  width: var(--progress, 0%);
+  width: 100%;
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
   background: var(--gradient-accent);
   z-index: var(--z-toast);
-  transition: width 80ms linear;
+  transition: transform var(--dur-fast) linear;
 }
 
 /* Visually hidden but available to screen readers */

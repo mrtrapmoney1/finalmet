@@ -131,6 +131,14 @@
   margin-top: 2px;
 }
 
+/* Stacked, not inline: two sibling inline-flex links would share a line and
+   wrap awkwardly inside the narrow footer column. */
+.mapLinks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 .directions {
   display: inline-flex;
   align-items: center;

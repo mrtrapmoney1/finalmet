@@ -20,7 +20,7 @@ export function Footer() {
             <a href={BUSINESS.social.instagram} aria-label="Instagram" className={styles.socialLink}>
               <Icon name="instagram" size={18} />
             </a>
-            <a href={BUSINESS.social.bbb} aria-label="BBB profile" className={styles.bbb}>
+            <a href={BUSINESS.social.bbb} aria-label="BBB A+ Accredited: view our BBB profile" className={styles.bbb}>
               BBB A+ Accredited
             </a>
           </div>
@@ -36,12 +36,32 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/brands" className={styles.link}>
+                Brands We&apos;re Authorized For
+              </Link>
+            </li>
+            <li>
+              <Link href="/bought-at" className={styles.link}>
+                Bought It at a Store?
+              </Link>
+            </li>
           </ul>
         </div>
 
         <div className={styles.col}>
           <p className={styles.heading}>Company</p>
           <ul className={styles.list}>
+            {/* /about and /glossary listed here rather than added to NAV_LINKS:
+                the header nav stays scoped to wayfinding people actively need
+                (services, coverage, area, questions, contact); these two are
+                reference/context pages people reach when they want them, not
+                primary paths worth competing for header space. */}
+            <li>
+              <Link href="/about" className={styles.link}>
+                About Us
+              </Link>
+            </li>
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className={styles.link}>
@@ -49,6 +69,11 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/glossary" className={styles.link}>
+                Glossary
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -65,10 +90,19 @@ export function Footer() {
               <Icon name="clock" size={16} /> {BUSINESS.hours}
             </span>
           </address>
-          <a href={BUSINESS.directionsUrl} className={styles.directions}>
-            Get Directions
-            <Icon name="arrow" size={16} />
-          </a>
+          <div className={styles.mapLinks}>
+            <a href={BUSINESS.directionsUrl} className={styles.directions}>
+              Get Directions
+              <Icon name="arrow" size={16} />
+            </a>
+            {/* The Google Business Profile listing, where the reviews are. A
+                directions link routes someone to the door; this is the one that
+                carries social proof. */}
+            <a href={BUSINESS.mapUrl} className={styles.directions}>
+              Read Our Reviews
+              <Icon name="arrow" size={16} />
+            </a>
+          </div>
         </div>
       </div>
 

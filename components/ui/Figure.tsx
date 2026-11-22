@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { img, type ImageName } from "@/lib/images";
+import { cssVars } from "@/lib/css-vars";
 import styles from "./Figure.module.css";
 
 interface FigureProps {
@@ -50,7 +51,7 @@ export function Figure({
     <figure className={frameClass}>
       <span
         className={styles.frame}
-        style={ratio ? ({ ["--ratio" as string]: String(ratio) }) : undefined}
+        style={ratio ? cssVars({ "--ratio": String(ratio) }) : undefined}
       >
         {ratio ? (
           <Image

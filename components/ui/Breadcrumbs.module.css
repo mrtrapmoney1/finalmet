@@ -1,0 +1,45 @@
+/* Hairline trail, sized to sit above a page eyebrow without competing with it.
+   Matches the mono/uppercase treatment used by .eyebrow and the hero cred strip. */
+.wrap {
+  margin-bottom: var(--sp-4);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.sep {
+  color: var(--color-text-muted);
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.link {
+  color: var(--color-text-muted);
+  padding-block: var(--sp-1);   /* >=24px tap target */
+  transition: color var(--action-duration) var(--action-ease);
+}
+
+.link:hover {
+  color: var(--color-accent-text);
+}
+
+/* Current page: solid foreground, not a muted tint of it. Readability rule. */
+.current {
+  color: var(--color-text);
+  font-weight: var(--fw-semibold);
+  padding-block: var(--sp-1);
+}

@@ -8,14 +8,14 @@ import styles from "./CTA.module.css";
 interface CTAProps {
   heading?: string;
   body?: string;
-  /** Photo beside the call-to-action. Defaults to the broadcast bench. */
+  /** Photo beside the call-to-action. Defaults to the repair bench. */
   photo?: ImageName;
 }
 
 export function CTA({
   heading = "Something acting up? Let's take a look.",
-  body = "Call the shop or send a message — we'll figure out the next step with you: in-home appointment or shop drop-off.",
-  photo = "control-room",
+  body = "Call or email the shop and we'll work out the next step with you: an in-home appointment or a shop drop-off.",
+  photo = "workbench",
 }: CTAProps) {
   return (
     <section className={styles.cta}>
@@ -30,7 +30,7 @@ export function CTA({
               {BUSINESS.phone}
             </Button>
             <Button href="/contact" variant="outline" size="lg">
-              Send a message
+              Contact us
             </Button>
           </div>
         </div>
@@ -38,7 +38,7 @@ export function CTA({
           name={photo}
           ratio={4 / 3}
           sizes="(min-width: 900px) 38vw, 100vw"
-          caption="Calibrated, factory-authorized — since 1947"
+          caption="Calibrated, factory-authorized, since 1947"
           className={`${styles.photo} reveal`}
         />
       </div>

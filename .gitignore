@@ -41,3 +41,22 @@ next-env.d.ts
 # working plan/session-log doc for the CRO+brand-standard initiative — internal
 # notes, not part of the shipped site.
 /plan.md
+/progress.md
+
+# local tool output (graphify, impeccable Skills) — not part of the site
+/graphify-out/
+/.impeccable/
+
+# local-only working files — never commit
+/aaron/
+
+/audit/
+/HANDOFF-industrial.md
+
+# Internal docs stay on the maintainer's machine (the repo is public).
+# Only tokens.css under standards/ is needed to build.
+/CLAUDE.md
+/DECISIONS.md
+/HISTORY.md
+/standards/*
+!/standards/tokens.css

@@ -25,6 +25,10 @@
   margin-bottom: var(--sp-8);
 }
 
+.zipChecker {
+  margin-bottom: var(--sp-8);
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -41,35 +45,6 @@
   margin-bottom: var(--sp-5);
 }
 
-/* Named cities & counties */
-.named {
-  background: var(--color-bg);
-}
-
-.namedGrid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--sp-10);
-}
-
-.placeList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-3);
-}
-
-.place {
-  display: inline-flex;
-  align-items: center;
-  font-size: var(--fs-base);
-  font-weight: var(--fw-semibold);
-  color: var(--color-text);
-  padding: var(--sp-2) var(--sp-4);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-full);
-}
-
 /* Regions + zip enumeration */
 .regions {
   background: var(--color-surface);
@@ -80,76 +55,129 @@
   font-size: var(--fs-base);
   color: var(--color-text-muted);
   margin-top: calc(var(--sp-5) * -1 + var(--sp-1));
-  margin-bottom: var(--sp-10);
+  margin-bottom: var(--sp-8);
 }
 
-.regionGrid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--sp-6);
+.regionList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
 }
 
+/* One collapsible region per <details> — same accordion language as the FAQ
+   page, so opening 221 zips is a deliberate action, not a page-load dump. */
 .region {
-  padding: var(--sp-6);
-  background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--card-radius);
+  background: var(--color-bg);
+  overflow: hidden;
+  transition: border-color var(--action-duration) var(--action-ease);
+}
+
+.region:hover {
+  border-color: var(--color-border-strong);
+}
+
+.region[open] {
+  border-color: var(--color-accent);
+}
+
+.regionSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-5) var(--sp-6);
+  cursor: pointer;
+  list-style: none;
+}
+
+.regionSummary::-webkit-details-marker {
+  display: none;
 }
 
 .regionName {
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
   color: var(--color-text);
-  margin-bottom: var(--sp-2);
+  min-width: 0;
 }
 
 .regionState {
   font-weight: var(--fw-medium);
+  font-size: var(--fs-sm);
   color: var(--color-text-muted);
 }
 
-.regionDesc {
-  font-size: var(--fs-sm);
-  color: var(--color-text-muted);
-  line-height: var(--lh-base);
-  margin-bottom: var(--sp-3);
+.regionMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  flex-shrink: 0;
 }
 
 .regionCount {
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
   color: var(--color-accent-text);
-  margin-bottom: var(--sp-4);
 }
 
-.zipList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
+.regionCount::after {
+  content: " zips";
+  color: var(--color-text-subtle);
+}
+
+/* Circular +/- indicator, same motif as the FAQ accordion */
+.regionIndicator {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  transition: transform var(--action-duration) var(--action-ease),
+    background var(--action-duration) var(--action-ease);
+}
+
+.regionIndicator::before {
+  content: "+";
+  color: var(--color-accent-text);
+  font-size: var(--fs-lg);
+  line-height: 1;
+}
+
+.region[open] .regionIndicator {
+  transform: rotate(180deg);
+  background: var(--color-accent);
+}
+
+.region[open] .regionIndicator::before {
+  content: "\2212";
+  color: var(--color-on-accent);
+}
+
+/* Dense manifest grid, not 30-plus individually bordered chips: one hairline
+   above the block, plain monospace figures inside it. */
+.zipGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.25rem, 1fr));
+  gap: var(--sp-2) var(--sp-3);
+  margin: 0 var(--sp-6) var(--sp-6);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--color-border);
 }
 
 .zip {
+  font-family: var(--font-mono);
   font-size: var(--fs-sm);
   font-variant-numeric: tabular-nums;
-  color: var(--color-text);
-  padding: var(--sp-1) var(--sp-3);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
 }
 
-@media (min-width: 700px) {
-  .namedGrid {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--sp-12);
-  }
-}
-
-@media (min-width: 900px) {
-  .regionGrid {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--sp-8);
-  }
+.countiesNote {
+  margin-top: var(--sp-6);
+  font-size: var(--fs-sm);
+  color: var(--color-text-subtle);
 }

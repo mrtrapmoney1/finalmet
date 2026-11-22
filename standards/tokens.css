@@ -5,9 +5,8 @@
 
    THEME MODEL: LIGHT by default; DARK ("night mode") via
    <html data-theme="dark">, toggled by the header control and
-   persisted in localStorage. A few "feature" sections (hero,
-   scroll-story, CTA, footer) stay intentionally dark in BOTH
-   themes via fixed on-dark tokens.
+   persisted in localStorage. Every section, the "feature" ones
+   (hero, scroll-story, CTA, footer) included, follows the theme.
 
    Aesthetic base: Prometheus Fuels — broadcast RED accent
    (#DE1F27), bold type, gradients, near-black ink surfaces.
@@ -104,7 +103,6 @@
   /* Motion */
   --ease: cubic-bezier(.2,.6,.2,1);
   --ease-out-expo: cubic-bezier(.19,1,.22,1);
-  --ease-spring: cubic-bezier(.34,1.56,.64,1);
   --dur-fast: 140ms;  --dur-base: 260ms;  --dur-slow: 600ms;
 
   /* Layout */
@@ -115,8 +113,6 @@
   --tap-min: 44px;
 
   /* ---------- Fixed cross-theme tokens ---------- */
-  --color-on-dark:       var(--c-mist-50);   /* legacy alias; feature sections now use --color-text */
-  --color-on-dark-muted: var(--c-mist-200);
   --gradient-accent:  linear-gradient(135deg, var(--c-red-400) 0%, var(--c-red-600) 100%);
 
   /* ---------- SEMANTIC: LIGHT theme (default) ---------- */
@@ -177,6 +173,9 @@
      photography reads as part of the bench rather than generic stock. */
   --figure-overlay:  linear-gradient(180deg, transparent 42%, color-mix(in srgb, var(--c-ink-900) 24%, transparent) 100%);
   --figure-tint:     color-mix(in srgb, var(--c-red-500) 7%, transparent);
+  /* Share meters (ShareBars): one hue, fill on a lighter track of the same red. */
+  --meter-fill:      var(--c-red-500);
+  --meter-track:     color-mix(in srgb, var(--c-red-500) 12%, transparent);
   --figure-grid:     color-mix(in srgb, var(--c-ink-900) 7%, transparent);
   --figure-border:   var(--color-border-strong);
   --figure-radius:   var(--radius-lg);
@@ -252,6 +251,8 @@ html[data-theme="dark"] {
   /* Photos on the dark bench: deeper foot gradient + stronger red phosphor tint */
   --figure-overlay:  linear-gradient(180deg, transparent 28%, color-mix(in srgb, var(--c-ink-900) 58%, transparent) 100%);
   --figure-tint:     color-mix(in srgb, var(--c-red-500) 15%, transparent);
+  --meter-fill:      var(--c-red-400);
+  --meter-track:     color-mix(in srgb, var(--c-red-400) 22%, transparent);
   --figure-grid:     color-mix(in srgb, var(--c-mist-50) 7%, transparent);
 
   --color-footer-bg:     var(--c-ink-900);

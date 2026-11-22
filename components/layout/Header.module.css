@@ -8,6 +8,7 @@
 }
 
 .bar {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--sp-6);
@@ -41,14 +42,19 @@
 }
 
 .brandAmp {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .desktopNav {
   display: none;
+  margin-inline-start: auto;
+}
+
+.navList {
+  display: flex;
   align-items: center;
   gap: var(--sp-5);
-  margin-inline-start: auto;
+  list-style: none;
 }
 
 .navLink {
@@ -83,10 +89,26 @@
   transform: scaleX(1);
 }
 
+/* Active-page indicator — closes the "no nav active-state" gap (progress.md).
+   Persistent underline, not just on hover, so wayfinding doesn't depend on
+   the pointer being there. */
+.navLink[data-active="true"] {
+  color: var(--color-text);
+  font-weight: var(--fw-semibold);
+}
+
+.navLink[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
 .desktopCta {
   display: none;
   align-items: center;
   gap: var(--sp-4);
+  padding-inline-start: var(--sp-5);
+  /* Hairline zone break: identity | wayfinding | contact+utility — reads as
+     three groups instead of one long row of equal-weight items. */
+  border-inline-start: 1px solid var(--color-border);
 }
 
 .phone {
@@ -139,6 +161,68 @@
   font-weight: var(--fw-medium);
   color: var(--color-text);
   border-bottom: 1px solid var(--color-border);
+  transition: color var(--action-duration) var(--action-ease);
+}
+
+.mobileLink[data-active="true"] {
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-text);
+}
+
+.mobileServices {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mobileServicesRow {
+  display: flex;
+  align-items: stretch;
+}
+
+.mobileServicesRow .mobileLink {
+  flex: 1;
+  border-bottom: 0;
+}
+
+.mobileServicesToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-min);
+  color: var(--color-text-subtle);
+}
+
+.mobileServicesIcon {
+  transform: rotate(90deg);
+  transition: transform var(--dur-base) var(--ease-out-expo);
+}
+
+.mobileServicesToggle[aria-expanded="true"] .mobileServicesIcon {
+  transform: rotate(-90deg);
+}
+
+.mobileServicesPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding-bottom: var(--sp-4);
+}
+
+.mobileServicesLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  min-height: var(--tap-min);
+  padding-inline-start: var(--sp-5);
+  font-size: var(--fs-base);
+  color: var(--color-text-muted);
+}
+
+.mobileServicesCount {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--color-text-subtle);
+  white-space: nowrap;
 }
 
 .mobileCta {
@@ -171,18 +255,25 @@
   color: var(--color-accent-bright);
 }
 
-.mobileButton {
-  width: 100%;
-}
-
-@media (min-width: 900px) {
+@media (min-width: 1000px) {
   .toggle {
     display: none;
   }
   .desktopNav {
-    display: flex;
+    display: block;
   }
   .desktopCta {
     display: flex;
+  }
+}
+
+@media (min-width: 1000px) and (max-width: 1179px) {
+  .phoneText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

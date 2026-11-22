@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BUSINESS } from "@/lib/business";
 import { pageMeta } from "@/lib/seo";
 import {
@@ -5,17 +6,19 @@ import {
   COVERED_ZIP_COUNT,
   SERVED_CITIES,
   SERVED_COUNTIES,
+  SERVICE_AREA_PAGES,
 } from "@/lib/service-area";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Figure } from "@/components/ui/Figure";
 import { CTA } from "@/components/sections/CTA";
+import { ZipChecker } from "@/components/ZipChecker";
 import styles from "./page.module.css";
 
 export const metadata = pageMeta({
   title: "Service Area",
   description:
-    "In-home appliance repair across 200+ zip codes in Nebraska & western Iowa — Lincoln, Omaha, Grand Island, Council Bluffs. See every city and zip we reach.",
+    "In-home appliance repair across 200+ zip codes in Nebraska & western Iowa: Lincoln, Omaha, Grand Island, Council Bluffs. See every city and zip we reach.",
   path: "/service-area",
 });
 
@@ -32,16 +35,18 @@ export default function ServiceAreaPage() {
           <p className={styles.sub}>
             In-home appliance service reaches {SERVED_CITIES.length} named cities and the
             communities around them. TV, audio and commercial microwave repair is
-            drop-off at our Lincoln shop — available no matter where you are. Not sure if
-            you&apos;re covered? Call and we&apos;ll check your zip in seconds.
+            drop-off at our Lincoln shop, available no matter where you are.
           </p>
+
+          <ZipChecker className={styles.zipChecker} />
+
           <div className={styles.actions}>
             <Button href={BUSINESS.phoneHref} variant="accent" size="lg">
               <Icon name="phone" size={20} />
               {BUSINESS.phone}
             </Button>
             <Button href="/contact" variant="outline" size="lg">
-              Send a message
+              Contact us
             </Button>
           </div>
           <Figure
@@ -54,65 +59,59 @@ export default function ServiceAreaPage() {
         </div>
       </section>
 
-      {/* Named cities & counties — the high-value terms crawlers look for. */}
-      <section className={`section ${styles.named}`}>
-        <div className="container">
-          <div className={styles.namedGrid}>
-            <div>
-              <h2 className={styles.h2}>Cities we serve</h2>
-              <ul className={styles.placeList}>
-                {SERVED_CITIES.map((c) => (
-                  <li key={`${c.name}-${c.state}`} className={styles.place}>
-                    {c.name}, {c.state}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h2 className={styles.h2}>Counties we serve</h2>
-              <ul className={styles.placeList}>
-                {SERVED_COUNTIES.map((c) => (
-                  <li key={`${c.name}-${c.state}`} className={styles.place}>
-                    {c.name}, {c.state}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Full zip enumeration, grouped by region. Static HTML so every zip
-          is crawlable without JS. */}
+      {/* Cities and their zip codes live together in one list, not two
+          disconnected sections — a name with no zips under it, and a wall of
+          zips with no name over it, both made a customer do extra work to
+          connect the dots. Collapsed behind native <details> (no JS needed
+          to expand, every zip stays crawlable) so the page shows one line
+          per city, not 221 zips, until someone asks for theirs. ZipChecker
+          above already answers "is my exact zip covered" instantly for
+          anyone who doesn't want to browse at all. */}
       <section className={`section ${styles.regions}`}>
         <div className="container">
-          <h2 className={styles.h2}>Covered zip codes by region</h2>
+          <h2 className={styles.h2}>Cities &amp; their zip codes</h2>
           <p className={styles.regionsLead}>
-            Every one of the {COVERED_ZIP_COUNT} zip codes below is within our
-            in-home appliance service area.
+            {COVERED_ZIP_COUNT} zip codes across {ZIP_REGIONS.length}{" "}
+            cities and areas in Nebraska &amp; western Iowa. Tap yours to see every zip in it.
           </p>
-          <div className={styles.regionGrid}>
-            {ZIP_REGIONS.map((region) => (
-              <article key={region.name} className={styles.region}>
-                <h3 className={styles.regionName}>
-                  {region.name} <span className={styles.regionState}>({region.state})</span>
-                </h3>
-                <p className={styles.regionDesc}>{region.description}</p>
-                <p className={styles.regionCount}>{region.zips.length} zip codes</p>
-                <ul className={styles.zipList}>
+          <div className={styles.regionList}>
+            {ZIP_REGIONS.map((region, i) => (
+              <details key={region.name} className={styles.region} open={i === 0}>
+                <summary className={styles.regionSummary}>
+                  <span className={styles.regionName}>
+                    {region.name} <span className={styles.regionState}>{region.state}</span>
+                  </span>
+                  <span className={styles.regionMeta}>
+                    <span className={styles.regionCount}>{region.zips.length}</span>
+                    <span className={styles.regionIndicator} aria-hidden="true" />
+                  </span>
+                </summary>
+                <div className={styles.zipGrid}>
                   {region.zips.map((zip) => (
-                    <li key={zip} className={styles.zip}>
+                    <span key={zip} className={styles.zip}>
                       {zip}
-                    </li>
+                    </span>
                   ))}
-                </ul>
-              </article>
+                </div>
+              </details>
             ))}
           </div>
+          <p className={styles.countiesNote}>
+            Also covers {SERVED_COUNTIES.map((c) => c.name).join(", ")}.
+          </p>
+          <p className={styles.countiesNote}>
+            Local pages:{" "}
+            {SERVICE_AREA_PAGES.map((a, i) => (
+              <span key={a.slug}>
+                <Link href={`/service-area/${a.slug}`}>{a.name}</Link>
+                {i < SERVICE_AREA_PAGES.length - 1 ? ", " : "."}
+              </span>
+            ))}
+          </p>
         </div>
       </section>
 
-      <CTA />
+      <CTA photo="repair-hands" />
     </>
   );
 }

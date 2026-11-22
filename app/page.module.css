@@ -1,0 +1,22 @@
+/* "What we get asked to fix" — the server-rendered symptom index that the
+   hero's search box filters. Present with or without JS. */
+.problems {
+  background: var(--color-surface);
+}
+
+.problemsHead {
+  max-width: 44rem;
+  margin-bottom: var(--sp-10);
+}
+
+.h2 {
+  font-size: var(--fs-3xl);
+  color: var(--color-text);
+  margin-bottom: var(--sp-3);
+}
+
+.problemsLede {
+  font-size: var(--fs-lg);
+  color: var(--color-text-muted);
+  line-height: var(--lh-base);
+}

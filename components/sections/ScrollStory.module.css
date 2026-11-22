@@ -30,15 +30,81 @@
   max-width: 40rem;
 }
 
-/* Enhanced (JS): pin the panel and cross-fade between states on scroll */
+/* Step readout — makes the two-state slide legible instead of leaving the
+   viewer guessing whether anything is happening. */
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-5);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+}
+
+.stepNum {
+  color: var(--color-accent-text);
+  font-weight: var(--fw-bold);
+}
+
+.stepRule {
+  width: 2.5rem;
+  height: 1px;
+  background: var(--color-border-strong);
+}
+
+.stepTotal {
+  color: var(--color-text-subtle);
+}
+
+.points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) var(--sp-6);
+  margin-top: var(--sp-8);
+  padding-top: var(--sp-6);
+  border-top: 1px solid var(--color-border);
+  max-width: 44rem;
+}
+
+.point {
+  position: relative;
+  padding-inline-start: var(--sp-5);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+}
+
+.point::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.45em;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+
+/* Enhanced (JS): pin the panel and cross-fade between states on scroll.
+
+   Height is deliberately tight. It used to be 220vh of runway for ~250px of
+   panel, which meant ~2.5 screens of scrolling past a near-empty stage — and
+   worse, once `position: sticky` released at the section's bottom edge, the
+   panel was dragged up off-screen while the section's remaining height still
+   filled the viewport, producing a genuinely blank screen. (DECISIONS.md
+   2026-06-26 wrote these "empty bands" off as a static-screenshot artifact;
+   they were real.) The runway is now ~1.6 screens and the stage is shorter
+   than the viewport, so the panel stays on screen right up to the handoff. */
 :global(html.js) .story {
-  min-height: 220vh;
+  min-height: 160vh;
 }
 
 :global(html.js) .sticky {
   position: sticky;
   top: 0;
-  min-height: 100vh;
+  min-height: 78vh;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -53,9 +119,13 @@
    padding/centering (no absolute positioning that would hit the edge). */
 :global(html.js) .panel {
   grid-area: 1 / 1;
-  transition: opacity var(--dur-slow) var(--ease-out-expo),
-    transform var(--dur-slow) var(--ease-out-expo);
-  will-change: opacity, transform;
+  /* --dur-base, not --dur-slow: on a discontinuous scroll (scrollbar drag,
+     Page Down, a fast flick) the state can flip in one jump rather than
+     ease through it, and a 600ms crossfade left both panels' text
+     overlapping and legible-but-garbled for most of that time. A shorter
+     transition shrinks that window without losing the cross-fade itself. */
+  transition: opacity var(--dur-base) var(--ease-out-expo),
+    transform var(--dur-base) var(--ease-out-expo);
 }
 
 :global(html.js) .first {

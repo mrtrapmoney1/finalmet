@@ -11,7 +11,6 @@ export function Brands() {
       <div className={styles.glow} aria-hidden="true" />
       <div className={`container ${styles.inner}`}>
         <div className={`${styles.head} reveal`}>
-          <p className="eyebrow">Authorized &amp; Trusted</p>
           <h2 id="brands-heading" className={`${styles.title} display`}>
             The brands we&apos;re built for<span className="dot">.</span>
           </h2>

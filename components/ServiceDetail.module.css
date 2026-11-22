@@ -205,19 +205,19 @@
   margin-bottom: var(--sp-2);
 }
 
-.cardPrice {
-  font-size: var(--fs-4xl);
-  font-weight: var(--fw-black);
-  color: var(--color-text);
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-
 .cardNote {
   font-size: var(--fs-sm);
   color: var(--color-text-muted);
-  margin-top: var(--sp-3);
   line-height: var(--lh-base);
+}
+
+.cardLink {
+  color: var(--color-accent-text);
+  font-weight: var(--fw-bold);
+}
+
+.cardLink:hover {
+  text-decoration: underline;
 }
 
 .cardDivider {
@@ -246,7 +246,7 @@
   cursor: default;
   transition: border-color var(--action-duration) var(--action-ease),
     color var(--action-duration) var(--action-ease),
-    transform var(--dur-fast) var(--ease-spring);
+    transform var(--dur-fast) var(--ease-out-expo);
 }
 
 .brand::before {
@@ -271,10 +271,58 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 22%, transparent);
 }
 
+/* ---- TV-only: business/multi-screen section (segment 2, customer-strategy.md) ---- */
+.b2b {
+  background: var(--color-bg);
+}
+
+/* ---- Cross-links out (audit §4d) ----
+   Deliberately hairline rows, not another card grid: this page already spends its
+   card budget on .spec and .card, and a fourth card cluster would read as filler
+   rather than as a way out. */
+.more {
+  background: var(--color-bg);
+}
+
+.moreHead {
+  max-width: 46rem;
+  margin-bottom: var(--sp-8);
+}
+
+/* The row list itself now lives in components/ServiceLinks.module.css — shared with
+   /faq and /how-it-works. Only the section frame and footer links are local. */
+.moreFoot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4) var(--sp-8);
+  margin-top: var(--sp-8);
+}
+
+.moreFootLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--color-accent);
+}
+
+.moreFootLink svg {
+  transition: transform var(--dur-fast) var(--ease-out-expo);
+}
+
+.moreFootLink:hover svg {
+  transform: translateX(3px);
+}
+
 @media (min-width: 760px) {
   .specGrid {
     grid-template-columns: repeat(2, 1fr);
   }
+
 }
 
 @media (min-width: 900px) {

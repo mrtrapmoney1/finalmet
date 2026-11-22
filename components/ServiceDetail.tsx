@@ -1,24 +1,29 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BUSINESS, SERVICES } from "@/lib/business";
+import { BUSINESS, SERVICES, deliveryLabel, deliveryShort } from "@/lib/business";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { CTA } from "@/components/sections/CTA";
 import { DiagnosticSlider } from "@/components/DiagnosticSlider";
+import { ServiceLinks } from "@/components/ServiceLinks";
+import { serviceJsonLd, breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
+import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import type { ImageName } from "@/lib/images";
+import { cssVars } from "@/lib/css-vars";
 import styles from "./ServiceDetail.module.css";
 
 const PHOTO_BY_SLUG: Record<string, ImageName> = {
   appliance: "washer",
   tv: "tv-living",
   commercial: "kitchen",
-  audio: "bt-speaker",
+  audio: "stereo-receiver",
 };
 
 const CTA_PHOTO_BY_SLUG: Record<string, ImageName> = {
   appliance: "kitchen",
-  tv: "display",
-  commercial: "electrical-panel",
-  audio: "speaker",
+  tv: "tv-couch",
+  commercial: "restaurant-kitchen",
+  audio: "bookshelf-speakers",
 };
 
 export function ServiceDetail({ slug }: { slug: string }) {
@@ -26,18 +31,26 @@ export function ServiceDetail({ slug }: { slug: string }) {
   if (!service) notFound();
 
   const inHome = service.delivery === "in-home";
-  const diag = inHome
-    ? BUSINESS.diagnostic.inHomeLincolnOmaha
-    : BUSINESS.diagnostic.dropOff;
   const isAudio = service.slug === "audio";
+  const isTV = service.slug === "tv";
+
+  // One trail feeds both the visible <Breadcrumbs> and the JSON-LD, so the two
+  // can't drift. Closes audit §4h.
+  const trail: Crumb[] = [
+    { name: "Home", path: "" },
+    { name: "Services", path: "/services" },
+    { name: service.title, path: `/${service.slug}` },
+  ];
 
   return (
     <>
+      <script {...jsonLdScript(serviceJsonLd(service), breadcrumbJsonLd(trail))} />
       <section className={styles.hero}>
         <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroCopy}>
+          <Breadcrumbs trail={trail} />
           <p className={`eyebrow ${styles.heroEyebrow}`}>
-            {inHome ? "In-home service" : "Shop drop-off"}
+            {deliveryLabel(service)}
           </p>
           <h1 className={`${styles.title} display`}>
             {service.title}<span className="dot">.</span>
@@ -46,7 +59,11 @@ export function ServiceDetail({ slug }: { slug: string }) {
           <p className={styles.body}>{service.description}</p>
           <div className={styles.actions}>
             <Button href="/contact" variant="accent" size="lg">
-              {inHome ? "Schedule in-home service" : "Plan a drop-off"}
+              {inHome
+                ? "Schedule in-home service"
+                : service.pickup
+                  ? "Plan a drop-off or pickup"
+                  : "Plan a drop-off"}
               <Icon name="arrow" size={20} />
             </Button>
             <Button href={BUSINESS.phoneHref} variant="outline" size="lg">
@@ -59,12 +76,12 @@ export function ServiceDetail({ slug }: { slug: string }) {
             <div className={styles.metaItem}>
               <dt className={styles.metaLabel}>Delivery</dt>
               <dd className={styles.metaValue}>
-                {inHome ? "In-home · 200+ zips" : "Lincoln shop drop-off"}
+                {deliveryShort(service)}
               </dd>
             </div>
             <div className={styles.metaItem}>
               <dt className={styles.metaLabel}>Diagnostic</dt>
-              <dd className={styles.metaValue}>{diag}</dd>
+              <dd className={styles.metaValue}>Free if covered</dd>
             </div>
             <div className={styles.metaItem}>
               <dt className={styles.metaLabel}>
@@ -74,6 +91,12 @@ export function ServiceDetail({ slug }: { slug: string }) {
                 {isAudio ? "1–3 months" : "OEM only"}
               </dd>
             </div>
+            {isTV && (
+              <div className={styles.metaItem}>
+                <dt className={styles.metaLabel}>Serves</dt>
+                <dd className={styles.metaValue}>{service.audience}</dd>
+              </div>
+            )}
           </dl>
           </div>
           <div className={`${styles.heroMedia} reveal`}>
@@ -94,7 +117,7 @@ export function ServiceDetail({ slug }: { slug: string }) {
               What we actually repair<span className="dot">.</span>
             </h2>
             <p className={styles.lede}>
-              We work at the component and board level — diagnosing to the root
+              We work at the component and board level, diagnosing to the root
               cause, not swapping boxes and hoping. A sample of the work this
               bench handles:
             </p>
@@ -105,7 +128,7 @@ export function ServiceDetail({ slug }: { slug: string }) {
               <li
                 key={cap}
                 className={`${styles.spec} reveal`}
-                style={{ ["--reveal-delay" as string]: `${i * 60}ms` }}
+                style={cssVars({ "--reveal-delay": `${i * 60}ms` })}
               >
                 <span className={styles.specIndex} aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
@@ -130,7 +153,9 @@ export function ServiceDetail({ slug }: { slug: string }) {
                 <span>
                   {inHome
                     ? "We schedule a convenient time window and come to you."
-                    : "Walk in during shop hours — no appointment needed to drop off."}
+                    : service.pickup
+                      ? "Walk in during shop hours, no appointment needed to drop off. Can't bring it in? Call and we can pick it up from your location."
+                      : "Walk in during shop hours, no appointment needed to drop off."}
                 </span>
               </li>
               <li className={styles.point}>
@@ -148,19 +173,32 @@ export function ServiceDetail({ slug }: { slug: string }) {
                 <li className={styles.point}>
                   <Icon name="clock" size={22} />
                   <span>
-                    Audio is our deepest specialty and stays in high demand —
-                    turnaround typically runs 1–3 months.
+                    Audio is our deepest specialty and stays in high demand,
+                    so turnaround typically runs 1–3 months.
                   </span>
                 </li>
               )}
             </ul>
           </div>
 
-          <aside className={`${styles.card} reveal`}>
-            <p className={styles.cardLabel}>Diagnostic deductible</p>
-            <p className={styles.cardPrice}>{diag}</p>
+          {/* Not <aside>: axe's landmark-complementary-is-top-level flags a
+              complementary landmark nested inside <main> (app/layout.tsx renders
+              every route inside <main id="main">), this card is part of the
+              page's own content flow, not a page-level sidebar, so it shouldn't
+              claim a nested landmark role. */}
+          <div className={`${styles.card} reveal`}>
+            <p className={styles.cardLabel}>Diagnostic fee</p>
             <p className={styles.cardNote}>
-              Applied toward your repair when you choose to proceed.
+              Covered by a warranty or manufacturer plan? It&apos;s typically free.
+              Otherwise, applied toward your repair when you choose to proceed.{" "}
+              <Link href="/home-warranty" className={styles.cardLink}>
+                Check your coverage
+              </Link>
+              {" "}or{" "}
+              <Link href="/faq#what-does-a-diagnostic-cost" className={styles.cardLink}>
+                see exact pricing
+              </Link>
+              .
             </p>
             <hr className={styles.cardDivider} />
             <p className={styles.cardLabel}>Authorized brands</p>
@@ -171,11 +209,98 @@ export function ServiceDetail({ slug }: { slug: string }) {
                 </li>
               ))}
             </ul>
-          </aside>
+          </div>
         </div>
       </section>
 
-      <CTA photo={CTA_PHOTO_BY_SLUG[service.slug] ?? "control-room"} />
+      {isTV && (
+        <section className={`section ${styles.b2b}`} aria-labelledby="tv-business-heading">
+          <div className={`container ${styles.grid}`}>
+            <div className="reveal">
+              <p className="eyebrow">For Bars, Restaurants &amp; Gyms</p>
+              <h2 id="tv-business-heading" className={`${styles.h2} display`}>
+                Running screens all day is a different job<span className="dot">.</span>
+              </h2>
+              <p className={styles.lede}>
+                A homeowner replacing one living-room TV and a bar running a dozen
+                screens through last call aren&apos;t the same repair. Downtime on
+                yours can mean downtime for a customer&apos;s night. We built the
+                same board-level bench work into a relationship that plans around
+                that.
+              </p>
+              <ul className={styles.points}>
+                <li className={styles.point}>
+                  <Icon name="tv" size={22} />
+                  <span>
+                    From the lobby TV to every screen behind the bar, one shop,
+                    one number to call.
+                  </span>
+                </li>
+                <li className={styles.point}>
+                  <Icon name="clock" size={22} />
+                  <span>
+                    Board-level diagnosis and a written estimate, so you&apos;re
+                    planning around a real timeline, not a guess.
+                  </span>
+                </li>
+                <li className={styles.point}>
+                  <Icon name="shield" size={22} />
+                  <span>
+                    We&apos;d rather be the shop you call every time a screen acts
+                    up than a one-off fix.
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div className={`${styles.card} reveal`}>
+              <p className={styles.cardLabel}>For your business</p>
+              <p className={styles.cardNote}>
+                Tell us how many screens you&apos;re running and where, and
+                we&apos;ll work out a drop-off plan that keeps them covered.
+              </p>
+              <hr className={styles.cardDivider} />
+              <Button href={BUSINESS.phoneHref} variant="accent" size="lg">
+                <Icon name="phone" size={20} />
+                {BUSINESS.phone}
+              </Button>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Closes the dead-end: before this, the only way off a service detail page
+          was /contact or the phone number. Lateral links to the other three
+          specialties, plus the two routes up, the /services hub and the coverage
+          check most visitors should make before paying out of pocket. */}
+      <section className={`section ${styles.more}`} aria-labelledby="more-heading">
+        <div className="container">
+          <div className={`${styles.moreHead} reveal`}>
+            <h2 id="more-heading" className={`${styles.h2} display`}>
+              We fix more than this<span className="dot">.</span>
+            </h2>
+            <p className={styles.lede}>
+              One bench, four specialties. If something else around the house, or
+              in the kitchen, has stopped working, it probably lands here too.
+            </p>
+          </div>
+
+          <ServiceLinks exclude={service.slug} />
+
+          <div className={styles.moreFoot}>
+            <Link href="/services" className={styles.moreFootLink}>
+              All repair services
+              <Icon name="arrow" size={16} />
+            </Link>
+            <Link href="/home-warranty" className={styles.moreFootLink}>
+              Check if it&apos;s already covered
+              <Icon name="arrow" size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <CTA photo={CTA_PHOTO_BY_SLUG[service.slug] ?? "workbench"} />
     </>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useInView } from "@/components/motion/useInView";
 import { usePrefersReducedMotion } from "@/components/motion/usePrefersReducedMotion";
+import { cssVars } from "@/lib/css-vars";
 import styles from "./Stats.module.css";
 
 /**
@@ -20,7 +21,7 @@ export function StatMeter({ level }: { level: number }) {
       ref={ref}
       className={styles.meter}
       aria-hidden="true"
-      style={{ ["--level" as string]: filled ? pct : "0%" }}
+      style={cssVars({ "--level": filled ? pct : "0%" })}
     >
       <span className={styles.meterFill} />
       <span className={styles.meterTick} />
