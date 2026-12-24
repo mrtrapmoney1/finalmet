@@ -38,7 +38,7 @@
   --c-black:    #0a0d12;
 
   /* Brand — Red (the Prometheus accent) */
-  --c-red-300:  #f4555c;
+  --c-red-300:  #f6656b;   /* 4.69:1 on ink-500, the lightest dark card */
   --c-red-400:  #ec2f38;
   --c-red-500:  #de1f27;   /* ACCENT — brand red */
   --c-red-600:  #bd1620;   /* hover / pressed */
@@ -61,7 +61,7 @@
   --c-gray-900: #14171b;
 
   /* Type families (system stack = zero web-font cost, better LCP/INP) */
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --font-serif: Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
@@ -144,6 +144,7 @@
   --color-link:          var(--c-blue-600);
   --color-border:        var(--c-gray-200);
   --color-border-strong: var(--c-gray-300);
+  --color-border-input:  var(--c-gray-500);   /* field edges need >=3:1 (WCAG 1.4.11) */
   --color-focus:         var(--c-red-500);
   --color-success:       var(--c-green-600);
   --color-warning:       var(--c-amber-400);
@@ -164,8 +165,7 @@
   --glow-brands: transparent;
   --glow-cta:    transparent;
 
-  /* Hero oscilloscope graticule — the bench signature */
-  --graticule-line:  color-mix(in srgb, var(--color-border-strong) 50%, transparent);
+  /* Instrument grid (DiagnosticSlider, photo overlay) */
   --graticule-gap:   34px;
   --graticule-sweep: color-mix(in srgb, var(--c-red-500) 50%, transparent);
 
@@ -184,8 +184,9 @@
   --color-footer-border: var(--c-gray-200);
 
   --shadow-1: 0 1px 2px rgba(10,13,18,.08), 0 1px 3px rgba(10,13,18,.06);
-  --shadow-2: 0 6px 18px rgba(10,13,18,.10), 0 2px 6px rgba(10,13,18,.06);
-  --shadow-3: 0 18px 44px rgba(10,13,18,.14), 0 6px 14px rgba(10,13,18,.08);
+  /* Raised levels stay ultra-diffuse: every layer at or under .05 opacity. */
+  --shadow-2: 0 8px 24px rgba(10,13,18,.05), 0 2px 6px rgba(10,13,18,.04);
+  --shadow-3: 0 20px 48px rgba(10,13,18,.05), 0 6px 14px rgba(10,13,18,.04);
 
   /* Component-level semantics */
   --space-inset:   var(--sp-6);
@@ -222,6 +223,7 @@ html[data-theme="dark"] {
   --color-link:          var(--c-blue-300);
   --color-border:        color-mix(in srgb, var(--c-mist-50) 12%, transparent);
   --color-border-strong: color-mix(in srgb, var(--c-mist-50) 22%, transparent);
+  --color-border-input:  var(--c-mist-400);
   --color-focus:         var(--c-red-400);
   --color-success:       var(--c-green-400);
 
@@ -245,7 +247,6 @@ html[data-theme="dark"] {
   --glow-cta:    rgba(222, 31, 39, 0.22);
 
   /* Graticule reads brighter on the dark bench; sweep glows phosphor-red */
-  --graticule-line:  color-mix(in srgb, var(--c-mist-50) 9%, transparent);
   --graticule-sweep: color-mix(in srgb, var(--c-red-400) 65%, transparent);
 
   /* Photos on the dark bench: deeper foot gradient + stronger red phosphor tint */

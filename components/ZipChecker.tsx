@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { BUSINESS } from "@/lib/business";
 import { COVERED_ZIPS } from "@/lib/service-area";
+import { townForZip } from "@/lib/zip-towns";
 import { Icon } from "@/components/ui/Icon";
 import styles from "./ZipChecker.module.css";
 
@@ -38,16 +39,16 @@ export function ZipChecker({ className }: { className?: string }) {
         aria-describedby="zip-check-result"
       />
       <p id="zip-check-result" className={styles.result} role="status" aria-live="polite">
-        {!complete && "Enter all 5 digits to check coverage."}
+        {!complete && "Type your zip for a yes or no."}
         {complete && covered && (
           <span className={styles.covered}>
             <Icon name="check" size={18} className={styles.resultIcon} />
-            {`Yes, we cover ${digits}.`}
+            {`Yes. We come to ${townForZip(digits) ?? digits}.`}
           </span>
         )}
         {complete && !covered && (
           <span>
-            {"Not on our list yet. Call "}
+            {"Not on our list. Call "}
             <a href={BUSINESS.phoneHref} className={styles.resultLink}>
               {BUSINESS.phone}
             </a>

@@ -1,0 +1,266 @@
+/* Phone: three stacked stops on one red line. 1000px and up: brands, routes and
+   shop side by side, on one line that branches to each route and rejoins. */
+.wrap {
+  background: var(--color-bg);
+}
+
+.head {
+  max-width: 44rem;
+  margin-bottom: var(--sp-12);
+}
+
+.title {
+  margin-bottom: var(--sp-4);
+  font-size: var(--fs-display-sm);
+  color: var(--color-text);
+}
+
+.lede {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-base);
+  color: var(--color-text-muted);
+}
+
+.map {
+  position: relative;
+  display: grid;
+  gap: var(--sp-6);
+}
+
+.map::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--sp-8);
+  left: var(--sp-8);
+  width: 3px;
+  background: var(--color-accent);
+}
+
+.brands,
+.route,
+.shop {
+  position: relative;
+  padding: var(--sp-6);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--card-radius);
+  background: var(--color-surface);
+}
+
+.panelTitle,
+.routeTitle,
+.shopTitle {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-black);
+  line-height: var(--lh-snug);
+  color: var(--color-text);
+}
+
+.group {
+  margin-block: var(--sp-5) var(--sp-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+}
+
+.chip,
+.plain {
+  display: inline-block;
+  padding-block: var(--sp-1);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+}
+
+.chip {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 4px;
+}
+
+.chip:hover {
+  color: var(--color-accent-text);
+}
+
+.routes {
+  display: grid;
+  gap: var(--sp-6);
+}
+
+.route {
+  background: var(--color-bg);
+}
+
+.sign {
+  margin-top: var(--sp-1);
+  line-height: var(--lh-base);
+  color: var(--color-text-muted);
+}
+
+.move {
+  margin-top: var(--sp-2);
+  line-height: var(--lh-base);
+  color: var(--color-text);
+}
+
+.companies {
+  display: grid;
+  gap: var(--sp-3) var(--sp-5);
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.company {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+}
+
+.companyName {
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+.via {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-base);
+  color: var(--color-text-muted);
+}
+
+.claim {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding-block: var(--sp-1);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-text);
+}
+
+.claim:hover {
+  text-decoration: underline;
+}
+
+.shop {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+.shop > * {
+  color: var(--color-on-accent);
+}
+
+.shopBody {
+  margin-block: var(--sp-2) var(--sp-5);
+  line-height: var(--lh-base);
+}
+
+.shopCall {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--tap-min);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-black);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* The page-wide focus ring is red, which would vanish on the red panel. */
+.shopCall:focus-visible {
+  outline-color: var(--color-on-accent);
+}
+
+.note {
+  max-width: 52rem;
+  margin-top: var(--sp-8);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-base);
+  color: var(--color-text-subtle);
+}
+
+.noteLink {
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 700px) {
+  .companies {
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .map {
+    --track: 3.5rem;
+    --half: calc(var(--track) / 2 + 2px);   /* 2px overlap: offsets start inside the card border */
+    grid-template-columns: 14rem minmax(0, 1fr) 13.5rem;
+    align-items: center;
+    column-gap: var(--track);
+  }
+
+  .map::before {
+    display: none;
+  }
+
+  .routes {
+    isolation: isolate;
+    gap: var(--sp-5);
+  }
+
+  /* The branch line, drawn per card so it always meets the card's middle
+     whatever its height. The card's own background hides the part behind it. */
+  .route::before,
+  .route::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-inline: calc(-1 * var(--half));
+  }
+
+  .route::before {
+    top: calc(50% - 1.5px);
+    height: 3px;
+    background: var(--color-accent);
+  }
+
+  .route::after {
+    top: 0;
+    bottom: calc(-1 * var(--sp-5) - 2px);
+    border-inline: 3px solid var(--color-accent);
+  }
+
+  .route:first-child::after {
+    top: calc(50% - 1.5px);
+  }
+
+  .route:last-child::after {
+    bottom: calc(50% - 1.5px);
+  }
+
+  .brands::after,
+  .shop::before {
+    content: "";
+    position: absolute;
+    top: calc(50% - 1.5px);
+    width: var(--half);
+    height: 3px;
+    background: var(--color-accent);
+  }
+
+  .brands::after {
+    left: 100%;
+  }
+
+  .shop::before {
+    right: 100%;
+  }
+}

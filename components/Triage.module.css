@@ -22,7 +22,7 @@
   font-size: var(--fs-lg);
   color: var(--color-text);
   background: var(--color-bg);
-  border: 2px solid var(--color-border-strong);
+  border: 2px solid var(--color-border-input);
   border-radius: var(--radius-md);
   transition: border-color var(--action-duration) var(--action-ease),
     box-shadow var(--action-duration) var(--action-ease);

@@ -16,6 +16,15 @@
   border-radius: var(--figure-radius);
 }
 
+.cutout .frame {
+  overflow: visible;
+  background: none;
+}
+
+.cutout .img {
+  height: auto;
+}
+
 /* When a ratio is requested, the frame becomes an aspect box for the fill image. */
 .frame[style*="--ratio"] {
   aspect-ratio: var(--ratio);

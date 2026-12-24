@@ -1,6 +1,7 @@
 import { BUSINESS, SERVICES, NAV_LINKS } from "@/lib/business";
 import { SERVICE_AREA_PAGES, SERVED_CITIES } from "@/lib/service-area";
-import { BRANDS } from "@/lib/brands";
+import { APPLIANCE_TYPES, BRANDS } from "@/lib/brands";
+import { TV_BRANDS } from "@/lib/tv-brands";
 import { SYMPTOMS, symptomsByService } from "@/lib/symptoms";
 import { SAMPLE, SAMPLE_PHRASE, paceDisplay } from "@/lib/shares";
 
@@ -92,6 +93,9 @@ and get a technician. Shares describe machines people called this shop about,
 mostly warranty work; they are not national failure rates or brand rankings.
 
 - All guides: ${BUSINESS.url}/fix
+${APPLIANCE_TYPES.map((a) => `- ${a.label} repair (in-home): ${BUSINESS.url}/appliance/${a.slug}-repair`).join("\n")}
+${TV_BRANDS.map((b) => `- ${b.name} TV repair (shop drop-off, authorized): ${BUSINESS.url}/tv/${b.slug}`).join("\n")}
+- Turntable and record player repair (shop drop-off): ${BUSINESS.url}/audio/turntable-repair
 - Behavior that is often normal, not a fault: ${BUSINESS.url}/is-this-normal
 
 ## What a repair costs

@@ -1,0 +1,96 @@
+.wrap {
+  background: var(--gradient-feature);
+}
+
+.inner {
+  display: grid;
+  gap: var(--sp-12);
+}
+
+.h2 {
+  font-size: var(--fs-display-sm);
+  color: var(--color-text);
+  margin-bottom: var(--sp-5);
+  text-wrap: balance;
+}
+
+.body {
+  max-width: 32rem;
+  font-size: var(--fs-lg);
+  line-height: var(--lh-base);
+  color: var(--color-text-muted);
+}
+
+.points {
+  display: grid;
+  gap: var(--sp-3);
+  margin-top: var(--sp-8);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+}
+
+.charts {
+  display: grid;
+  gap: var(--sp-6);
+}
+
+.chart {
+  padding: var(--sp-6);
+  border-radius: var(--card-radius);
+  background: var(--color-bg);
+  box-shadow: var(--card-shadow);
+}
+
+.chartTitle {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-black);
+  color: var(--color-text);
+}
+
+/* The card is the group; ShareBars' own rules would double it. */
+.chart .bars {
+  border-top: 0;
+}
+
+.chart .bars > li {
+  border-bottom: 0;
+  padding-block: var(--sp-3);
+}
+
+.chart .bars > li span {
+  font-size: var(--fs-base);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+  padding-block: var(--sp-1);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-text);
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.source {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-base);
+  color: var(--color-text-subtle);
+}
+
+@media (min-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr 1.1fr;
+    gap: var(--sp-16);
+    align-items: start;
+  }
+
+  .copy {
+    position: sticky;
+    top: var(--sp-24);
+  }
+}

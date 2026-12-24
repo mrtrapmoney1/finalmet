@@ -1,11 +1,12 @@
 "use client";
 
-import { useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { BUSINESS, SERVICES } from "@/lib/business";
 import type { TriageSymptom } from "@/lib/symptoms";
 import type { ApplianceSlug, TriageBrandHint } from "@/lib/brands";
 import { prepare, rank, type Candidate } from "@/lib/match";
+import { brandIn } from "@/lib/brand-hint";
 import { track } from "@/lib/track";
 import { Icon } from "@/components/ui/Icon";
 import styles from "./Triage.module.css";
@@ -51,6 +52,9 @@ function answerFor(symptom: TriageSymptom) {
  * as real links on the same page. With no JS the search box is inert but every
  * symptom remains browsable and crawlable — the same contract as ZipChecker.
  */
+/** How long typing must pause before the search counts as finished. */
+const SEARCH_SETTLED_MS = 1500;
+
 interface TriageProps {
   /** From `symptomCandidates()` on the server, so lib/symptoms.ts and
    *  lib/glossary.ts never ship in this client bundle. */
@@ -62,12 +66,6 @@ interface TriageProps {
   brandHints?: readonly TriageBrandHint[];
   applianceOf?: Readonly<Record<string, ApplianceSlug>>;
   className?: string;
-}
-
-/** The authorized brand the query names for this symptom's service, if any. */
-function brandIn(query: string, service: string, hints: readonly TriageBrandHint[]) {
-  const q = ` ${query.toLowerCase().replace(/[^a-z0-9&é]+/g, " ")} `;
-  return hints.find((h) => h.service === service && h.aliases.some((a) => q.includes(` ${a} `)));
 }
 
 export function Triage({
@@ -91,13 +89,21 @@ export function Triage({
   function onChange(value: string) {
     setQuery(value);
     setActive(-1);
-    // One event per session tells us whether the front door gets used at all;
-    // the no-match cases are the backlog of demand we don't answer yet.
-    if (!searched.current && value.trim().length >= 3) {
-      searched.current = true;
-      track("triage_search", { query: value.trim().slice(0, 60) });
-    }
   }
+
+  // One event per visit, once typing pauses: whether the search gets used, and
+  // the misses, which are demand we don't answer yet. Digits are removed so a
+  // phone, address or claim number typed here never reaches Google.
+  const topSlug = results[0]?.item.slug ?? "none";
+  useEffect(() => {
+    const typed = query.trim();
+    if (searched.current || typed.length < 3) return;
+    const id = window.setTimeout(() => {
+      searched.current = true;
+      track("triage_search", { query: typed.replace(/\d+/g, "#").slice(0, 60), answer: topSlug });
+    }, SEARCH_SETTLED_MS);
+    return () => window.clearTimeout(id);
+  }, [query, topSlug]);
 
   function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
     if (e.key === "Escape") {
@@ -116,10 +122,20 @@ export function Triage({
   }
 
   const selectedResult = active >= 0 ? results[active] : results[0];
-  // Tier 2 in scoreCandidate (a phrase containing the query, or vice versa) and
+  // Tier 2 in lib/match.ts (a phrase containing the query, or vice versa) and
   // above is a real match; below that is token-overlap-only and should say so
   // rather than answering "yes" with the same confidence as an exact hit.
   const confident = (selectedResult?.score ?? 0) >= 600;
+  // "samsung" alone names no problem, but it still deserves a yes.
+  const brandOnly = open ? undefined : brandIn(query, null, brandHints);
+
+  const announcement = selectedResult
+    ? `${confident ? "" : "Closest match: "}${selectedResult.item.label}. The answer is below.`
+    : brandOnly
+      ? `We're an authorized ${brandOnly.name} servicer. Add what it's doing.`
+      : query.trim()
+        ? `Not listed. Call ${BUSINESS.phone} and describe it.`
+        : "";
   const hint = selectedResult ? brandIn(query, selectedResult.item.service, brandHints) : undefined;
   const hintAppliance = selectedResult ? applianceOf[selectedResult.item.slug] : undefined;
   const brand = hint && {
@@ -133,7 +149,7 @@ export function Triage({
   return (
     <div className={`${styles.wrap} ${className}`}>
       <label htmlFor={inputId} className={styles.label}>
-        What broke?
+        What&apos;s it doing? Get a straight answer
       </label>
 
       <input
@@ -152,8 +168,18 @@ export function Triage({
         autoComplete="off"
       />
 
-      {query.trim() && !open && (
-        <p className={styles.miss} role="status" aria-live="polite">
+      {brandOnly && (
+        <p className={styles.miss}>
+          Yes. We&apos;re an authorized {brandOnly.name} servicer. Add what it&apos;s doing, or see{" "}
+          <Link href={brandOnly.href} className={styles.missLink}>
+            {`${brandOnly.name} repair`}
+          </Link>
+          .
+        </p>
+      )}
+
+      {query.trim() && !open && !brandOnly && (
+        <p className={styles.miss}>
           We may still fix it, that one just isn&apos;t listed yet. Call{" "}
           <a href={BUSINESS.phoneHref} className={styles.missLink}>
             {BUSINESS.phone}
@@ -183,10 +209,10 @@ export function Triage({
         </ul>
       )}
 
-      {/* Announce only the matched label, not the whole card, so arrowing
-          through results doesn't re-read a paragraph on every keypress. */}
-      <p className="sr-only" role="status" aria-live="polite">
-        {selectedResult ? `${selectedResult.item.label}.` : ""}
+      {/* Always mounted, so screen readers announce every change. Short on
+          purpose: arrowing through results must not re-read a paragraph. */}
+      <p className="sr-only" role="status">
+        {announcement}
       </p>
 
       {selectedResult && (

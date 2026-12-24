@@ -1,0 +1,26 @@
+/* Town names with their zips. No box or rule per row: columns and space do the grouping. */
+.towns {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: var(--sp-5) var(--sp-6);
+}
+
+.wide {
+  grid-column: 1 / -1;
+  max-width: 60rem;
+}
+
+.town {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+}
+
+.zips {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-base);
+  color: var(--color-text-muted);
+}

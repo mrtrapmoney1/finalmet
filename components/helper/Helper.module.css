@@ -1,0 +1,451 @@
+/* The repair helper. Quiet on purpose: an ink button, not a red one, because
+   red means "start the repair" everywhere else on the site. */
+.launcher {
+  position: fixed;
+  right: max(var(--sp-4), env(safe-area-inset-right));
+  bottom: max(var(--sp-4), env(safe-area-inset-bottom));
+  /* Under the header, so an open menu covers it. */
+  z-index: calc(var(--z-header) - 1);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 3rem;
+  padding: var(--sp-2) var(--sp-5);
+  border: 1px solid var(--color-bg);
+  border-radius: var(--radius-full);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font: inherit;
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(10, 13, 18, 0.18);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.launcher[hidden] {
+  display: none;
+}
+
+.launcher:hover {
+  transform: translateY(-2px);
+}
+
+.launcher:active {
+  transform: translateY(0);
+}
+
+/* The same way in, from inside a guide. */
+.inPage {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--tap-min);
+  margin-top: var(--sp-6);
+  padding: var(--sp-2) var(--sp-5);
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+
+.inPage:hover {
+  background: var(--color-surface-2);
+}
+
+.panel {
+  position: fixed;
+  inset: auto var(--sp-6) var(--sp-6) auto;
+  z-index: var(--z-overlay);
+  width: 25.5rem;
+  max-width: none;
+  height: min(42rem, calc(100dvh - 7rem));
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--card-radius);
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: 0 24px 64px rgba(10, 13, 18, 0.22);
+}
+
+.panel::backdrop {
+  background: rgba(10, 13, 18, 0.5);
+}
+
+.frame {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-3) var(--sp-4) var(--sp-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.title {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+}
+
+.sub {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--color-surface-2);
+}
+
+.log {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--sp-5);
+  line-height: var(--lh-base);
+}
+
+.past {
+  display: grid;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-5);
+}
+
+.asked {
+  color: var(--color-text-muted);
+}
+
+.you {
+  justify-self: end;
+  max-width: 85%;
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-2);
+  font-weight: var(--fw-semibold);
+  overflow-wrap: anywhere;
+}
+
+.live {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-4);
+  outline: none;
+}
+
+/* A short rise says "this is what changed". */
+@media (prefers-reduced-motion: no-preference) {
+  .live {
+    animation: rise var(--dur-base) var(--ease);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(10px);
+  }
+}
+
+.live p > a,
+.live li > a,
+.link {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ask {
+  padding: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.choice {
+  min-height: var(--tap-min);
+  padding: var(--sp-2) var(--sp-4);
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.choice:hover {
+  background: var(--color-surface-2);
+}
+
+.choice:active {
+  transform: translateY(1px);
+}
+
+.say {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.say label {
+  font-weight: var(--fw-semibold);
+}
+
+.sayRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--sp-2);
+}
+
+.sayRow input {
+  min-height: var(--tap-min);
+  padding: var(--sp-2) var(--sp-4);
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.sayRow button {
+  display: grid;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-text);
+  color: var(--color-bg);
+  cursor: pointer;
+}
+
+.causes {
+  display: grid;
+  gap: var(--sp-1);
+  margin-top: var(--sp-2);
+  padding-left: var(--sp-5);
+  list-style: disc;
+}
+
+.stop {
+  color: var(--color-text-muted);
+}
+
+.stop strong {
+  color: var(--color-text);
+}
+
+.check {
+  padding: var(--sp-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-2);
+}
+
+.pair .choice {
+  text-align: center;
+}
+
+.meta {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.link {
+  min-height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.danger {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-3);
+  padding: var(--sp-5);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-md);
+}
+
+.coverage {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.coverage legend {
+  margin-bottom: var(--sp-2);
+}
+
+.tick {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: var(--tap-min);
+  cursor: pointer;
+}
+
+.tick input {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--color-text);
+}
+
+.next {
+  justify-self: start;
+}
+
+.places {
+  display: grid;
+  gap: var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.places li {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-1);
+}
+
+.note {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  overflow-wrap: anywhere;
+}
+
+.note ul {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.noteHead {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.reach {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.where {
+  font-weight: var(--fw-bold);
+}
+
+/* Closed: the email leads, as in StartRepair. */
+.reach[data-open="false"] .call {
+  order: 1;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-1) var(--sp-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.foot > a {
+  margin-left: auto;
+}
+
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding: 0 var(--sp-2);
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.quiet:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.quiet:disabled {
+  color: var(--color-text-subtle);
+  cursor: default;
+}
+
+.panel :is(button, input, a):focus-visible,
+.launcher:focus-visible,
+.inPage:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Phones: a sheet from the bottom edge, with the page still visible above it. */
+@media (max-width: 599px) {
+  .panel {
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 88dvh;
+    border-width: 1px 0 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .foot {
+    padding-bottom: max(var(--sp-1), env(safe-area-inset-bottom));
+  }
+}
+
+@media print {
+  .launcher,
+  .inPage,
+  .panel {
+    display: none;
+  }
+}

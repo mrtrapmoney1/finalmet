@@ -63,128 +63,6 @@
   line-height: var(--lh-base);
 }
 
-/* Segments — multiple markets, same good news */
-.segments {
-  background: var(--color-bg);
-}
-
-.segGrid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--sp-5);
-}
-
-.segCard {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--card-radius);
-  overflow: hidden;
-  transition: border-color var(--action-duration) var(--action-ease),
-    transform var(--action-duration) var(--action-ease);
-}
-
-/* The card carries one stretched link (.segLink), so keyboard focus lands on that
-   link while the ring reads as the whole card. */
-.segCard:focus-within {
-  border-color: var(--color-accent);
-}
-
-/* Category photo bleeds to the card's top edge; the body keeps the inset. */
-.segPhoto {
-  width: 100%;
-}
-
-.segCard > :not(.segPhoto) {
-  margin-inline: var(--sp-8);
-}
-
-.segCard > .segTag {
-  margin-top: var(--sp-6);
-}
-
-.segCard > .pills {
-  margin-bottom: var(--sp-6);
-}
-
-/* margin-top:auto pins the action to the card's bottom edge so all four align
-   regardless of how many lines the copy above runs to. */
-.segCard > .segLink {
-  margin-top: auto;
-  margin-bottom: var(--sp-8);
-}
-
-.segLink {
-  display: inline-flex;
-  align-self: flex-start;
-  align-items: center;
-  gap: var(--sp-2);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
-  color: var(--color-accent-text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--color-accent);
-}
-
-/* Stretched hit area: the whole card is clickable, but only this link is in the
-   tab order and the accessible name stays the named action, not the card's text. */
-.segLink::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-.segLink svg {
-  transition: transform var(--dur-fast) var(--ease-out-expo);
-}
-
-.segCard:hover .segLink svg {
-  transform: translateX(3px);
-}
-
-.segCard:hover {
-  border-color: var(--color-accent);
-  transform: translateY(-3px);
-}
-
-.segTag {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-accent-text);
-  margin-bottom: var(--sp-3);
-}
-
-.segTitle {
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-bold);
-  letter-spacing: -0.01em;
-  color: var(--color-text);
-  margin-bottom: var(--sp-2);
-}
-
-.segLine {
-  font-size: var(--fs-base);
-  color: var(--color-text-muted);
-  line-height: var(--lh-base);
-  margin-bottom: var(--sp-6);
-}
-
-.segCoversLabel {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-  margin-top: auto;
-  margin-bottom: var(--sp-3);
-}
-
 /* Steps */
 .steps {
   background: var(--color-surface);
@@ -369,40 +247,6 @@
   transform: translateX(3px);
 }
 
-/* Appealing pill cluster */
-.pills {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  gap: var(--sp-3);
-}
-
-/* Flat coverage tags — square hairline, monospace label, no rounded chips,
-   no glowing dot, no hover-lift. Reads as a covered-systems list. */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-text);
-  padding: var(--sp-2) var(--sp-3);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  cursor: default;
-  transition: border-color var(--action-duration) var(--action-ease),
-    color var(--action-duration) var(--action-ease),
-    background var(--action-duration) var(--action-ease);
-}
-
-.pill:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent-text);
-  background: color-mix(in srgb, var(--color-accent) 6%, var(--color-surface));
-}
-
 .disclaimer {
   margin-top: var(--sp-10);
   padding: var(--sp-5) var(--sp-6);
@@ -464,6 +308,11 @@
   list-style: none;
 }
 
+/* .faqItem clips anything outside it, so the ring goes inside. */
+.faqQ:focus-visible {
+  outline-offset: -4px;
+}
+
 .faqQ::-webkit-details-marker {
   display: none;
 }
@@ -487,9 +336,6 @@
 }
 
 @media (min-width: 700px) {
-  .segGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .stepGrid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -504,11 +350,5 @@
   .askList {
     grid-template-columns: repeat(3, 1fr);
     gap: var(--sp-8);
-  }
-}
-
-@media (min-width: 1040px) {
-  .segGrid {
-    grid-template-columns: repeat(4, 1fr);
   }
 }

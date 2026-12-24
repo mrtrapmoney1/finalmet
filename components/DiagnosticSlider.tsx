@@ -28,7 +28,6 @@ export function DiagnosticSlider({
     <div className={styles.wrap} style={cssVars({ "--reveal": `${v}%` })}>
       <Figure
         name={name}
-        alt={label}
         ratio={16 / 10}
         overlay={false}
         priority={priority}
@@ -46,6 +45,7 @@ export function DiagnosticSlider({
         value={v}
         onChange={(e) => setV(Number(e.target.value))}
         className={styles.range}
+        aria-valuetext={`${v}% revealed`}
         aria-label={`${label}: drag to reveal the diagnostic scan overlay`}
       />
     </div>

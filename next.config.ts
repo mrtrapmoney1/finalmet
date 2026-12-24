@@ -53,11 +53,22 @@ const nextConfig: NextConfig = {
   images: {
     // Serve modern formats from our self-hosted JPG sources; AVIF first, WebP fallback.
     formats: ["image/avif", "image/webp"],
+    // Only our own photo folder goes through the image optimizer.
+    localPatterns: [{ pathname: "/images/**", search: "" }],
     // Long cache for immutable, content-hashed optimized variants.
     minimumCacheTTL: 31536000,
   },
   async redirects() {
-    return LEGACY_REDIRECTS.map((r) => ({ ...r, permanent: true }));
+    return [
+      // One host: www and the apex both resolve here, and the canonical is the apex.
+      {
+        source: "/:path*",
+        has: [{ type: "host" as const, value: "www.metrotv-audiotech.com" }],
+        destination: "https://metrotv-audiotech.com/:path*",
+        permanent: true,
+      },
+      ...LEGACY_REDIRECTS.map((r) => ({ ...r, permanent: true })),
+    ];
   },
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];

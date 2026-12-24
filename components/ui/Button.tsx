@@ -37,16 +37,16 @@ export function Button({
     .join(" ");
 
   if (href) {
-    const external = href.startsWith("http") || href.startsWith("tel:");
+    const external = href.startsWith("http") || href.startsWith("tel:") || href.startsWith("mailto:");
     if (external) {
       return (
-        <a className={cls} href={href}>
+        <a className={cls} href={href} onClick={onClick}>
           {children}
         </a>
       );
     }
     return (
-      <Link className={cls} href={href}>
+      <Link className={cls} href={href} onClick={onClick}>
         {children}
       </Link>
     );

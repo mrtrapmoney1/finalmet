@@ -26,10 +26,6 @@
   margin-bottom: var(--sp-8);
 }
 
-.copyPhoto {
-  margin-top: var(--sp-8);
-}
-
 /* Situation Picker — a native radio group. Active state and panel visibility
    are both plain CSS sibling selectors; nothing here needs client JS. If the
    stylesheet itself fails to load, every panel falls back to its default
@@ -58,7 +54,8 @@
   align-items: center;
   gap: var(--sp-3);
   min-height: var(--tap-min);
-  padding: 0 var(--sp-4);
+  padding: var(--sp-2) var(--sp-4);
+  line-height: var(--lh-snug);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-bg);

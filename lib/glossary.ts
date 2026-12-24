@@ -205,7 +205,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     short:
       "A plan you buy that may cover repairs on appliances already in your home.",
     body:
-      "Whether a given repair is covered, and how much of it, is decided by your provider under the terms of your plan, not by us. Open a claim with them first, then ask for Metro TV & Appliances by name.",
+      "Whether a given repair is covered, and how much of it, is decided by your provider under the terms of your plan, not by us. Open a claim with them first, and ask whether you can request Metro TV & Appliances.",
     category: "coverage",
     seeAlso: ["extended-plan", "manufacturer-warranty", "repair-warranty"],
   },
@@ -216,7 +216,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     short:
       "Coverage bought separately that may continue after the manufacturer's warranty ends.",
     body:
-      "Sold by the retailer or a third party rather than the manufacturer. Coverage, deductibles and approvals are set by that provider.",
+      "Usually sold at checkout by the store, or by the brand itself, and often run by a separate plan company. That company sets the coverage, deductibles and approvals.",
     category: "coverage",
     seeAlso: ["home-warranty", "manufacturer-warranty"],
   },
@@ -272,7 +272,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     slug: "repair-warranty",
     term: "Repair warranty",
     aka: ["30-day warranty", "warranty on the work", "guarantee on the repair"],
-    short: "Our own 30-day parts-and-labor coverage on out-of-pocket repairs.",
+    short: "The 30-day parts-and-labor warranty that comes with an out-of-pocket repair.",
     body:
       "It covers defective original manufacturer parts we installed, and recurrence of the same issue from our workmanship. Repairs paid by a warranty or plan follow that provider's terms instead.",
     category: "coverage",

@@ -55,6 +55,9 @@
   mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
 }
 
+/* The edge fade would hide a ring drawn outside. */
+.ticker:focus-visible { outline-offset: -4px; }
+
 .ticker::-webkit-scrollbar { display: none; }
 
 .ticker[data-dragging="true"] { cursor: grabbing; }
@@ -77,14 +80,34 @@
   border-right: 1px solid var(--color-border);
 }
 
-/* Monospace authorization index — counts the manifest instead of decorating it */
-.idx {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-medium);
+@media (prefers-reduced-motion: reduce) {
+  .ticker { cursor: default; }
+}
+
+.coverage {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--tap-min);
+  margin-top: var(--sp-6);
+  font-weight: var(--fw-bold);
   color: var(--color-accent-text);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ticker { cursor: default; }
+.coverage:hover {
+  text-decoration: underline;
+}
+
+.pause {
+  position: relative;
+  min-height: var(--tap-min);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pause:hover {
+  color: var(--color-text);
 }

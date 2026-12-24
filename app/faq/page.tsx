@@ -100,8 +100,8 @@ export default function FaqPage() {
                 {BUSINESS.phone}
               </a>
               <p className={styles.callNote}>{BUSINESS.hours}. Walk-ins welcome.</p>
-              <Button href="/contact" variant="accent">
-                Contact us
+              <Button href="/contact#start" variant="accent">
+                Start my repair
                 <Icon name="arrow" size={18} />
               </Button>
             </div>

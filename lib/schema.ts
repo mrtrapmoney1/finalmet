@@ -138,6 +138,7 @@ export function localServiceJsonLd(
     name: string;
     state: "NE" | "IA";
     cities: string[];
+    record: { towns: string[] };
   },
   /** Authorized appliance brands, named on the page so the markup matches it. */
   brands: string[],
@@ -150,7 +151,7 @@ export function localServiceJsonLd(
     serviceType: "Appliance Repair",
     provider: businessRef(),
     serviceOutput: "In-home repair",
-    areaServed: area.cities.map((c) => ({
+    areaServed: [...new Set([...area.cities, ...area.record.towns])].map((c) => ({
       "@type": "City",
       name: c,
       containedInPlace: { "@type": "State", name: stateName },

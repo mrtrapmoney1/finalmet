@@ -84,8 +84,8 @@ export default function BrandsPage() {
               Bought it at a big store? Who to call
               <Icon name="arrow" size={16} />
             </Link>
-            <Link href="/home-warranty" className={styles.moreFootLink}>
-              Home warranty claims
+            <Link href="/home-warranty#coverage-map" className={styles.moreFootLink}>
+              Which warranty goes with your brand
               <Icon name="arrow" size={16} />
             </Link>
           </div>

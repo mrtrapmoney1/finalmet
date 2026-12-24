@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { Helper } from "@/components/helper/Helper";
 import { MotionRoot } from "@/components/motion/MotionRoot";
 import { Analytics } from "@/components/Analytics";
 import { ConversionEvents } from "@/components/ConversionEvents";
-import { BUSINESS } from "@/lib/business";
+import { BUSINESS, START_REPAIR } from "@/lib/business";
 import { jsonLdScript } from "@/lib/schema";
 import { SERVED_CITIES, SERVED_COUNTIES } from "@/lib/service-area";
 import { assertContentRules } from "@/lib/content-rules";
@@ -148,6 +149,7 @@ export default function RootLayout({
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <Helper contact={START_REPAIR} />
         <MotionRoot />
         <Analytics />
         <ConversionEvents />

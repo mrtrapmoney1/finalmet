@@ -39,10 +39,6 @@ interface ServicesMenuProps {
 export function ServicesMenu({ columns, triggerClassName }: ServicesMenuProps) {
   const [pinned, setPinned] = useState(false);
   const [hovering, setHovering] = useState(false);
-  const [focusWithin, setFocusWithin] = useState(false);
-  // Set by Escape so the panel stays shut while focus sits on the chevron;
-  // cleared when focus leaves the menu or the pointer/chevron reopens it.
-  const [dismissed, setDismissed] = useState(false);
   const wrapRef = useRef<HTMLLIElement>(null);
   const openTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -63,7 +59,6 @@ export function ServicesMenu({ columns, triggerClassName }: ServicesMenuProps) {
 
   const handleMouseEnter = () => {
     clearTimers();
-    setDismissed(false);
     openTimer.current = setTimeout(() => setHovering(true), OPEN_DELAY_MS);
   };
 
@@ -74,7 +69,9 @@ export function ServicesMenu({ columns, triggerClassName }: ServicesMenuProps) {
 
   useEffect(() => clearTimers, []);
 
-  const open = pinned || (!dismissed && (hovering || focusWithin));
+  // Focus alone never opens it: a keyboard user would have to tab through every
+  // link inside to get past it. Enter or Space on the chevron opens and closes.
+  const open = pinned || hovering;
 
   useEffect(() => {
     if (!open) return;
@@ -83,7 +80,6 @@ export function ServicesMenu({ columns, triggerClassName }: ServicesMenuProps) {
         clearTimers();
         setPinned(false);
         setHovering(false);
-        setDismissed(true);
         // Keep keyboard users in place when the panel they were in disappears.
         if (wrapRef.current?.contains(document.activeElement)) chevronRef.current?.focus();
       }
@@ -111,9 +107,6 @@ export function ServicesMenu({ columns, triggerClassName }: ServicesMenuProps) {
     clearTimers();
     setPinned(false);
     setHovering(false);
-    // The clicked link keeps focus across the client navigation, so focus
-    // alone would reopen the panel on the new page.
-    setDismissed(true);
   };
 
   return (
@@ -122,12 +115,8 @@ export function ServicesMenu({ columns, triggerClassName }: ServicesMenuProps) {
       className={styles.wrap}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      onFocus={() => setFocusWithin(true)}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-          setFocusWithin(false);
-          setDismissed(false);
-        }
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPinned(false);
       }}
     >
       <span className={styles.trigger}>
@@ -146,12 +135,11 @@ export function ServicesMenu({ columns, triggerClassName }: ServicesMenuProps) {
           className={styles.chevron}
           aria-expanded={open}
           aria-controls={panelId}
-          aria-label={open ? "Close services menu" : "Open services menu"}
+          aria-label="Services menu"
           onClick={() => {
             clearTimers();
             setHovering(false);
-            setDismissed(false);
-            setPinned((v) => !v);
+            setPinned(!open);
           }}
         >
           <Icon name="arrow" size={12} className={styles.chevronIcon} />

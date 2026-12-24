@@ -226,6 +226,35 @@
   background: var(--color-bg);
 }
 
+/* The full town and zip list: complete in the HTML, folded away for people. */
+.allTowns {
+  margin-top: var(--sp-6);
+}
+
+.allTowns summary {
+  display: list-item;
+  width: fit-content;
+  list-style: disclosure-closed inside;
+  padding-block: var(--sp-3);
+  font-weight: var(--fw-semibold);
+  color: var(--color-accent-text);
+  cursor: pointer;
+}
+
+.allTowns[open] summary {
+  list-style-type: disclosure-open;
+  margin-bottom: var(--sp-4);
+}
+
+/* Brand links inside a card (/service-area/[area]). */
+.brandLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) var(--sp-5);
+  margin-top: var(--sp-4);
+  font-size: var(--fs-sm);
+}
+
 .relatedHead {
   max-width: 44rem;
   margin-bottom: var(--sp-8);

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { Figure } from "@/components/ui/Figure";
+import { ClaimPath } from "./ClaimPath";
 import styles from "./WarrantyTeaser.module.css";
 
 /* Situation Picker: a native radio group drives which panel shows via CSS
@@ -12,16 +12,16 @@ const SITUATIONS = [
   {
     id: "warranty",
     icon: "shield" as const,
-    label: "I have a home warranty",
-    body: "Open a claim with your provider (home warranty, extended plan, or Allstate SquareTrade), then ask for Metro TV & Appliances by name. We handle the paperwork on covered repairs.",
-    href: "/home-warranty#first-steps",
-    action: "See your first steps",
+    label: "I have a warranty or plan",
+    body: "Open the claim with your provider first, then ask whether you can request Metro TV & Appliances. We handle the paperwork on covered repairs.",
+    href: "/home-warranty#coverage-map",
+    action: "Find your coverage",
   },
   {
     id: "unsure",
     icon: "doc" as const,
     label: "Not sure what I have",
-    body: "Some home-insurance policies quietly cover appliances, and manufacturers often let you check warranty status online. A two-minute look could cover the repair before you pay out of pocket.",
+    body: "Check the date you bought it and the receipt. Manufacturers often let you look up a warranty online, and a protection plan usually shows on the receipt.",
     href: "/home-warranty#first-steps",
     action: "Where to look first",
   },
@@ -45,7 +45,7 @@ export function WarrantyTeaser() {
           </h2>
           <p className={styles.lede}>
             Parts pricing swings hard by brand, so repair bills are tough to
-            predict. Carry a home warranty and we can help you put it to work. If
+            predict. Have a warranty or plan and we can help you put it to work. If
             you don&apos;t, we&apos;ll walk you through the options before any
             work begins.
           </p>
@@ -53,13 +53,6 @@ export function WarrantyTeaser() {
             How warranty service works
             <Icon name="arrow" size={20} />
           </Button>
-          <Figure
-            name="kitchen"
-            ratio={16 / 9}
-            sizes="(min-width: 900px) 40vw, 100vw"
-            caption="In-home appliance service across 200+ zip codes"
-            className={`${styles.copyPhoto} reveal`}
-          />
         </div>
 
         <div
@@ -75,6 +68,7 @@ export function WarrantyTeaser() {
               id={`situation-${s.id}`}
               data-situation={s.id}
               className={styles.tabInput}
+              aria-describedby={`panel-${s.id}`}
               defaultChecked={i === 0}
             />
           ))}
@@ -99,6 +93,9 @@ export function WarrantyTeaser() {
             </div>
           ))}
         </div>
+      </div>
+      <div className="container">
+        <ClaimPath />
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/components/motion/usePrefersReducedMotion";
 import styles from "./Brands.module.css";
 
@@ -14,9 +14,11 @@ import styles from "./Brands.module.css";
 export function BrandsTicker({ brands }: { brands: string[] }) {
   const scroller = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
+  // The visitor's own choice (WCAG 2.2.2). Hover and focus only pause it briefly.
+  const [stopped, setStopped] = useState(false);
 
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || stopped) return;
     const el = scroller.current;
     if (!el) return;
 
@@ -82,9 +84,10 @@ export function BrandsTicker({ brands }: { brands: string[] }) {
       el.removeEventListener("pointerup", onUp);
       el.removeEventListener("pointercancel", onUp);
     };
-  }, [reduced]);
+  }, [reduced, stopped]);
 
   return (
+    <>
     <div
       className={`${styles.ticker} reveal`}
       ref={scroller}
@@ -93,23 +96,29 @@ export function BrandsTicker({ brands }: { brands: string[] }) {
       aria-label="Authorized brands we service"
     >
       <ul className={styles.track}>
-        {brands.map((b, i) => (
+        {brands.map((b) => (
           <li key={b} className={styles.brand}>
-            <span className={styles.idx}>{String(i + 1).padStart(2, "0")}</span>
             {b}
           </li>
         ))}
       </ul>
       {!reduced && (
         <ul className={styles.track} aria-hidden="true">
-          {brands.map((b, i) => (
+          {brands.map((b) => (
             <li key={`dup-${b}`} className={styles.brand}>
-              <span className={styles.idx}>{String(i + 1).padStart(2, "0")}</span>
               {b}
             </li>
           ))}
         </ul>
       )}
     </div>
+    {!reduced && (
+      <div className="container">
+        <button type="button" className={styles.pause} onClick={() => setStopped((s) => !s)}>
+          {stopped ? "Start scrolling" : "Pause scrolling"}
+        </button>
+      </div>
+    )}
+    </>
   );
 }

@@ -10,9 +10,10 @@ import { SAMPLE, SAMPLE_PHRASE, paceDisplay } from "@/lib/shares";
 import { pageMeta } from "@/lib/seo";
 import { serviceJsonLd, breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
 import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
+import { OpenHelper } from "@/components/helper/OpenHelper";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { CTA } from "@/components/sections/CTA";
+import { CTA, ctaBodyFor } from "@/components/sections/CTA";
 import { ShareBars } from "@/components/content/ShareBars";
 import type { ImageName } from "@/lib/images";
 import styles from "@/components/content/GuidePage.module.css";
@@ -62,6 +63,9 @@ export async function generateMetadata({
     path: `/fix/${symptom.slug}`,
   });
 }
+
+/** Guides that link up to /audio/turntable-repair. */
+const TURNTABLE_GUIDES = new Set(["turntable-wont-spin", "turntable-speed", "turntable-skipping", "phono-hum"]);
 
 /** Max sibling guides linked from a guide. /fix lists every guide in full. */
 const RELATED_LIMIT = 3;
@@ -117,6 +121,10 @@ export default async function SymptomPage({
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
 
   const { related, relatedHeading } = relatedGuides(symptom);
+  const applianceHub =
+    symptom.slug === "appliance-error-code"
+      ? undefined
+      : APPLIANCE_TYPES.find((a) => a.symptoms.includes(symptom.slug));
   const label = symptom.label.charAt(0).toLowerCase() + symptom.label.slice(1);
 
   // One trail drives the visible <Breadcrumbs> and the JSON-LD both.
@@ -158,6 +166,10 @@ export default async function SymptomPage({
                 <Button href="#checks" variant="accent" size="lg">
                   Checks first
                   <Icon name="arrow" size={20} />
+                </Button>
+                <Button href={BUSINESS.phoneHref} variant="outline" size="lg">
+                  <Icon name="phone" size={20} />
+                  Call {BUSINESS.phone}
                 </Button>
               </div>
             </>
@@ -230,6 +242,7 @@ export default async function SymptomPage({
                     </li>
                   ))}
                 </ol>
+                <OpenHelper>Walk me through it</OpenHelper>
               </div>
               <div className={`${styles.stop} reveal`} role="note">
                 <p className={styles.stopLabel}>
@@ -393,12 +406,24 @@ export default async function SymptomPage({
                 Service details
                 <Icon name="arrow" size={16} />
               </Link>
+              {applianceHub && (
+                <Link href={`/appliance/${applianceHub.slug}-repair`} className={styles.moreFootLink}>
+                  {applianceHub.label} repair
+                  <Icon name="arrow" size={16} />
+                </Link>
+              )}
+              {TURNTABLE_GUIDES.has(symptom.slug) && (
+                <Link href="/audio/turntable-repair" className={styles.moreFootLink}>
+                  Turntable repair
+                  <Icon name="arrow" size={16} />
+                </Link>
+              )}
             </div>
           </div>
         </section>
       )}
 
-      <CTA photo={CTA_PHOTO_BY_SERVICE[service.slug] ?? "workbench"} />
+      <CTA body={ctaBodyFor(service)} photo={CTA_PHOTO_BY_SERVICE[service.slug] ?? "workbench"} item={applianceHub?.slug ?? service.slug} />
     </>
   );
 }

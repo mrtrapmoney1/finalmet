@@ -95,13 +95,6 @@ export function Footer() {
               Get Directions
               <Icon name="arrow" size={16} />
             </a>
-            {/* The Google Business Profile listing, where the reviews are. A
-                directions link routes someone to the door; this is the one that
-                carries social proof. */}
-            <a href={BUSINESS.mapUrl} className={styles.directions}>
-              Read Our Reviews
-              <Icon name="arrow" size={16} />
-            </a>
           </div>
         </div>
       </div>

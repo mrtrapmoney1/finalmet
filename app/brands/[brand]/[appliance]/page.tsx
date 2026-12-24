@@ -215,7 +215,7 @@ export default async function BrandAppliancePage({ params }: Params) {
         </div>
       </section>
 
-      <CTA photo="kitchen" />
+      <CTA photo="kitchen" item={appliance.slug} />
     </>
   );
 }

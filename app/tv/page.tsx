@@ -2,9 +2,11 @@ import { ServiceDetail } from "@/components/ServiceDetail";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "TV Repair, Lincoln, NE",
+  // "tv repair lincoln ne" ranks near the top but draws almost no clicks: the
+  // snippet now names the symptoms and brands people search with.
+  title: "TV Repair in Lincoln, NE: Samsung, LG, Sony & More",
   description:
-    "Board-level TV repair at our Lincoln shop: PSU, T-Con, LED driver and A-board work for homes and the local businesses that run screens all day.",
+    "TV won't turn on, no picture, or lines on the screen? Board-level repair at our Lincoln shop, authorized for Samsung, LG, Sony, Vizio and TCL. Walk-in drop-off.",
   path: "/tv",
 });
 

@@ -1,0 +1,9 @@
+.start {
+  background: var(--color-bg);
+}
+
+.title {
+  font-size: var(--fs-display-sm);
+  color: var(--color-text);
+  margin-bottom: var(--sp-10);
+}

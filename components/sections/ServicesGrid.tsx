@@ -1,80 +1,57 @@
 import Link from "next/link";
-import { SERVICES, deliveryLabel } from "@/lib/business";
-import { Icon, type IconName } from "@/components/ui/Icon";
+import { SERVICES, deliveryLabel, type ServiceSlug } from "@/lib/business";
+import { Icon } from "@/components/ui/Icon";
 import { Figure } from "@/components/ui/Figure";
 import type { ImageName } from "@/lib/images";
-import { cssVars } from "@/lib/css-vars";
 import styles from "./ServicesGrid.module.css";
 
-const ICON_BY_SLUG: Record<string, IconName> = {
-  appliance: "home",
-  tv: "tv",
-  commercial: "bolt",
-  audio: "speaker",
+/* Two-ink prints made from photos (our own vans, licensed stock for the rest).
+   Keyed by service, so a new service without a print fails the build. */
+const PRINT: Record<ServiceSlug, ImageName> = {
+  appliance: "print-vans",
+  tv: "print-tv",
+  commercial: "print-kitchen",
+  audio: "print-receiver",
 };
 
-const PHOTO_BY_SLUG: Record<string, ImageName> = {
-  appliance: "washer",
-  tv: "tv-living",
-  commercial: "kitchen",
-  audio: "bookshelf-speakers",
-};
-
+/** The four services, each introduced by the customer who calls about it. */
 export function ServicesGrid() {
   return (
     <section className={`section ${styles.wrap}`} aria-labelledby="services-heading">
       <div className="container">
         <div className={`${styles.head} reveal`}>
-          <p className="eyebrow">What We Repair</p>
           <h2 id="services-heading" className={`${styles.title} display`}>
-            Four specialties<span className="dot">.</span> One standard<span className="dot">.</span>
+            Who calls us<span className="dot">.</span>
           </h2>
           <p className={styles.lede}>
-            In-home visit or shop drop-off, diagnosed to the root cause and
-            repaired with original manufacturer parts.
+            Four kinds of customer. We go to the house for appliances;
+            everything else gets fixed at the shop.
           </p>
         </div>
 
-        <p className={styles.swipeHint} aria-hidden="true">
-          Swipe for all four
-          <Icon name="arrow" size={15} />
-        </p>
-
         <ul className={styles.grid}>
-          {SERVICES.map((s, i) => (
-            <li key={s.slug} className="reveal" style={cssVars({ "--reveal-delay": `${i * 80}ms` })}>
+          {SERVICES.map((s) => (
+            <li key={s.slug} className={`${styles.cell} reveal`}>
               <Link href={`/${s.slug}`} className={styles.card}>
-                <span className={styles.media}>
-                  <Figure
-                    name={PHOTO_BY_SLUG[s.slug] ?? "repair-hands"}
-                    ratio={16 / 9}
-                    framed={false}
-                    sizes="(min-width: 1040px) 22vw, (min-width: 700px) 45vw, 78vw"
-                    className={styles.photo}
-                  />
-                  <span className={styles.scan} aria-hidden="true" />
-                  <span className={styles.icon} aria-hidden="true">
-                    <Icon name={ICON_BY_SLUG[s.slug] ?? "wrench"} size={22} />
-                  </span>
-                </span>
-                <span className={styles.body}>
-                  <span className={styles.delivery}>
-                    {deliveryLabel(s)}
-                  </span>
-                  <h3 className={styles.cardTitle}>{s.title}</h3>
-                  <p className={styles.cardText}>{s.description}</p>
-                  <ul className={styles.caps} aria-label={`${s.title}: board-level capabilities`}>
-                    {s.capabilities.map((c) => (
-                      <li key={c} className={styles.cap}>
-                        {c}
-                      </li>
-                    ))}
-                  </ul>
-                  <span className={styles.cardLink}>
-                    Learn more
-                    <Icon name="arrow" size={16} />
-                  </span>
-                </span>
+                <Figure
+                  name={PRINT[s.slug]}
+                  ratio={16 / 10}
+                  overlay={false}
+                  framed={false}
+                  sizes="(min-width: 800px) 42rem, 100vw"
+                  className={styles.photo}
+                />
+                <div className={styles.body}>
+                  <p className={styles.who}>{s.caller.who}</p>
+                  <p className={styles.line}>{s.caller.line}</p>
+                  <div className={styles.foot}>
+                    <h3 className={styles.service}>
+                      {s.title}
+                      <Icon name="arrow" size={18} />
+                    </h3>
+                    <span className={styles.delivery}>{deliveryLabel(s)}</span>
+                  </div>
+                </div>
               </Link>
             </li>
           ))}

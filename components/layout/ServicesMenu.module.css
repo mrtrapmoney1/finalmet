@@ -62,7 +62,7 @@
 }
 
 /* Pre-hydration/no-JS fallbacks only. Once JS is running, ServicesMenu owns
-   hover (debounced) and focus (instant, but Escape-dismissible) via [data-open];
+   hover (debounced) and the chevron toggle via [data-open];
    a raw :focus-within here would hold the panel open after Escape. */
 :global(html:not(.js)) .wrap:hover .panel,
 :global(html:not(.js)) .wrap:focus-within .panel,
@@ -77,7 +77,7 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--sp-7);
+  gap: var(--sp-6);
 }
 
 .column {

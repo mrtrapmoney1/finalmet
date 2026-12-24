@@ -89,5 +89,47 @@
     "height": 1280,
     "alt": "A chef cooking on a stainless steel range in a commercial kitchen.",
     "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAgCdASoQAAsAA4BaJZwCw7EUi/wVl2vCYAD+8tHScx8LT4dGMP4loEnCrTVNYH1qTkHWJ0dcrbGy3Fw/S7VFM9i5D9RlCZXOyAAA"
+  },
+  "storefront": {
+    "src": "/images/storefront.jpg",
+    "width": 2048,
+    "height": 1152,
+    "alt": "The front of the Metro TV shop in Lincoln: a red Metro TV Audio Tech awning over glass doors, brick walls and a lit open sign.",
+    "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAQCdASoQAAkAA4BaJbACdAEflgV4JDAA/tgSz/EXfEntauMfO1UEWPVrfCyblnC2GUYyl2IERCKP1VYbWsrYdb9XunPOuOJNrwRXP8/vMS215+T1Pcnx/YHJ+njQAAA="
+  },
+  "storefront-cutout": {
+    "src": "/images/storefront-cutout.png",
+    "width": 1415,
+    "height": 1159,
+    "alt": "The front door of Metro TV & Appliances in Lincoln: a red awning reading Metro TV, Audio Tech over glass doors and brick.",
+    "blurDataURL": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4WAoAAAAQAAAADwAADAAAQUxQSD0AAAABYBrbViMKoC4qQdEV5aAZFHo9OQe3pAYiYgIA7b3VWkrOKUYOUZz/MZ+Lwq3ovlLJt0CZWpBhLkaz4t4DAFZQOCBiAAAAUAIAnQEqEAANAAOAWiWwAnR/ABe7R2hZyyV4AP6Cq/DpXPwKLb4JApl4NZwnzHhJZQ5PliqftmpFAFVXp5uLAatntBWKfnW9SwqyzW4zEXI+W0gkd3+q7mzD9O/l41PiOAA="
+  },
+  "print-vans": {
+    "src": "/images/print-vans.jpg",
+    "width": 1600,
+    "height": 960,
+    "alt": "Five Metro TV service vans parked in a row outside the Lincoln shop.",
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAoAA4BaJbACdAEO42N13AAA/rmidTvu9iIGLeqTqvgnQDlav3bbIUJp1Vy36OyFqtaH9uwkve7AAHvU8tjpP/BL+JnBE3xD7UAA"
+  },
+  "print-tv": {
+    "src": "/images/print-tv.jpg",
+    "width": 1600,
+    "height": 1000,
+    "alt": "Two people watching a wall-mounted TV from a couch.",
+    "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAQCdASoQAAoAA4BaJQAAUoR07Zi94AD+6u48Z5qgA/Vs6ZseBXZLfEnBJJqDHhl3ulYA7XgdSsVDdocKH4NrMg+/bvLMBTzK1iChnlM1TUDqy5f7uWGYA509Rh7AAAA="
+  },
+  "print-kitchen": {
+    "src": "/images/print-kitchen.jpg",
+    "width": 1600,
+    "height": 1000,
+    "alt": "Cooks working the line in a busy restaurant kitchen.",
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAoAA4BaJbACdADWwwoeAAD+6Syi3w22jo1xF0mQY1xuWd3j2ue+/CvV4uE1T/8Edrub65LiiXzytDBTCCZIAAA="
+  },
+  "print-receiver": {
+    "src": "/images/print-receiver.jpg",
+    "width": 1600,
+    "height": 1000,
+    "alt": "A vintage stereo receiver with a tuning dial and volume knobs.",
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAoAA4BaJQBYdiHoXWdZAAD+vJOxE2cUa2runM/rg9BNSGQ86CUUIekXPj72TiRtUFmc1isqOM9oOAAAAA=="
   }
 }

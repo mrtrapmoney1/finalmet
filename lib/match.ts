@@ -26,10 +26,63 @@ export function normalize(input: string): string {
     .trim();
 }
 
+/** "won't", "isn't", "no" and "not" are one signal; normalize() has already
+ *  split the apostrophe off, so the forms to catch are "won", "isn" and so on. */
+const NEGATION = new Set([
+  "not", "no", "won", "wont", "isn", "isnt", "doesn", "doesnt", "don", "dont", "can", "cant", "cannot", "never",
+]);
+
+/** Light stemming, so "heating", "heats" and "heat" are the same word. */
+function stem(word: string): string {
+  if (NEGATION.has(word)) return "not";
+  const base = word.length > 5 && word.endsWith("ing") ? word.slice(0, -3)
+    : word.length > 3 && word.endsWith("s") && !word.endsWith("ss") ? word.slice(0, -1)
+    : word;
+  // "spinning" -> "spinn" -> "spin"
+  return base !== word && /([bdgmnprt])\1$/.test(base) ? base.slice(0, -1) : base;
+}
+
 export function tokenize(input: string): string[] {
   return normalize(input)
     .split(" ")
-    .filter((t) => t.length > 1 && !STOP.has(t));
+    .filter((t) => t.length > 1 && !STOP.has(t))
+    .map(stem);
+}
+
+/**
+ * The machine a query names. Naming one is the strongest signal there is:
+ * "dryer not heating" must never answer with a microwave, however many other
+ * words the two share. Values match the first part of a symptom's slug.
+ */
+const MACHINE_WORDS: Readonly<Record<string, readonly string[]>> = {
+  washer: ["washer", "washing", "laundry"],
+  dryer: ["dryer", "drier"],
+  fridge: ["fridge", "refrigerator", "freezer", "icebox"],
+  ice: ["icemaker"],
+  dishwasher: ["dishwasher"],
+  range: ["range", "oven", "stove", "cooktop", "burner"],
+  tv: ["tv", "television", "telly"],
+  microwave: ["microwave"],
+  receiver: ["receiver", "amp", "amplifier", "stereo"],
+  amp: ["receiver", "amp", "amplifier", "stereo"],
+  turntable: ["turntable", "phono"],
+  phono: ["turntable", "phono", "receiver", "stereo"],
+};
+
+const ALL_MACHINE_WORDS: readonly string[] = [...new Set(Object.values(MACHINE_WORDS).flat())];
+
+/** Which known machine words the query contains, allowing for a typo in long ones. */
+function machinesNamed(q: string): ReadonlySet<string> {
+  const words = q.split(" ");
+  const named = words.flatMap((word) => {
+    if (ALL_MACHINE_WORDS.includes(word)) return [word];
+    const singular = word.replace(/s$/, "");
+    if (ALL_MACHINE_WORDS.includes(singular)) return [singular];
+    if (word.length < 6) return [];
+    return ALL_MACHINE_WORDS.filter((m) => m.length >= 6 && editDistance(word, m, 2) <= 2).slice(0, 1);
+  });
+  // "ice maker" is two words, and its page is about the ice maker, not the fridge.
+  return new Set(/\bice ?maker/.test(q) ? [...named, "icemaker"] : named);
 }
 
 /**
@@ -68,8 +121,13 @@ function typoBudget(word: string): number {
 
 export interface Candidate<T> {
   item: T;
-  /** Every phrase this item should be findable by: name, synonyms, brands. */
+  /** This item's own wording: its label and synonyms. */
   phrases: string[];
+  /** Wording it shares with other items (glossary terms, service, brands).
+   *  Adds word matches, but can never make an item a confident answer. */
+  shared?: string[];
+  /** Key into MACHINE_WORDS; absent when the item fits any machine. */
+  machine?: string;
 }
 
 export interface Scored<T> {
@@ -85,62 +143,66 @@ export interface PreparedCandidate<T> {
   item: T;
   phrases: readonly string[];
   tokens: ReadonlySet<string>;
+  sharedTokens: ReadonlySet<string>;
+  machineWords: readonly string[];
 }
 
 export function prepare<T>(candidates: readonly Candidate<T>[]): PreparedCandidate<T>[] {
-  return candidates.map(({ item, phrases }) => {
-    const normalized = phrases.map(normalize).filter(Boolean);
-    return { item, phrases: normalized, tokens: new Set(normalized.flatMap(tokenize)) };
-  });
+  return candidates.map(({ item, phrases, shared = [], machine }) => ({
+    item,
+    phrases: phrases.map(normalize).filter(Boolean),
+    tokens: new Set(phrases.flatMap(tokenize)),
+    sharedTokens: new Set(shared.flatMap(tokenize)),
+    machineWords: (machine && MACHINE_WORDS[machine]) || [],
+  }));
 }
+
+const SCORE = { exact: 1000, contains: 600, token: 120, typo: 70, shared: 40, coverage: 200, machine: 150 } as const;
+
+/** Whole words only: "tv" is not inside "tvs", and "e" is not inside "washer". */
+const containsPhrase = (outer: string, inner: string) => ` ${outer} `.includes(` ${inner} `);
+
+const near = (word: string, words: ReadonlySet<string>) => {
+  const budget = typoBudget(word);
+  return budget > 0 && [...words].some((w) => editDistance(word, w, budget) <= budget);
+};
 
 /**
  * Score one candidate against a query. Tiers, highest first:
- *   1000  the query IS one of the phrases
- *    600  a phrase contains the whole query (or the query contains a phrase)
- *   0-400 per-token overlap, exact tokens worth more than typo-corrected ones
- * Divided by query length so a long rambling query can't out-score a precise one.
+ *   1000  the query IS one of the item's own phrases
+ *    600  a phrase holds the whole query, or the query holds a phrase of 2+
+ *         words, or every word of the query is in the item's own wording
+ *   0-400 per-word overlap: own words, then typo-corrected, then shared words
+ * An item about a different machine than the one named is not an answer.
  */
-export function scoreCandidate<T>(query: string, candidate: Candidate<T>): number {
-  const [prepared] = prepare([candidate]);
-  return prepared ? scorePrepared(normalize(query), tokenize(query), prepared) : 0;
-}
-
 function scorePrepared<T>(
   q: string,
   queryTokens: readonly string[],
-  { phrases, tokens: haystack }: PreparedCandidate<T>,
+  named: ReadonlySet<string>,
+  c: PreparedCandidate<T>,
 ): number {
-  if (!q) return 0;
-  if (phrases.some((p) => p === q)) return 1000;
+  if (!queryTokens.some((t) => t !== "not")) return 0;
+  const aboutNamed = c.machineWords.some((m) => named.has(m));
+  if (named.size > 0 && c.machineWords.length > 0 && !aboutNamed) return 0;
 
-  let score = 0;
-  if (phrases.some((p) => p.includes(q) || q.includes(p))) score += 600;
+  const isMachine = (t: string) => aboutNamed && c.machineWords.some((m) => stem(m) === t);
+  const own = queryTokens.filter((t) => c.tokens.has(t) || isMachine(t));
+  const typos = queryTokens.filter((t) => !own.includes(t) && near(t, c.tokens));
+  const sharedHits = queryTokens.filter((t) => !own.includes(t) && !typos.includes(t) && c.sharedTokens.has(t));
 
-  if (!queryTokens.length) return score;
+  const contains =
+    own.length === queryTokens.length ||
+    c.phrases.some((p) => containsPhrase(p, q) || (p.includes(" ") && containsPhrase(q, p)));
+  const tier = c.phrases.includes(q) ? SCORE.exact : contains ? SCORE.contains : 0;
 
-  let matched = 0;
-  for (const qt of queryTokens) {
-    if (haystack.has(qt)) {
-      matched += 1;
-      score += 120;
-      continue;
-    }
-    const budget = typoBudget(qt);
-    if (budget === 0) continue;
-    for (const ht of haystack) {
-      if (editDistance(qt, ht, budget) <= budget) {
-        matched += 1;
-        score += 70;
-        break;
-      }
-    }
-  }
-
-  // Reward proportion matched, so "lg washer" beating on 2/2 tokens ranks above
-  // a long query that happened to clip one token of a different symptom.
-  score += Math.round((matched / queryTokens.length) * 200);
-  return score;
+  return (
+    tier +
+    own.length * SCORE.token +
+    typos.length * SCORE.typo +
+    sharedHits.length * SCORE.shared +
+    (aboutNamed ? SCORE.machine : 0) +
+    Math.round(((own.length + typos.length) / queryTokens.length) * SCORE.coverage)
+  );
 }
 
 /** Below this, a hit is a stray shared token rather than a real match. */
@@ -155,8 +217,9 @@ export function rank<T>(
   const q = normalize(query);
   if (!q) return [];
   const queryTokens = tokenize(query);
+  const named = machinesNamed(q);
   return candidates
-    .map((c) => ({ item: c.item, score: scorePrepared(q, queryTokens, c) }))
+    .map((c) => ({ item: c.item, score: scorePrepared(q, queryTokens, named, c) }))
     .filter((r) => r.score >= MIN_SCORE)
     .sort((a, b) => b.score - a.score)
     .slice(0, limit);

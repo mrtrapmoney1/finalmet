@@ -389,7 +389,7 @@ export const SYMPTOMS: Symptom[] = [
 /** The slice of a symptom the Triage answer card renders. */
 export type TriageSymptom = Pick<Symptom, "slug" | "label" | "service" | "checks">;
 
-export const symptomBySlug =(slug: string) => SYMPTOMS.find((s) => s.slug === slug);
+export const symptomBySlug = (slug: string) => SYMPTOMS.find((s) => s.slug === slug);
 export const symptomsByService = (service: ServiceSlug) =>
   SYMPTOMS.filter((s) => s.service === service);
 
@@ -422,12 +422,10 @@ export function symptomCandidates(): Candidate<TriageSymptom>[] {
         service: symptom.service,
         checks: symptom.checks,
       },
-      phrases: [
-        symptom.label,
-        ...symptom.aka,
-        ...glossaryPhrases,
-        ...(service ? [service.title, ...service.brands] : []),
-      ],
+      phrases: [symptom.label, ...symptom.aka],
+      shared: [...glossaryPhrases, ...(service ? [service.title, ...service.brands] : [])],
+      // "dryer-not-heating" -> "dryer". The error-code page fits any machine.
+      machine: symptom.slug.split("-")[0],
     };
   });
 }

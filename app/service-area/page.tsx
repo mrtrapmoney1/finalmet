@@ -3,8 +3,6 @@ import { BUSINESS } from "@/lib/business";
 import { pageMeta } from "@/lib/seo";
 import {
   ZIP_REGIONS,
-  COVERED_ZIP_COUNT,
-  SERVED_CITIES,
   SERVED_COUNTIES,
   SERVICE_AREA_PAGES,
 } from "@/lib/service-area";
@@ -12,11 +10,13 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Figure } from "@/components/ui/Figure";
 import { CTA } from "@/components/sections/CTA";
+import { groupByTown } from "@/lib/zip-towns";
 import { ZipChecker } from "@/components/ZipChecker";
+import { TownZips } from "@/components/content/TownZips";
 import styles from "./page.module.css";
 
 export const metadata = pageMeta({
-  title: "Service Area",
+  title: "Appliance Repair Service Area: Nebraska & Iowa",
   description:
     "In-home appliance repair across 200+ zip codes in Nebraska & western Iowa: Lincoln, Omaha, Grand Island, Council Bluffs. See every city and zip we reach.",
   path: "/service-area",
@@ -29,13 +29,11 @@ export default function ServiceAreaPage() {
         <div className={`container ${styles.headInner}`}>
           <p className={`eyebrow ${styles.eyebrow}`}>Service Area</p>
           <h1 className={`${styles.title} display`}>
-            200+ zip codes across Nebraska &amp; western Iowa
-            <span className="dot">.</span>
+            Do we come to you<span className="dot">?</span>
           </h1>
           <p className={styles.sub}>
-            In-home appliance service reaches {SERVED_CITIES.length} named cities and the
-            communities around them. TV, audio and commercial microwave repair is
-            drop-off at our Lincoln shop, available no matter where you are.
+            Appliance repair at home in Lincoln, Omaha, Council Bluffs, Grand Island and the
+            towns around them. TVs, audio and commercial microwaves come to our Lincoln shop.
           </p>
 
           <ZipChecker className={styles.zipChecker} />
@@ -45,8 +43,8 @@ export default function ServiceAreaPage() {
               <Icon name="phone" size={20} />
               {BUSINESS.phone}
             </Button>
-            <Button href="/contact" variant="outline" size="lg">
-              Contact us
+            <Button href="/contact#start" variant="outline" size="lg">
+              Start my repair
             </Button>
           </div>
           <Figure
@@ -59,39 +57,27 @@ export default function ServiceAreaPage() {
         </div>
       </section>
 
-      {/* Cities and their zip codes live together in one list, not two
-          disconnected sections — a name with no zips under it, and a wall of
-          zips with no name over it, both made a customer do extra work to
-          connect the dots. Collapsed behind native <details> (no JS needed
-          to expand, every zip stays crawlable) so the page shows one line
-          per city, not 221 zips, until someone asks for theirs. ZipChecker
-          above already answers "is my exact zip covered" instantly for
-          anyone who doesn't want to browse at all. */}
+      {/* People get one question and one answer (ZipChecker above). The full town and zip list
+          stays in the HTML for search engines and no-JS visitors, every area closed by default:
+          the owner called the open wall of zips "a poor customer experience" (2026-12-24). */}
       <section className={`section ${styles.regions}`}>
         <div className="container">
-          <h2 className={styles.h2}>Cities &amp; their zip codes</h2>
-          <p className={styles.regionsLead}>
-            {COVERED_ZIP_COUNT} zip codes across {ZIP_REGIONS.length}{" "}
-            cities and areas in Nebraska &amp; western Iowa. Tap yours to see every zip in it.
-          </p>
+          <h2 className={styles.h2}>Every town we cover</h2>
+          <p className={styles.regionsLead}>Tap an area to see its towns.</p>
           <div className={styles.regionList}>
-            {ZIP_REGIONS.map((region, i) => (
-              <details key={region.name} className={styles.region} open={i === 0}>
+            {ZIP_REGIONS.map((region) => (
+              <details key={region.name} className={styles.region}>
                 <summary className={styles.regionSummary}>
                   <span className={styles.regionName}>
                     {region.name} <span className={styles.regionState}>{region.state}</span>
                   </span>
                   <span className={styles.regionMeta}>
-                    <span className={styles.regionCount}>{region.zips.length}</span>
+                    <span className={styles.regionCount}>{groupByTown(region.zips).length} towns</span>
                     <span className={styles.regionIndicator} aria-hidden="true" />
                   </span>
                 </summary>
                 <div className={styles.zipGrid}>
-                  {region.zips.map((zip) => (
-                    <span key={zip} className={styles.zip}>
-                      {zip}
-                    </span>
-                  ))}
+                  <TownZips zips={region.zips} />
                 </div>
               </details>
             ))}

@@ -29,72 +29,12 @@
   .glow { animation: none; }
 }
 
-/* Oscilloscope graticule — the bench signature. A faint measurement grid,
-   radially masked so it never competes with the copy, with a one-shot
-   "power-on" signal sweep that crosses once on load and settles. */
-.graticule {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  background-image:
-    repeating-linear-gradient(to right, var(--graticule-line) 0 1px, transparent 1px var(--graticule-gap)),
-    repeating-linear-gradient(to bottom, var(--graticule-line) 0 1px, transparent 1px var(--graticule-gap));
-  /* Radial focus follows the pointer (defaults to the rest position at 78%/26%). */
-  -webkit-mask-image: radial-gradient(125% 110% at var(--mask-x, 78%) var(--mask-y, 26%), #000 0%, transparent 72%);
-  mask-image: radial-gradient(125% 110% at var(--mask-x, 78%) var(--mask-y, 26%), #000 0%, transparent 72%);
-}
-
-/* Live "cursor readout" — a vertical signal line at the pointer's X, shown only
-   while a fine pointer is over the hero (--cursor-op flips to 1). */
-.graticule::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  left: var(--sweep-x, 50%);
-  background: var(--graticule-sweep);
-  opacity: var(--cursor-op, 0);
-  transition: opacity var(--dur-base) var(--ease);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .graticule::before { display: none; }
-}
-
-.graticule::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  left: 0;
-  background: linear-gradient(to bottom, transparent, var(--graticule-sweep), transparent);
-  box-shadow: 0 0 14px 3px var(--graticule-sweep);
-  opacity: 0;
-  animation: heroSweep 2.6s var(--ease) 0.35s 1 forwards;
-}
-
-@keyframes heroSweep {
-  0% { left: -2%; opacity: 0; }
-  9% { opacity: 0.85; }
-  90% { opacity: 0.85; }
-  100% { left: 102%; opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .graticule::after { animation: none; opacity: 0; }
-}
-
 .inner {
   position: relative;
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--sp-12);
-  align-items: center;
-  padding-top: clamp(var(--sp-20), 10vw, var(--sp-32));
-  padding-bottom: var(--sp-12);
+  gap: var(--sp-6);
+  padding-top: clamp(var(--sp-10), 5vw, var(--sp-16));
 }
 
 .copy {
@@ -107,7 +47,8 @@
 }
 
 .headline {
-  font-size: var(--fs-display);
+  font-size: var(--fs-display-sm);
+  text-wrap: balance;
   margin-bottom: var(--sp-6);
   color: var(--color-text);
 }
@@ -118,6 +59,13 @@
   line-height: var(--lh-base);
   margin-bottom: var(--sp-8);
   max-width: 38rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-8);
 }
 
 .triage {
@@ -143,160 +91,23 @@
   text-decoration: underline;
 }
 
-
-
-
-
-
-/* Credential plate — a segmented instrument-label readout. Monospace, hairline
-   dividers between fields, no rounded pills and no repeated check glyph.
-   Lives as a footer strip under the hero grid, not stacked into the copy
-   column, so it reads as a trust footnote rather than another hero CTA. */
-.creds {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) 0;
-  padding-top: var(--sp-6);
-  padding-bottom: var(--sp-10);
-  border-top: 1px solid var(--color-border);
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
-.cred {
-  padding: 0 var(--sp-4);
-  border-left: 1px solid var(--color-border-strong);
-  line-height: 1.1;
-}
-
-.cred:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-/* A badge that can be verified links to its proof. The dotted underline marks
-   it as checkable without turning the credential strip into four loud links,
-   and inherits the strip's muted color so the claim reads before the link does. */
-.credLink {
-  color: inherit;
-  text-decoration: underline dotted var(--color-border-strong);
-  text-underline-offset: 0.35em;
-  transition: color var(--action-duration) var(--ease-out-expo);
-}
-
-.credLink:hover {
-  color: var(--color-accent);
-  text-decoration-color: var(--color-accent);
-}
-
-/* "Most asked in Lincoln" card: the hero's second beat, a direct way into the
-   repair guides (was the coverage/pricing card until 2026-09-23). */
-.card {
-  position: relative;
-  z-index: 2;
-  background: var(--gradient-card);
-  color: var(--color-text);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-xl);
-  padding: var(--sp-8);
-  /* --card-shadow (the standard card weight), not --shadow-3: at the heaviest
-     tier this card out-competed the headline for the first glance instead of
-     following it as the second reassurance beat. */
-  box-shadow: var(--card-shadow);
-  max-width: 28rem;
+/* The real shop front, cut out of its wall. It stands on the red band below
+   (Stats), so the hero has no bottom padding. */
+.building {
+  align-self: end;
   width: 100%;
-  align-self: center;
-}
-
-/* On-air indicator dot, echoing the eyebrow bullet motif used sitewide —
-   a corner mark reads as an intentional broadcast signature; a full-width
-   top edge reads as a generic dashboard-card border. */
-.card::before {
-  content: "";
-  position: absolute;
-  top: var(--sp-5);
-  right: var(--sp-5);
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-accent);
-}
-
-.cardEyebrow {
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
-  color: var(--color-accent-text);
-  margin-bottom: var(--sp-2);
-}
-
-
-
-
-.cardLink {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
-  color: var(--color-accent-text);
-}
-
-.cardLink:hover {
-  text-decoration: underline;
+  max-width: 28rem;
+  margin-inline: auto;
 }
 
 @media (min-width: 960px) {
   .inner {
-    grid-template-columns: 1.35fr 1fr;
-    align-items: start;
+    grid-template-columns: 1.08fr 1fr;
+    gap: var(--sp-8);
   }
-  .card {
-    align-self: start;
-    /* Pushed below the headline's cap-height so the question ("What's it
-       doing?") wins the first glance; the guides card reads as the second
-       beat, not a tie. */
-    margin-top: var(--sp-16);
-    max-width: 24rem;
+
+  .building {
+    max-width: 35rem;
+    margin-right: 0;
   }
-}
-
-/* Most-asked guides list (the card is a way into the resource, not a pitch) */
-.guideList {
-  display: flex;
-  flex-direction: column;
-  margin-block: var(--sp-3) var(--sp-5);
-  border-top: 1px solid var(--color-border);
-}
-
-.guideLink {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-3);
-  padding-block: var(--sp-3);
-  border-bottom: 1px solid var(--color-border);
-  font-size: var(--fs-base);
-  font-weight: var(--fw-semibold);
-  color: var(--color-text);
-  transition: color var(--action-duration) var(--action-ease);
-}
-
-.guideLink:hover {
-  color: var(--color-accent-text);
-}
-
-.guideArrow {
-  flex-shrink: 0;
-  color: var(--color-accent-text);
-  transition: transform var(--action-duration) var(--action-ease);
-}
-
-.guideLink:hover .guideArrow {
-  transform: translateX(3px);
 }

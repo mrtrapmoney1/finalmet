@@ -83,6 +83,11 @@ export function HeaderBar({ menu }: HeaderBarProps) {
           <ThemeToggle />
         </div>
 
+        {/* Phones: one tap to call from every page, without opening the menu. */}
+        <a href={BUSINESS.phoneHref} className={styles.callNow} aria-label={`Call ${BUSINESS.phone}`}>
+          <Icon name="phone" size={20} />
+        </a>
+
         <button
           ref={toggleRef}
           className={styles.toggle}

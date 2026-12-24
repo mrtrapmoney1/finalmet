@@ -10,13 +10,13 @@ import { BUSINESS } from "@/lib/business";
  * magnet. Nobody types a Google Maps URL with an @40.82,-96.63,17z fragment.
  *
  * Deliberately a redirect, not a page: fewer steps between "that went well" and
- * the review box. Update BUSINESS.reviewUrl to the GBP "Ask for reviews" short
- * link and every printed card keeps working without a reprint — which is the
- * other reason this indirection is worth a route.
+ * the review box. BUSINESS.reviewUrl holds the GBP "Ask for reviews" short link;
+ * if Google ever issues a new one, change it there and every printed card keeps
+ * working without a reprint — which is the other reason this indirection is
+ * worth a route.
  *
- * 307 (temporary) on purpose: the destination is expected to change once the
- * owner supplies the direct write-a-review link, and a cached 308 would strand
- * anyone who already followed it.
+ * 307 (temporary) on purpose: Google may reissue the short link, and a cached
+ * 308 would strand anyone who already followed the old one.
  */
 export const dynamic = "force-static";
 

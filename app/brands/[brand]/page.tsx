@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { CTA } from "@/components/sections/CTA";
 import { WarrantySteps } from "@/components/content/WarrantySteps";
+import { tvBrandBySlug } from "@/lib/tv-brands";
 import styles from "@/components/content/GuidePage.module.css";
 
 type Params = { params: Promise<{ brand: string }> };
@@ -171,7 +172,7 @@ export default async function BrandPage({ params }: Params) {
         <div className="container">
           <div className={styles.moreFoot}>
             {brand.tv && (
-              <Link href="/tv" className={styles.moreFootLink}>
+              <Link href={tvBrandBySlug(brand.slug) ? `/tv/${brand.slug}` : "/tv"} className={styles.moreFootLink}>
                 {brand.name} TVs: drop-off repair at our Lincoln shop
                 <Icon name="arrow" size={16} />
               </Link>

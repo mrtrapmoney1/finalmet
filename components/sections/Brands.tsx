@@ -1,4 +1,6 @@
 import { SERVICES } from "@/lib/business";
+import Link from "next/link";
+import { Icon } from "@/components/ui/Icon";
 import { BrandsTicker } from "./BrandsTicker";
 import styles from "./Brands.module.css";
 
@@ -22,6 +24,12 @@ export function Brands() {
 
       </div>
       <BrandsTicker brands={BRANDS} />
+      <div className={`container ${styles.inner}`}>
+        <Link href="/home-warranty#coverage-map" className={styles.coverage}>
+          Which warranty goes with your brand?
+          <Icon name="arrow" size={18} />
+        </Link>
+      </div>
     </section>
   );
 }

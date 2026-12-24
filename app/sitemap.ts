@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { BUSINESS, SERVICES } from "@/lib/business";
 import { SYMPTOMS } from "@/lib/symptoms";
-import { BRANDS, brandAppliancePairs } from "@/lib/brands";
+import { APPLIANCE_TYPES, BRANDS, brandAppliancePairs } from "@/lib/brands";
 import { RETAILERS } from "@/lib/retailers";
 import { SERVICE_AREA_PAGES } from "@/lib/service-area";
+import { TV_BRANDS } from "@/lib/tv-brands";
 
 // Generates /sitemap.xml: indexable canonical pages only. The noindex legal
 // pages (privacy, terms) are left out on purpose.
@@ -25,12 +26,15 @@ const STATIC_PATHS = [
   "/faq",
   "/glossary",
   "/contact",
+  "/audio/turntable-repair",
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     ...STATIC_PATHS,
     ...SERVICES.map((s) => `/${s.slug}`),
+    ...APPLIANCE_TYPES.map((a) => `/appliance/${a.slug}-repair`),
+    ...TV_BRANDS.map((b) => `/tv/${b.slug}`),
     ...SYMPTOMS.map((s) => `/fix/${s.slug}`),
     ...BRANDS.map((b) => `/brands/${b.slug}`),
     ...brandAppliancePairs().map(({ brand, appliance }) => `/brands/${brand.slug}/${appliance.slug}`),

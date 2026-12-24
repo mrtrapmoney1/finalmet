@@ -1,0 +1,142 @@
+/* Pictogram chart. One hue: refrigerators are red in every panel (colour follows
+   the appliance, not its rank); everything else is ink. */
+.wrap {
+  background: var(--color-bg);
+}
+
+.head {
+  max-width: 44rem;
+  margin-bottom: var(--sp-12);
+}
+
+.h2 {
+  font-size: var(--fs-display-sm);
+  color: var(--color-text);
+  margin-bottom: var(--sp-4);
+}
+
+.lede {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-base);
+  color: var(--color-text-muted);
+}
+
+.panels {
+  display: grid;
+  gap: var(--sp-12);
+}
+
+.area {
+  padding-bottom: var(--sp-3);
+  border-bottom: 3px solid var(--color-text);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-black);
+  color: var(--color-text);
+}
+
+.areaLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.areaLink svg {
+  color: var(--color-accent-text);
+  transition: transform var(--action-duration) var(--action-ease);
+}
+
+.areaLink:hover svg {
+  transform: translateX(4px);
+}
+
+.rows {
+  display: grid;
+  gap: var(--sp-5);
+  margin-top: var(--sp-6);
+}
+
+.row {
+  display: grid;
+  gap: var(--sp-1);
+  color: var(--color-text);
+}
+
+.icons {
+  display: flex;
+  gap: var(--sp-1);
+}
+
+.icon {
+  flex-shrink: 0;
+  width: clamp(2.25rem, 11vw, 2.75rem);
+  height: clamp(2.25rem, 11vw, 2.75rem);
+}
+
+.row[data-lead="true"] .icon {
+  color: var(--color-accent-bright);
+}
+
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--sp-3);
+  line-height: var(--lh-base);
+}
+
+.name,
+.other {
+  display: inline-block;
+  font-weight: var(--fw-bold);
+}
+
+.name::first-letter {
+  text-transform: uppercase;
+}
+
+.name {
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-underline-offset: 0.25em;
+}
+
+.name:hover {
+  color: var(--color-accent-text);
+  text-decoration-color: currentColor;
+}
+
+.value {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.source {
+  max-width: 44rem;
+  margin-top: var(--sp-10);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-base);
+  color: var(--color-text-subtle);
+}
+
+@media (min-width: 1000px) {
+  /* Name and share move beside the pictures, on one column edge. */
+  .row {
+    grid-template-columns: 19rem 1fr;
+    align-items: center;
+  }
+
+  .words {
+    flex-direction: column;
+  }
+
+  .rows {
+    gap: var(--sp-4);
+  }
+}
+
+@media (min-width: 800px) {
+  .panels {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-16);
+  }
+}

@@ -48,6 +48,15 @@
   margin-top: var(--sp-8);
 }
 
+/* One line under the buttons; min-height keeps the swap from plain hours to
+   the live status from shifting the layout. */
+.hours {
+  margin-top: var(--sp-4);
+  min-height: calc(var(--fs-sm) * var(--lh-base));
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
 .photo {
   width: 100%;
 }

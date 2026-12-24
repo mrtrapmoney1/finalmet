@@ -1,0 +1,192 @@
+/* Two questions on the left, the answer on the right. Selected options are ink,
+   not red: the only red in here is the button that starts the repair. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-8);
+}
+
+.questions {
+  display: grid;
+  gap: var(--sp-8);
+  align-content: start;
+}
+
+.choice {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: var(--sp-4);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.option {
+  position: relative;
+  display: inline-flex;
+}
+
+/* The real radio covers its label: it takes the taps and the focus. */
+.option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.option span {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding: var(--sp-2) var(--sp-5);
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-weight: var(--fw-semibold);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.option input:hover + span {
+  background: var(--color-surface-2);
+}
+
+.option input:checked + span {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.option input:focus-visible + span {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Windows high contrast drops the fill, so the choice needs an outline too. */
+@media (forced-colors: active) {
+  .option input:checked + span {
+    outline: 3px solid Highlight;
+  }
+}
+
+.answer {
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-6);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+
+.item {
+  color: var(--color-text-muted);
+  font-weight: var(--fw-semibold);
+}
+
+.headline {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.points {
+  display: grid;
+  gap: var(--sp-3);
+  margin-top: var(--sp-5);
+  line-height: var(--lh-base);
+  color: var(--color-text-muted);
+}
+
+.points li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+}
+
+.points svg {
+  flex-shrink: 0;
+  margin-top: 0.2em;
+  color: var(--color-success);
+}
+
+.actions {
+  display: grid;
+  gap: var(--sp-3);
+  margin-top: var(--sp-6);
+}
+
+.actions > a {
+  padding-inline: var(--sp-3);
+  white-space: nowrap;
+}
+
+/* The narrowest phones: keep the number on one line. */
+@media (max-width: 359px) {
+  .actions > a {
+    font-size: var(--fs-sm);
+    letter-spacing: 0.04em;
+  }
+}
+
+/* Closed: the email leads. Order follows, so the first button is always the one to press. */
+.actions[data-open="false"] .call {
+  order: 1;
+}
+
+.status {
+  margin-top: var(--sp-4);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-6);
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+}
+
+.more a {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: var(--sp-16);
+    align-items: start;
+  }
+
+  /* Room for the longest answer, so choosing an option never moves the buttons. */
+  .answer {
+    min-height: 33.5rem;
+    padding: var(--sp-8);
+  }
+
+  .actions {
+    margin-top: auto;
+    padding-top: var(--sp-6);
+  }
+}

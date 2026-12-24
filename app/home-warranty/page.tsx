@@ -4,67 +4,17 @@ import { pageMeta } from "@/lib/seo";
 import { faqJsonLd, breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { Figure } from "@/components/ui/Figure";
 import { CTA } from "@/components/sections/CTA";
-import type { ImageName } from "@/lib/images";
+import { CoverageMap } from "@/components/sections/CoverageMap";
 import { cssVars } from "@/lib/css-vars";
 import styles from "./page.module.css";
 
-const SEG_PHOTO: Record<string, ImageName> = {
-  Appliances: "washer",
-  "TVs & screens": "tv-living",
-  "Audio gear": "stereo-receiver",
-  "Commercial microwaves": "kitchen",
-};
-
 export const metadata = pageMeta({
-  title: "Home Warranty Appliance Repair",
+  title: "Home Warranty Appliance Repair, Lincoln NE",
   description:
-    "Your appliance, TV, audio or microwave repair may already be covered. We're factory-authorized in Lincoln, NE: check your warranty, then ask for us by name.",
+    "Your appliance, TV, audio or microwave repair may already be covered. See which warranty or plan goes with your brand, and where to start the claim.",
   path: "/home-warranty",
 });
-
-/* Each segment click-through lands on the matching service detail page — the card
-   already advertised itself as interactive (hover lift + accent border) before it
-   linked anywhere. `action` names the destination so the link reads on its own in a
-   screen reader's link list, where "Appliances" alone would not. */
-const SEGMENTS = [
-  {
-    tag: "Homeowners",
-    title: "Appliances",
-    line: "Washer, dryer, fridge or range down at home.",
-    covers: ["Home warranties", "Manufacturer warranty"],
-    href: "/appliance",
-    action: "Appliance repair",
-  },
-  {
-    tag: "Homes & businesses",
-    title: "TVs & screens",
-    line: "The set in the den, or a wall of screens at the bar.",
-    covers: ["Extended plans", "Allstate SquareTrade"],
-    href: "/tv",
-    action: "TV repair",
-  },
-  {
-    tag: "Collectors",
-    title: "Audio gear",
-    line: "A receiver, amp or turntable gone quiet.",
-    covers: ["Manufacturer warranty", "Extended coverage"],
-    href: "/audio",
-    action: "Audio repair",
-  },
-  {
-    tag: "Restaurants",
-    title: "Commercial microwaves",
-    line: "The workhorse your kitchen runs on.",
-    covers: ["Manufacturer warranty", "Service agreements"],
-    href: "/commercial",
-    /* "Microwave repair", not "Commercial microwave repair": the longer label wraps
-       to two lines in the card and strands the arrow. The card's tag (Restaurants)
-       and title already carry "commercial", and this keeps all four actions parallel. */
-    action: "Microwave repair",
-  },
-];
 
 const STEPS = [
   {
@@ -75,12 +25,12 @@ const STEPS = [
   {
     n: "02",
     title: "Call your warranty or plan",
-    body: "Home warranty, extended plan, or Allstate SquareTrade, in our opinion one of the best out there. Open a claim, then ask for Metro TV & Appliances by name.",
+    body: "Open the claim first, then ask whether you can request Metro TV & Appliances. Some plans choose the repair company themselves.",
   },
   {
     n: "03",
     title: "Check your home insurance",
-    body: "Some policies quietly cover appliances. A two-minute look could cover the whole repair before you ever pay out of pocket.",
+    body: "A standard policy typically doesn't cover a breakdown. Some people carry an equipment-breakdown add-on that may, so it's worth one question to your agent.",
   },
 ];
 
@@ -102,7 +52,7 @@ const PREP = [
   {
     icon: "clock" as const,
     label: "Roughly when you bought it",
-    body: "A receipt helps but often isn't required. Even the month and the retailer is usually enough to get started.",
+    body: "Have the receipt or order number if you can. Some plans won't open a claim without it.",
   },
   {
     icon: "wrench" as const,
@@ -194,52 +144,7 @@ export default function HomeWarrantyPage() {
         </div>
       </section>
 
-      <section className={`section ${styles.segments}`} aria-labelledby="seg-heading">
-        <div className="container">
-          <div className={`${styles.head} reveal`}>
-            <p className="eyebrow">Whatever you&apos;re bringing us</p>
-            <h2 id="seg-heading" className={`${styles.h2} display`}>
-              Odds are, something already covers it<span className="dot">.</span>
-            </h2>
-            <p className={styles.lede}>
-              Four kinds of customer, one habit worth keeping: check what&apos;s
-              covering your equipment before the repair comes out of your pocket.
-            </p>
-          </div>
-          <ul className={styles.segGrid}>
-            {SEGMENTS.map((seg, i) => (
-              <li
-                key={seg.title}
-                className={`${styles.segCard} reveal`}
-                style={cssVars({ "--reveal-delay": `${i * 60}ms` })}
-              >
-                <Figure
-                  name={SEG_PHOTO[seg.title] ?? "repair-hands"}
-                  ratio={16 / 9}
-                  framed={false}
-                  sizes="(min-width: 760px) 24vw, 90vw"
-                  className={styles.segPhoto}
-                />
-                <p className={styles.segTag}>{seg.tag}</p>
-                <h3 className={styles.segTitle}>{seg.title}</h3>
-                <p className={styles.segLine}>{seg.line}</p>
-                <p className={styles.segCoversLabel}>Often covered by</p>
-                <ul className={styles.pills}>
-                  {seg.covers.map((c) => (
-                    <li key={c} className={styles.pill}>
-                      {c}
-                    </li>
-                  ))}
-                </ul>
-                <Link href={seg.href} className={styles.segLink}>
-                  {seg.action}
-                  <Icon name="arrow" size={16} />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <CoverageMap />
 
       <section
         id="first-steps"
@@ -279,8 +184,8 @@ export default function HomeWarrantyPage() {
           <div className={`${styles.prep} reveal`}>
             <h3 className={styles.prepTitle}>Before you call, have this in hand</h3>
             <p className={styles.prepLede}>
-              Every provider asks for the same four things. Gathering them first
-              usually turns three phone calls into one.
+              Most providers ask for some version of these four things. Gathering them
+              first can save you a second call.
             </p>
             <ul className={styles.prepGrid}>
               {PREP.map((item, i) => (
@@ -325,8 +230,9 @@ export default function HomeWarrantyPage() {
 
           <div className={`${styles.split} reveal`}>
             <p className={styles.splitText}>
-              <strong>Covered?</strong> Request Metro TV &amp; Appliances and call us to
-              schedule. We&apos;ll take it from there with original manufacturer parts.
+              <strong>Covered?</strong>{" "}
+              Ask whether you can request Metro TV &amp; Appliances, then call us with the
+              claim number to schedule.
             </p>
             <p className={styles.splitText}>
               <strong>Paying out of pocket?</strong> See what a repair runs.{" "}
@@ -371,7 +277,7 @@ export default function HomeWarrantyPage() {
 
       <CTA
         heading="Not sure where you stand?"
-        body="Call the shop, tell us what's broken and we'll help you figure out the fastest way to get it covered and fixed."
+        body="Call the shop and tell us what's broken. Already have a claim or work-order number? Have it ready when you call."
         photo="tv-couch"
       />
     </>

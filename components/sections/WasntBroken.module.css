@@ -1,0 +1,105 @@
+/* "It wasn't broken": real no-fault findings from the field notes. No cards:
+   a hairline above each finding, so it reads as a list of notes rather than
+   another grid of boxes next to ServicesGrid. */
+/* The brand list below shares this background, so one gap is enough. */
+.section {
+  padding-bottom: 0;
+  background: var(--color-bg);
+}
+
+.head {
+  max-width: 44rem;
+  margin-bottom: var(--sp-10);
+}
+
+.h2 {
+  font-size: var(--fs-3xl);
+  color: var(--color-text);
+  margin-bottom: var(--sp-3);
+}
+
+.lede {
+  font-size: var(--fs-lg);
+  color: var(--color-text-muted);
+  line-height: var(--lh-base);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-8);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--sp-12);
+    row-gap: var(--sp-10);
+  }
+}
+
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--color-border-strong);
+}
+
+/* The shop's rubber stamp. Decorative: the lede already says it. */
+.stamp {
+  position: absolute;
+  top: var(--sp-4);
+  right: 0;
+  padding: var(--sp-1) var(--sp-3);
+  border: 3px double var(--color-accent-text);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-black);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent-text);
+  transform: rotate(-5deg);
+}
+
+.item:nth-child(even) .stamp {
+  transform: rotate(4deg);
+}
+
+.label {
+  padding-right: 8.5rem;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  color: var(--color-text);
+}
+
+.finding {
+  font-size: var(--fs-base);
+  color: var(--color-text-muted);
+  line-height: var(--lh-base);
+  max-width: 34rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: auto;
+  padding-block: var(--sp-1);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.25em;
+  transition: color var(--action-duration) var(--action-ease);
+}
+
+.link:hover {
+  color: var(--color-accent-bright);
+}

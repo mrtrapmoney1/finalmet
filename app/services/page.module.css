@@ -28,6 +28,10 @@
   max-width: 44rem;
 }
 
+.headCall {
+  margin-top: var(--sp-6);
+}
+
 .headMeta {
   font-family: var(--font-mono);
   font-size: var(--fs-sm);
@@ -53,6 +57,14 @@
 .rowMain {
   display: flex;
   gap: var(--sp-5);
+}
+
+/* 320px phones: "MICROWAVE" at --fs-3xl plus the 56px icon overflowed the
+   viewport by 20px. Stack the icon above the text there. */
+@media (max-width: 359px) {
+  .rowMain {
+    flex-direction: column;
+  }
 }
 
 .icon {

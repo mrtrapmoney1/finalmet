@@ -60,3 +60,6 @@ next-env.d.ts
 /HISTORY.md
 /standards/*
 !/standards/tokens.css
+
+# Owner procedure log (local-only, 2026-12-23)
+/log/

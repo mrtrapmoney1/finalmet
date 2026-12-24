@@ -9,8 +9,11 @@ import {
   zipsForArea,
   milesBetween,
 } from "@/lib/service-area";
-import { APPLIANCE_TYPES, joinList, type ApplianceSlug } from "@/lib/brands";
+import { APPLIANCE_TYPES, BRANDS, joinList, type ApplianceSlug } from "@/lib/brands";
 import { SAMPLE, mixDisplay, paceDisplay } from "@/lib/shares";
+import { TownZips } from "@/components/content/TownZips";
+import { ZipChecker } from "@/components/ZipChecker";
+import { groupByTown } from "@/lib/zip-towns";
 import { ShareBars } from "@/components/content/ShareBars";
 import { pageMeta } from "@/lib/seo";
 import { localServiceJsonLd, breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
@@ -34,7 +37,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const area = serviceAreaBySlug((await params).area);
   if (!area) return {};
-  const where = area.cities.length > 1 ? joinList(area.cities) : `${area.name}, ${area.state}`;
+  const where = joinList(area.record.towns.slice(0, 4));
   return pageMeta({
     // "Southeast Nebraska, NE" would repeat the state.
     title: `Appliance repair in ${area.name.endsWith("Nebraska") ? area.name : `${area.name}, ${area.state}`}`,
@@ -101,14 +104,13 @@ export default async function AreaPage({ params }: Params) {
               {BUSINESS.phone}
             </Button>
             <Button href="#zips" variant="outline" size="lg">
-              {area.name} zip codes
-              <Icon name="arrow" size={20} />
+              Check my zip
             </Button>
           </div>
           <dl className={styles.meta}>
             <div className={styles.metaItem}>
-              <dt className={styles.metaLabel}>Zip codes</dt>
-              <dd className={styles.metaValue}>{zips.length} covered</dd>
+              <dt className={styles.metaLabel}>Towns</dt>
+              <dd className={styles.metaValue}>{groupByTown(zips).length} covered</dd>
             </div>
             <div className={styles.metaItem}>
               <dt className={styles.metaLabel}>Home visits a year</dt>
@@ -200,6 +202,15 @@ export default async function AreaPage({ params }: Params) {
               ) can be sent to us by the manufacturer. For any other brand, {article} {area.name} repair
               uses original manufacturer parts.
             </p>
+            <ul className={styles.brandLinks}>
+              {BRANDS.map((b) => (
+                <li key={b.slug}>
+                  <Link href={`/brands/${b.slug}`} className={styles.cardLink}>
+                    {b.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className={`${styles.card} reveal`}>
             <p className={styles.cardLabel}>A TV, receiver or commercial microwave from {area.name}?</p>
@@ -220,16 +231,13 @@ export default async function AreaPage({ params }: Params) {
       <section id="zips" className={`section ${styles.related}`} aria-labelledby="zips-heading">
         <div className="container">
           <h2 id="zips-heading" className={`${styles.h2} display reveal`}>
-            {zips.length} zip codes around {area.name}
-            <span className="dot">.</span>
+            Do we come to you<span className="dot">?</span>
           </h2>
-          <ul className={styles.brandList}>
-            {zips.map((z) => (
-              <li key={z} className={styles.brand}>
-                {z}
-              </li>
-            ))}
-          </ul>
+          <ZipChecker />
+          <details className={styles.allTowns}>
+            <summary>Every town we cover around {area.name}</summary>
+            <TownZips zips={zips} />
+          </details>
           {area.counties.length > 0 && (
             <p className={styles.method}>
               {area.name} counties: {joinList(area.counties)}.

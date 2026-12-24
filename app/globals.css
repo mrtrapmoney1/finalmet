@@ -14,6 +14,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;   /* keep focused links clear of the sticky header */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -75,7 +76,7 @@ p {
 }
 
 :target {
-  scroll-margin-top: 6rem;
+  scroll-margin-top: 0.5rem;   /* adds to html scroll-padding-top */
 }
 
 /* ---------- Layout utilities ---------- */
@@ -170,6 +171,11 @@ html.js .reveal[data-revealed="true"] {
     transform: none;
     transition: none;
   }
+}
+
+/* Controls that do nothing without JavaScript stay out of the page without it. */
+html:not(.js) .js-only {
+  display: none;
 }
 
 /* Skip link for keyboard users */

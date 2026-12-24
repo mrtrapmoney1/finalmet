@@ -1,6 +1,6 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { BUSINESS } from "@/lib/business";
-import { Icon } from "@/components/ui/Icon";
 import styles from "@/components/content/Content.module.css";
 
 export const metadata: Metadata = {
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-const UPDATED = "June 22, 2026";
+const UPDATED = "December 24, 2026";
 
 export default function TermsPage() {
   return (
@@ -25,60 +25,87 @@ export default function TermsPage() {
           These terms govern your use of this website. Last updated {UPDATED}.
         </p>
 
-        <div className={styles.notice}>
-          <Icon name="shield" size={20} />
-          <span>
-            These are provisional terms pending final review and are not legal
-            advice. For questions, call {BUSINESS.phone}.
-          </span>
-        </div>
-
         <div className={styles.prose}>
           <h2>Using this site</h2>
           <p>
-            This website provides information about {BUSINESS.name} and our repair
-            services. We aim to keep it accurate, but content, including pricing and
-            availability, may change without notice.
+            This site describes {BUSINESS.name} and our repair services. By using it, you agree to these
+            terms. Please don&apos;t misuse it: don&apos;t try to break into it, overload it, copy it in bulk
+            for another business, or use it for anything unlawful.
+          </p>
+          <p>
+            We aim to keep the site accurate, but details such as fees, hours, service area and
+            availability can change. If something matters to your decision, call us to confirm it.
           </p>
 
-          <h2>Repair services & estimates</h2>
+          <h2>Repairs and estimates</h2>
           <p>
-            Contacting us through this site is not a binding service contract.
-            Any repair is performed only after a diagnosis and a written estimate that
-            you approve. Diagnostic fees and pricing shown here are current figures and
-            may vary by equipment and condition.
+            Contacting us through this site does not create a service contract. A repair begins only after a
+            diagnosis and a written estimate that you approve. Diagnostic fees listed on this site are
+            current when published and depend on the equipment and where you are; we confirm yours
+            when you book.
+          </p>
+          <p>
+            This site does not sell products or take payments.
           </p>
 
-          <h2>Warranty</h2>
+          <h2>Repair warranty</h2>
           <p>
-            Out-of-pocket repairs are backed by a 30-day parts-and-labor warranty as
-            described during service. Warranty coverage for manufacturer or extended-plan
-            claims is determined by the applicable manufacturer or warranty provider.
+            Repairs you pay for yourself carry a 30-day parts-and-labor warranty, as described when we
+            do the work. For manufacturer warranty or service plan repairs, the manufacturer
+            or plan company decides what is covered and for how long. We don&apos;t sell warranties or
+            service plans.
           </p>
 
-          <h2>Intellectual property</h2>
+          <h2>Repair guides and safety</h2>
           <p>
-            The content, branding and design of this site belong to {BUSINESS.name}.
-            Brand names referenced are the trademarks of their respective owners and
-            are used to indicate the equipment we service.
+            Our repair guides are general information, not instructions for your exact
+            model. Appliances and TVs can hold dangerous voltage even when unplugged, and some use gas.
+            Follow the manufacturer&apos;s manual, and stop and call a professional if you are unsure. If
+            you smell gas, leave the building and call your gas utility or 911.
           </p>
 
-          <h2>Disclaimer & liability</h2>
+          <h2>Brands and other companies</h2>
           <p>
-            This site is provided &quot;as is&quot; for informational purposes. To the
-            extent permitted by law, we are not liable for damages arising from use of
-            the site itself, separate from the repair services we provide.
+            Brand, retailer and plan company names belong to their owners. We use them to describe the
+            equipment we repair and the coverage customers ask about. Unless a page says we are authorized by a
+            company, its name here does not mean that it sponsors or endorses us.
+          </p>
+          <p>
+            Links to other sites are there for convenience. We don&apos;t control those sites and are not
+            responsible for their content.
+          </p>
+
+          <h2>Our content</h2>
+          <p>
+            The text, design, logo and photos on this site belong to {BUSINESS.name} or are used with
+            permission. You are welcome to link to any page and to print pages for your own use.
+          </p>
+
+          <h2>Disclaimer and liability</h2>
+          <p>
+            This site is provided &quot;as is&quot; for information. To the extent the law allows, we
+            are not liable for losses that come from using, or being unable to use, the site itself.
+            Nothing in these terms limits the warranty on a repair we perform, or any right you
+            have as a consumer that cannot be waived.
           </p>
 
           <h2>Governing law</h2>
           <p>
-            These terms are governed by the laws of the State of Nebraska.
+            These terms are governed by the laws of the State of Nebraska. If one part cannot be enforced,
+            the rest still applies.
+          </p>
+
+          <h2>Privacy and changes</h2>
+          <p>
+            Our <Link href="/privacy-policy">privacy policy</Link> explains how we handle information. We may
+            update these terms; the date at the top shows the latest version.
           </p>
 
           <h2>Contact</h2>
           <p>
-            {BUSINESS.name}, {BUSINESS.address}. Phone {BUSINESS.phone}, email{" "}
-            {BUSINESS.email}.
+            {BUSINESS.name}, {BUSINESS.address}. Phone{" "}
+            <a href={BUSINESS.phoneHref}>{BUSINESS.phone}</a>, email{" "}
+            <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>. Hours: {BUSINESS.hours}.
           </p>
         </div>
       </div>

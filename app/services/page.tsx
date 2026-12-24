@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { SERVICES, deliveryLabel } from "@/lib/business";
+import { BUSINESS, SERVICES, deliveryLabel } from "@/lib/business";
 import { pageMeta } from "@/lib/seo";
+import { Button } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Figure } from "@/components/ui/Figure";
 import { CTA } from "@/components/sections/CTA";
@@ -43,6 +44,10 @@ export default function ServicesPage() {
             and commercial microwaves.
           </p>
           <p className={styles.headMeta}>4 specialties, 13+ authorized brands, OEM parts only</p>
+          <Button href={BUSINESS.phoneHref} variant="accent" size="lg" className={styles.headCall}>
+            <Icon name="phone" size={20} />
+            Call {BUSINESS.phone}
+          </Button>
         </div>
       </section>
 

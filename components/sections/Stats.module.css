@@ -1,88 +1,60 @@
+/* Echoes the red awning over the shop door. The scallops hang over the next
+   section, which needs its usual top padding. */
 .stats {
-  background: var(--gradient-raised);
-  border-block: 1px solid var(--color-border);
+  --scallop: 1.5rem;
+  position: relative;
+  z-index: 1;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.stats::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 0;
+  right: 0;
+  height: calc(var(--scallop) / 2);
+  background: radial-gradient(
+      circle at 50% 0,
+      var(--color-accent) calc(var(--scallop) / 2 - 0.5px),
+      transparent calc(var(--scallop) / 2)
+    )
+    50% 0 / var(--scallop) 100% repeat-x;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--sp-10) var(--sp-8);
-  padding-block: var(--sp-16);
-}
-
-/* Each stat is a bench channel readout: its own measurement rule, an "active"
-   tick, a big tabular value, and a monospace key. */
-.item {
-  position: relative;
-  text-align: left;
-  padding-top: var(--sp-4);
-  border-top: 1px solid var(--color-border-strong);
-}
-
-.item::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 0;
-  width: 28px;
-  height: 2px;
-  background: var(--color-accent);
+  gap: var(--sp-6) var(--sp-8);
+  padding-block: var(--sp-8);
 }
 
 .value {
   font-size: var(--fs-4xl);
   font-weight: var(--fw-black);
-  color: var(--color-text);
   letter-spacing: -0.03em;
   line-height: 1;
-  margin-bottom: var(--sp-2);
   font-variant-numeric: tabular-nums;
 }
 
 .label {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  margin-top: var(--sp-2);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
 }
 
-/* VU-meter channel readout — sweeps to its level when the stat scrolls into view. */
-.meter {
-  position: relative;
-  margin-top: var(--sp-3);
-  height: 6px;
-  background: var(--color-surface-2);
-  border: 1px solid var(--color-border);
-  overflow: hidden;
+.link {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
-.meterFill {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 100%;
-  transform: scaleX(var(--level, 0%));
-  transform-origin: left;
-  background: var(--gradient-accent);
-  transition: transform var(--dur-slow) var(--ease-out-expo);
+.link:hover {
+  text-decoration-thickness: 2px;
 }
 
-.meterTick {
-  position: absolute;
-  top: -2px;
-  bottom: -2px;
-  left: var(--level, 0%);
-  width: 2px;
-  background: var(--color-accent);
-  box-shadow: 0 0 6px 1px var(--graticule-sweep);
-  transition: left var(--dur-slow) var(--ease-out-expo);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .meterFill,
-  .meterTick {
-    transition: none;
-  }
+.link:focus-visible {
+  outline-color: var(--color-on-accent);
 }
 
 @media (min-width: 900px) {

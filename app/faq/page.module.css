@@ -115,6 +115,11 @@
   list-style: none;
 }
 
+/* .faqItem clips anything outside it, so the ring goes inside. */
+.faqQ:focus-visible {
+  outline-offset: -4px;
+}
+
 .faqQ::-webkit-details-marker {
   display: none;
 }

@@ -44,9 +44,13 @@ export function MotionRoot() {
       { rootMargin: "0px 0px 600px 0px", threshold: 0 },
     );
 
-    els.forEach((el) => {
+    // Read every position first, then write: interleaving getBoundingClientRect
+    // with setAttribute forced a style/layout recalc per element.
+    const viewport = window.innerHeight;
+    const inView = els.map((el) => el.getBoundingClientRect().top < viewport);
+    els.forEach((el, i) => {
       // Anything already in/above the viewport on mount reveals immediately.
-      if (el.getBoundingClientRect().top < window.innerHeight) reveal(el);
+      if (inView[i]) reveal(el);
       else observer.observe(el);
     });
     return () => observer.disconnect();

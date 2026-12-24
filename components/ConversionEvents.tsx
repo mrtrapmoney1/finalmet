@@ -28,7 +28,9 @@ export function ConversionEvents() {
         track("contact_call", { method: "phone" });
       } else if (href.startsWith("mailto:")) {
         track("contact_email", { method: "email" });
-      } else if (/^https?:\/\/(www\.)?google\.[^/]+\/maps/.test(href)) {
+      } else if (/^https?:\/\/(www\.)?google\.[^/]+\/maps\/dir\//.test(href)) {
+        // Directions deep links only (BUSINESS.directionsUrl), not the
+        // /maps/place/ listing: only a route request is a visit intent.
         track("directions_click", { method: "map" });
       }
     };

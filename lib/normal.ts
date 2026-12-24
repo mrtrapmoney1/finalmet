@@ -1,6 +1,6 @@
 // "Is this normal?" answers, rendered at /is-this-normal.
 //
-// Written from the ~220 tickets in our repair records where the technician found
+// Written from tickets in our repair records where the technician found
 // no fault, couldn't reproduce the problem, or explained normal behavior (see
 // DECISIONS.md 2026-09-23 for the source and its privacy rules). Every entry
 // must carry `notNormalIf`, so this page can never talk anyone out of a real

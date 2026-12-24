@@ -63,8 +63,8 @@ export default function AboutPage() {
               <Icon name="phone" size={20} />
               {BUSINESS.phone}
             </Button>
-            <Button href="/contact" variant="outline" size="lg">
-              Contact us
+            <Button href="/contact#start" variant="outline" size="lg">
+              Start my repair
             </Button>
           </div>
           <ul className={styles.heroCreds} aria-label="Credentials">
@@ -141,10 +141,11 @@ export default function AboutPage() {
             </Button>
           </div>
           <Figure
-            name="workbench"
-            ratio={4 / 3}
+            name="storefront"
+            ratio={16 / 9}
+            overlay={false}
             sizes="(min-width: 900px) 40vw, 100vw"
-            caption="Board-level repair work, on the bench"
+            caption={`${BUSINESS.street}, ${BUSINESS.city}`}
             className={`${styles.storyPhoto} reveal`}
           />
         </div>

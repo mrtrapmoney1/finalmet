@@ -15,12 +15,23 @@
   min-height: 4.5rem;
 }
 
+/* Phones: the name, the call button and the menu share one line. */
+@media (max-width: 599px) {
+  .bar {
+    gap: var(--sp-2);
+  }
+
+  .bar .brandText {
+    font-size: var(--fs-base);
+  }
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
   gap: var(--sp-3);
   font-weight: var(--fw-bold);
-  flex-shrink: 0;
+  min-width: 0;
 }
 
 .brandMark {
@@ -129,13 +140,26 @@
   color: var(--color-accent-bright);
 }
 
+.callNow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  border-radius: var(--radius-full);
+  background: var(--gradient-accent);
+  color: var(--color-on-accent);
+}
+
 .toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: var(--tap-min);
   height: var(--tap-min);
-  margin-inline-start: auto;
+  flex-shrink: 0;
   color: var(--color-text);
   border-radius: var(--radius-md);
 }
@@ -144,8 +168,12 @@
   background: var(--color-surface-2);
 }
 
-/* Mobile menu */
+/* Mobile menu. It sits in the sticky header, so it scrolls itself: on a phone
+   held sideways it is taller than the screen. */
 .mobileNav {
+  max-height: calc(100dvh - 4.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   padding: var(--sp-4) var(--container-pad) var(--sp-8);
@@ -252,10 +280,11 @@
   min-height: var(--tap-min);
   font-weight: var(--fw-semibold);
   font-size: var(--fs-lg);
-  color: var(--color-accent-bright);
+  color: var(--color-accent-text);
 }
 
 @media (min-width: 1000px) {
+  .callNow,
   .toggle {
     display: none;
   }

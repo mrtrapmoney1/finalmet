@@ -133,7 +133,6 @@ export const BRANDS: Brand[] = [
         "Keep the dated receipt or delivery ticket. LG's warranty terms ask for it as proof of the purchase date.",
         "Start a warranty repair online on LG's repair page: pick the product, then the symptom.",
         "LG confirms the request and reviews available service dates with you.",
-        "LG's terms say the appliance needs to be unobstructed and reachable for the technician.",
       ],
       contacts: [{ label: "LG warranty repair request", href: "https://www.lg.com/us/support/repair-service/schedule-repair" }],
       sources: ["https://www.lg.com/us/support/repair-service/schedule-repair"],

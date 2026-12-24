@@ -11,12 +11,20 @@ import { BUSINESS, SERVICES, STATS, TRUST_BADGES } from "@/lib/business";
 import { FIELD_NOTES } from "@/lib/field-notes";
 import { GLOSSARY, glossaryBySlug } from "@/lib/glossary";
 import { NORMAL } from "@/lib/normal";
-import { SYMPTOMS } from "@/lib/symptoms";
+import { SYMPTOMS, symptomCandidates } from "@/lib/symptoms";
+import { prepare, rank } from "@/lib/match";
+import { TRIAGE_CASES } from "@/lib/triage-cases";
 import { BRANDS, APPLIANCE_TYPES, type ApplianceSlug } from "@/lib/brands";
 import { BRAND_APPLIANCE_RECORDS } from "@/lib/brand-records";
 import { RETAILERS, PARTNER_PROVIDERS } from "@/lib/retailers";
-import { SERVICE_AREA_PAGES, ZIP_REGIONS } from "@/lib/service-area";
+import { COVERED_ZIPS, SERVICE_AREA_PAGES, ZIP_REGIONS } from "@/lib/service-area";
+import { townForZip } from "@/lib/zip-towns";
 import { MIN_SAMPLE } from "@/lib/shares";
+import { TV_BRANDS } from "@/lib/tv-brands";
+import { COVERAGE_ROUTES, COVERAGE_SOURCES, COVERAGE_DISCLAIMER } from "@/lib/coverage";
+import { helperData } from "@/lib/helper-data";
+import { COVERAGE_OPTIONS, dangerIn, NEXT_TIME, OUT_OF_POCKET, say, START } from "@/lib/helper-flow";
+import { HELPER_CASES } from "@/lib/helper-cases";
 import { findForbidden } from "@/lib/forbidden.mjs";
 
 /** A published share is a real fraction on a record of 20+ tickets. The repo holds
@@ -38,6 +46,8 @@ const FORBIDDEN_TERMS: readonly RegExp[] = [/r-?600a/i, /isobutane/i];
 const PUBLISHED_CONTENT = {
   BUSINESS, SERVICES, STATS, TRUST_BADGES, SYMPTOMS, FIELD_NOTES, GLOSSARY, NORMAL,
   BRANDS, RETAILERS, SERVICE_AREA_PAGES, BRAND_APPLIANCE_RECORDS,
+  COVERAGE_ROUTES, COVERAGE_SOURCES, COVERAGE_DISCLAIMER,
+  COVERAGE_OPTIONS, NEXT_TIME, OUT_OF_POCKET,
 };
 
 /** Returns every violation, so one build run reports them all. */
@@ -81,6 +91,19 @@ export function findContentViolations(): string[] {
     if (tally) problems.push(`field note "${slug}" has a raw tally in its copy: "${tally[0]}"`);
   }
 
+  // The repair helper: danger is caught, everyday words aren't, and only copy
+  // (never sample sizes or shares) reaches the browser.
+  const helper = helperData();
+  for (const [text, want] of HELPER_CASES) {
+    const got = dangerIn(text) ?? say(START, text, helper).problem;
+    if (got !== want) problems.push(`helper: "${text}" gives "${got}", expected "${want}"`);
+  }
+  for (const p of helper.problems) {
+    if (p.item !== null && !helper.items.some((i) => i.slug === p.item)) problems.push(`helper: "${p.slug}" has unknown item`);
+    if (p.item === null && p.slug !== "appliance-error-code") problems.push(`helper: "${p.slug}" has no item`);
+  }
+  if (/"(n|repaired|pace|share)":/.test(JSON.stringify(helper))) problems.push("helper data carries internal counts or shares");
+
   for (const q of NORMAL) {
     if (q.symptom && !symptomSlugs.has(q.symptom)) problems.push(`normal "${q.slug}" links unknown symptom "${q.symptom}"`);
   }
@@ -100,6 +123,19 @@ export function findContentViolations(): string[] {
   }
   for (const a of APPLIANCE_TYPES) {
     for (const s of a.symptoms) if (!symptomSlugsAll.has(s)) problems.push(`appliance "${a.slug}" lists unknown symptom "${s}"`);
+  }
+
+  // TV brand pages: authorized TV brands only, every step sourced.
+  const tvAuthorized = new Set(SERVICES.find((s) => s.slug === "tv")?.brands ?? []);
+  for (const b of TV_BRANDS) {
+    if (!tvAuthorized.has(b.name)) problems.push(`TV brand "${b.slug}" isn't on the authorized TV list`);
+    if (!b.warranty.sources.length || b.warranty.sources.some((u) => !u.startsWith("https://"))) {
+      problems.push(`TV brand "${b.slug}" needs https sources for its warranty steps`);
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(b.warranty.checked)) problems.push(`TV brand "${b.slug}" has no valid checked date`);
+    const text = JSON.stringify(b);
+    if (text.includes("$")) problems.push(`TV brand "${b.slug}" contains a dollar figure`);
+    for (const hit of findForbidden(text)) problems.push(`TV brand "${b.slug}": forbidden name "${hit}"`);
   }
 
   // Retailer pages: "partner" only when the plan's provider is one we repair for.
@@ -138,6 +174,10 @@ export function findContentViolations(): string[] {
     if (JSON.stringify(rec).includes("$")) problems.push(`brand record "${key}" contains a dollar figure`);
   }
 
+  // Every covered zip is shown under its town, so each one needs a town.
+  const townless = COVERED_ZIPS.filter((zip) => !townForZip(zip));
+  if (townless.length > 0) problems.push(`zips with no town in lib/zip-towns.ts: ${townless.join(", ")}`);
+
   // Local pages must point at real regions.
   const regionNames = new Set(ZIP_REGIONS.map((r) => r.name));
   for (const a of SERVICE_AREA_PAGES) {
@@ -152,6 +192,13 @@ export function findContentViolations(): string[] {
     if (listed > 1.01) problems.push(`area "${a.slug}" appliance shares add up to more than 100%`);
     if (TALLY.test(record.mix + " " + (record.pattern ?? ""))) problems.push(`area "${a.slug}" has a raw tally in its copy`);
     if (JSON.stringify(record).includes("$")) problems.push(`area "${a.slug}" record contains a dollar figure`);
+  }
+
+  // The homepage search gives the right first answer for real phrasings.
+  const prepared = prepare(symptomCandidates());
+  for (const [query, slug] of TRIAGE_CASES) {
+    const got = rank(query, prepared)[0]?.item.slug ?? "nothing";
+    if (got !== slug) problems.push(`triage: "${query}" answers "${got}", expected "${slug}"`);
   }
 
   return problems;

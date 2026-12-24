@@ -20,6 +20,8 @@ interface FigureProps {
   caption?: string;
   /** Rounded frame + hairline border (default true). */
   framed?: boolean;
+  /** Transparent cutout: no frame, backing colour, overlay or blur placeholder. */
+  cutout?: boolean;
   className?: string;
 }
 
@@ -38,12 +40,17 @@ export function Figure({
   overlay = true,
   caption,
   framed = true,
+  cutout = false,
   className,
 }: FigureProps) {
   const meta = img(name);
   const resolvedAlt = alt ?? meta.alt;
 
-  const frameClass = [styles.figure, framed ? styles.framed : "", className]
+  const placeholder = cutout
+    ? ({ placeholder: "empty" } as const)
+    : ({ placeholder: "blur", blurDataURL: meta.blurDataURL } as const);
+
+  const frameClass = [styles.figure, cutout ? styles.cutout : framed ? styles.framed : "", className]
     .filter(Boolean)
     .join(" ");
 
@@ -61,8 +68,7 @@ export function Figure({
             fill
             sizes={sizes}
             priority={priority}
-            placeholder="blur"
-            blurDataURL={meta.blurDataURL}
+            {...placeholder}
           />
         ) : (
           <Image
@@ -73,11 +79,10 @@ export function Figure({
             height={meta.height}
             sizes={sizes}
             priority={priority}
-            placeholder="blur"
-            blurDataURL={meta.blurDataURL}
+            {...placeholder}
           />
         )}
-        {overlay && <span className={styles.overlay} aria-hidden="true" />}
+        {overlay && !cutout && <span className={styles.overlay} aria-hidden="true" />}
       </span>
       {caption && <figcaption className={styles.caption}>{caption}</figcaption>}
     </figure>

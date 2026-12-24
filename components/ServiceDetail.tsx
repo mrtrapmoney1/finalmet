@@ -3,13 +3,15 @@ import { notFound } from "next/navigation";
 import { BUSINESS, SERVICES, deliveryLabel, deliveryShort } from "@/lib/business";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { CTA } from "@/components/sections/CTA";
+import { CTA, ctaBodyFor } from "@/components/sections/CTA";
 import { DiagnosticSlider } from "@/components/DiagnosticSlider";
 import { ServiceLinks } from "@/components/ServiceLinks";
 import { serviceJsonLd, breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
 import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import type { ImageName } from "@/lib/images";
 import { cssVars } from "@/lib/css-vars";
+import { APPLIANCE_TYPES } from "@/lib/brands";
+import { TV_BRANDS } from "@/lib/tv-brands";
 import styles from "./ServiceDetail.module.css";
 
 const PHOTO_BY_SLUG: Record<string, ImageName> = {
@@ -58,18 +60,22 @@ export function ServiceDetail({ slug }: { slug: string }) {
           <p className={styles.tagline}>{service.tagline}</p>
           <p className={styles.body}>{service.description}</p>
           <div className={styles.actions}>
-            <Button href="/contact" variant="accent" size="lg">
-              {inHome
-                ? "Schedule in-home service"
-                : service.pickup
-                  ? "Plan a drop-off or pickup"
-                  : "Plan a drop-off"}
-              <Icon name="arrow" size={20} />
-            </Button>
-            <Button href={BUSINESS.phoneHref} variant="outline" size="lg">
+            {/* There is no online booking: the button names what it does. */}
+            <Button href={BUSINESS.phoneHref} variant="accent" size="lg">
               <Icon name="phone" size={20} />
-              {BUSINESS.phone}
+              {inHome ? "Call to schedule" : `Call ${BUSINESS.phone}`}
             </Button>
+            {inHome ? (
+              <Button href={`mailto:${BUSINESS.email}`} variant="outline" size="lg">
+                <Icon name="mail" size={20} />
+                Email the shop
+              </Button>
+            ) : (
+              <Button href={BUSINESS.directionsUrl} variant="outline" size="lg">
+                <Icon name="pin" size={20} />
+                Get directions
+              </Button>
+            )}
           </div>
 
           <dl className={styles.meta}>
@@ -99,10 +105,11 @@ export function ServiceDetail({ slug }: { slug: string }) {
             )}
           </dl>
           </div>
-          <div className={`${styles.heroMedia} reveal`}>
+          {/* No `reveal`: above the fold, so it must paint with the HTML. */}
+          <div className={styles.heroMedia}>
             <DiagnosticSlider
               name={PHOTO_BY_SLUG[service.slug] ?? "repair-hands"}
-              label={`${service.title} on the bench`}
+              label={service.title}
               priority
             />
           </div>
@@ -178,6 +185,33 @@ export function ServiceDetail({ slug }: { slug: string }) {
                   </span>
                 </li>
               )}
+              {service.slug === "appliance" && (
+                <li className={styles.point}>
+                  <Icon name="arrow" size={22} />
+                  <span>
+                    By appliance:{" "}
+                    {APPLIANCE_TYPES.map((a, i) => (
+                      <span key={a.slug}>
+                        {i > 0 && ", "}
+                        <Link href={`/appliance/${a.slug}-repair`} className={styles.cardLink}>
+                          {a.label.toLowerCase()} repair
+                        </Link>
+                      </span>
+                    ))}
+                  </span>
+                </li>
+              )}
+              {isAudio && (
+                <li className={styles.point}>
+                  <Icon name="arrow" size={22} />
+                  <span>
+                    Record player acting up?{" "}
+                    <Link href="/audio/turntable-repair" className={styles.cardLink}>
+                      Turntable &amp; record player repair
+                    </Link>
+                  </span>
+                </li>
+              )}
             </ul>
           </div>
 
@@ -203,11 +237,20 @@ export function ServiceDetail({ slug }: { slug: string }) {
             <hr className={styles.cardDivider} />
             <p className={styles.cardLabel}>Authorized brands</p>
             <ul className={styles.brandList}>
-              {service.brands.map((b) => (
-                <li key={b} className={styles.brand}>
-                  {b}
-                </li>
-              ))}
+              {service.brands.map((b) => {
+                const tvPage = isTV ? TV_BRANDS.find((t) => t.name === b) : undefined;
+                return (
+                  <li key={b} className={styles.brand}>
+                    {tvPage ? (
+                      <Link href={`/tv/${tvPage.slug}`} className={styles.cardLink}>
+                        {b}
+                      </Link>
+                    ) : (
+                      b
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
@@ -300,7 +343,7 @@ export function ServiceDetail({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <CTA photo={CTA_PHOTO_BY_SLUG[service.slug] ?? "workbench"} />
+      <CTA body={ctaBodyFor(service)} photo={CTA_PHOTO_BY_SLUG[service.slug] ?? "workbench"} item={service.slug} />
     </>
   );
 }

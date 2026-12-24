@@ -157,7 +157,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
-  padding-block: var(--sp-8);
+  /* The extra room below keeps the repair helper's button off the legal links. */
+  padding-block: var(--sp-8) var(--sp-20);
   border-top: 1px solid var(--color-footer-border);
   font-size: var(--fs-sm);
   color: var(--color-text-subtle);

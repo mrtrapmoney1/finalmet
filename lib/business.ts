@@ -25,6 +25,15 @@ export const BUSINESS = {
     opens: "07:30",
     closes: "18:00",
   },
+  /**
+   * Weekdays when regular hours may not apply (shop-local dates). The site then
+   * says "call first" instead of guessing open or closed. Replace with real
+   * closures once the owner confirms them, and add each new year.
+   */
+  holidays: [
+    "2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01", "2027-05-31", "2027-07-05",
+    "2027-09-06", "2027-11-25", "2027-11-26", "2027-12-24", "2027-12-31",
+  ],
   founded: 1947,
   yearsInService: new Date().getFullYear() - 1947,
   url: "https://metrotv-audiotech.com",
@@ -34,19 +43,12 @@ export const BUSINESS = {
   directionsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=1107+North+Cotner+Blvd+Lincoln+NE+68505",
   /**
-   * Where /review sends people to leave a Google review.
-   *
-   * Today this is the Business Profile listing, which works: a customer can
-   * review from there. **Replace it with the short link from GBP's own "Ask for
-   * reviews" button** — that one opens the write-a-review dialog directly
-   * instead of making the customer find it, which is the whole difference
-   * between a card someone acts on and one they don't.
-   *
-   * Don't hand-construct a review URL from a place ID; the format has variants
-   * and GBP hands you the correct one.
+   * Where /review sends people to leave a Google review: the short link from the
+   * Business Profile's "Ask for reviews" button (copied 2026-10-13). It opens the
+   * write-a-review dialog directly. Don't hand-construct a review URL from a
+   * place ID; if this ever changes, copy the new one from that button.
    */
-  reviewUrl:
-    "https://www.google.com/maps/place/Metro+TV%2FAudiotech+and+Appliance+Services/@40.8241167,-96.6362008,17z",
+  reviewUrl: "https://g.page/r/CQ0dyjqpHV7mEBM/review",
   social: {
     facebook: "https://www.facebook.com/profile.php?id=61561967326627",
     instagram: "https://instagram.com/metrotva/",
@@ -87,6 +89,8 @@ export interface Service {
    *  (owner-confirmed 2026-10-11 for commercial microwaves). */
   pickup?: boolean;
   audience: string;
+  /** Who calls about this service: the homepage "Who calls us" tiles. */
+  caller: { who: string; line: string };
   /** Real board/component-level work we perform — the technical vernacular. */
   capabilities: string[];
 }
@@ -116,6 +120,10 @@ export const SERVICES: Service[] = [
     ],
     delivery: "in-home",
     audience: "Homeowners across Nebraska & western Iowa",
+    caller: {
+      who: "The house with a warm fridge",
+      line: "Refrigerators, washers, dryers, dishwashers and ranges. We drive to you, across 200+ zip codes.",
+    },
     capabilities: [
       "Fault-code diagnostics",
       "ECM / control-board reads",
@@ -134,6 +142,10 @@ export const SERVICES: Service[] = [
     ],
     delivery: "drop-off",
     audience: "Households & local businesses",
+    caller: {
+      who: "The living room, or the bar with a wall of screens",
+      line: "Dead set, half-dark screen, sound but no picture. We work on the boards inside. Bring it to the shop.",
+    },
     capabilities: [
       "Power-supply (PSU) repair",
       "T-Con board repair",
@@ -151,6 +163,10 @@ export const SERVICES: Service[] = [
     delivery: "drop-off",
     pickup: true,
     audience: "Restaurants & food service",
+    caller: {
+      who: "The kitchen in the middle of a rush",
+      line: "Menumaster, Amana Commercial, Sharp and Panasonic microwaves. Drop it off, or ask about pickup.",
+    },
     capabilities: [
       "High-voltage circuit repair",
       "Mode stirrer motor",
@@ -167,6 +183,10 @@ export const SERVICES: Service[] = [
     brands: ["Yamaha", "Onkyo", "Denon", "Marantz", "Pioneer"],
     delivery: "drop-off",
     audience: "Audio enthusiasts & collectors",
+    caller: {
+      who: "The listener who kept the good receiver",
+      line: "Receivers and turntables, repaired down to the transistor. Demand is high, so typical turnaround runs 1 to 3 months.",
+    },
     capabilities: [
       "BJT / transistor-level repair",
       "RIAA phono preamp service",
@@ -201,6 +221,7 @@ export const TRUST_BADGES = [
     label: "BBB A+ Accredited",
     href: BUSINESS.social.bbb,
   },
+  { label: "Since 1947", href: "/about" },
   { label: "200+ Zip Codes", href: "/service-area" },
   { label: "OEM Parts Only", href: "/faq#do-you-use-original-manufacturer-parts" },
 ] as const;
@@ -212,3 +233,16 @@ export const STATS = [
   { value: "13+", label: "Authorized brands" },
   { value: "A+", label: "BBB accredited rating" },
 ] as const;
+
+/** The plain props components/StartRepair.tsx needs; keeps this file out of the browser bundle. */
+export const START_REPAIR = {
+  phone: BUSINESS.phone,
+  phoneHref: BUSINESS.phoneHref,
+  email: BUSINESS.email,
+  directionsUrl: BUSINESS.directionsUrl,
+  hours: BUSINESS.hours,
+  days: BUSINESS.openingHours.days,
+  opens: BUSINESS.openingHours.opens,
+  closes: BUSINESS.openingHours.closes,
+  holidays: BUSINESS.holidays,
+} as const;

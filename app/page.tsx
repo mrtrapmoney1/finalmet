@@ -1,18 +1,33 @@
+import Link from "next/link";
 import { Hero } from "@/components/sections/Hero";
+import { StartRepairSection } from "@/components/sections/StartRepairSection";
 import { Stats } from "@/components/sections/Stats";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
-import { ScrollStory } from "@/components/sections/ScrollStory";
+import { CallMix } from "@/components/sections/CallMix";
+import { RootCause } from "@/components/sections/RootCause";
 import { Brands } from "@/components/sections/Brands";
 import { WarrantyTeaser } from "@/components/sections/WarrantyTeaser";
 import { CTA } from "@/components/sections/CTA";
+import { WasntBroken } from "@/components/sections/WasntBroken";
 import { SymptomIndex } from "@/components/SymptomIndex";
+import { FIELD_NOTES } from "@/lib/field-notes";
+import { symptomBySlug } from "@/lib/symptoms";
 import styles from "./page.module.css";
+
+/* The guides with the most calls a year behind them (2025 sample). */
+const TOP_GUIDES = Object.entries(FIELD_NOTES)
+  .filter(([, n]) => n.pace)
+  .sort(([, a], [, b]) => (b.pace ?? 0) - (a.pace ?? 0))
+  .slice(0, 5)
+  .map(([slug]) => symptomBySlug(slug))
+  .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
 export default function HomePage() {
   return (
     <>
       <Hero />
       <Stats />
+      <StartRepairSection />
 
       {/* The searchable list, server-rendered. The hero's search box filters
           this vocabulary; with no JS it stays a complete, crawlable index of
@@ -27,43 +42,25 @@ export default function HomePage() {
               Each guide gives the short answer, the checks you can safely do
               yourself, and the point where it&apos;s time for a technician.
             </p>
+            <p id="most-asked" className={styles.mostAsked}>Most asked</p>
+            <ul className={styles.topGuides} aria-labelledby="most-asked">
+              {TOP_GUIDES.map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/fix/${g.slug}`} className={styles.topGuide}>
+                    {g.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
           <SymptomIndex />
         </div>
       </section>
 
+      <CallMix />
       <ServicesGrid />
-      <ScrollStory
-        panels={[
-          {
-            eyebrow: "How We Work",
-            title: (
-              <>
-                We diagnose to the root cause<span className="dot">.</span>
-              </>
-            ),
-            body: "No parts-cannon guessing. We find what actually failed, then put it in writing, with a real estimate, before we touch your repair.",
-            points: [
-              "Root-cause diagnosis, not a parts swap",
-              "Written estimate before any work",
-              "Diagnostic fee credited toward the repair",
-            ],
-          },
-          {
-            title: (
-              <>
-                Then we fix it with OEM parts<span className="dot">.</span>
-              </>
-            ),
-            body: "Factory authorization means original manufacturer parts and service docs for the brands you own, so it's typically fixed right the first time.",
-            points: [
-              "Original manufacturer (OEM) parts only",
-              "Factory-authorized for the brands we carry",
-              "Backed by a repair warranty",
-            ],
-          },
-        ]}
-      />
+      <RootCause />
+      <WasntBroken />
       <Brands />
       <WarrantyTeaser />
       <CTA />

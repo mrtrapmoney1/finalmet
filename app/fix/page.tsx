@@ -7,6 +7,7 @@ import { pageMeta } from "@/lib/seo";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
 import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import { Icon } from "@/components/ui/Icon";
+import { CTA } from "@/components/sections/CTA";
 import styles from "./page.module.css";
 
 export const metadata = pageMeta({
@@ -83,6 +84,7 @@ export default function RepairGuidesPage() {
           </section>
         );
       })}
+      <CTA photo="tools" />
     </>
   );
 }
