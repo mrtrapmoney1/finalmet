@@ -15,6 +15,8 @@ const ICONS = {
   bolt: "M13 2 4 14h6l-1 8 9-12h-6z",
   star: "M12 3l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9z",
   arrow: "M5 12h14 M13 6l6 6-6 6",
+  chevron: "M9 6l6 6-6 6",
+  alert: "M12 4 2.8 20h18.4z M12 10v4.5 M12 17.3v.1",
   menu: "M4 7h16 M4 12h16 M4 17h16",
   close: "M6 6 18 18 M18 6 6 18",
   doc: "M7 3h7l4 4v14H7z M14 3v4h4 M9 13h6 M9 17h6",

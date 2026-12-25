@@ -11,6 +11,7 @@ import { CTA } from "@/components/sections/CTA";
 import { WasntBroken } from "@/components/sections/WasntBroken";
 import { SymptomIndex } from "@/components/SymptomIndex";
 import { FIELD_NOTES } from "@/lib/field-notes";
+import { jsonLdScript, webSiteJsonLd } from "@/lib/schema";
 import { symptomBySlug } from "@/lib/symptoms";
 import styles from "./page.module.css";
 
@@ -25,6 +26,7 @@ const TOP_GUIDES = Object.entries(FIELD_NOTES)
 export default function HomePage() {
   return (
     <>
+      <script {...jsonLdScript(webSiteJsonLd())} />
       <Hero />
       <Stats />
       <StartRepairSection />

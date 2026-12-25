@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import {
   COVERAGE_OPTIONS,
   coverageOptionsFor,
   DANGER,
   pickProblem,
   say,
+  sentences,
   stepOf,
   stillBroken,
   type CoverageId,
@@ -16,6 +17,7 @@ import {
   type HelperState,
 } from "@/lib/helper-flow";
 import { Icon } from "@/components/ui/Icon";
+import { hasPictogram, Pictogram } from "@/components/ui/Pictogram";
 import type { HelperContact } from "./HelperPanel";
 import { HelperResult } from "./HelperResult";
 import styles from "./Helper.module.css";
@@ -27,6 +29,19 @@ export interface StepProps {
   go: (next: HelperState) => void;
   /** Close the panel because a link inside it was followed. */
   leave: () => void;
+}
+
+/** The question names the group that takes focus, so a screen reader reads it first. */
+export const ASK_ID = "helper-ask";
+export const DANGER_ID = "helper-danger";
+
+/** Every step has exactly one of these: the biggest words on the panel. */
+export function Ask({ children }: { children: ReactNode }) {
+  return (
+    <h3 id={ASK_ID} className={styles.ask}>
+      {children}
+    </h3>
+  );
 }
 
 /** The one question being asked right now. */
@@ -56,11 +71,17 @@ function AskItem(props: StepProps) {
   const { state, data, go } = props;
   return (
     <>
-      <p className={styles.ask}>{state.said ? "Which one is it?" : "What's broken?"}</p>
-      <Choices
-        options={data.items.map((i) => ({ key: i.slug, label: i.label }))}
-        onPick={(slug) => go({ ...state, item: slug })}
-      />
+      <Ask>{state.said ? "Which one is it?" : "What's broken?"}</Ask>
+      <ul className={styles.tiles}>
+        {data.items.map((i) => (
+          <li key={i.slug}>
+            <button type="button" className={styles.tile} onClick={() => go({ ...state, item: i.slug })}>
+              {hasPictogram(i.slug) && <Pictogram name={i.slug} className={styles.picture} />}
+              {i.label}
+            </button>
+          </li>
+        ))}
+      </ul>
       <Say {...props} label="Or say what it's doing" />
     </>
   );
@@ -81,13 +102,17 @@ function AskProblem(props: StepProps) {
       .map((p) => ({ key: p.slug, label: p.short }));
   const pick = (slug: string) => go(slug ? pickProblem(state, slug, data) : { ...state, outcome: "stuck" });
   const guides = options(true);
+  const others = options(false);
   return (
     <>
-      <p className={styles.ask}>{state.said ? "Which of these is closest?" : "What's it doing?"}</p>
+      <Ask>{state.said ? "Which of these is closest?" : "What's it doing?"}</Ask>
       <Choices options={guides} onPick={pick} />
       <details className={styles.more} open={guides.length <= FEW_GUIDES}>
-        <summary>More problems</summary>
-        <Choices options={[...options(false), ...(state.said ? [NONE] : [])]} onPick={pick} />
+        <summary>
+          More problems ({others.length})
+          <Icon name="chevron" size={18} />
+        </summary>
+        <Choices options={[...others, ...(state.said ? [NONE] : [])]} onPick={pick} />
       </details>
       <Say {...props} label="Something else? Say it your way" />
     </>
@@ -98,7 +123,7 @@ function Guess({ state, data, go }: StepProps) {
   const guesses = data.problems.filter((p) => state.guesses?.includes(p.slug));
   return (
     <>
-      <p className={styles.ask}>Is it one of these?</p>
+      <Ask>Is it one of these?</Ask>
       <Choices
         options={[...guesses.map((p) => ({ key: p.slug, label: p.label })), NONE]}
         onPick={(slug) => go(slug ? pickProblem(state, slug, data) : { ...state, guesses: null, outcome: "stuck" })}
@@ -110,7 +135,8 @@ function Guess({ state, data, go }: StepProps) {
 function Fixed({ leave }: StepProps) {
   return (
     <>
-      <p className={styles.ask}>Good. Nothing to book.</p>
+      <Icon name="check" size={32} className={styles.fixed} />
+      <Ask>Good. Nothing to book.</Ask>
       <p>If it comes back, tell the technician what fixed it this time. It&apos;s a useful clue.</p>
       <p>
         The best time to look at your coverage is while everything works.{" "}
@@ -129,8 +155,22 @@ function Choices({ options, onPick }: { options: { key: string; label: string }[
         <li key={o.key}>
           <button type="button" className={styles.choice} onClick={() => onPick(o.key)}>
             {o.label}
+            <Icon name="chevron" size={18} />
           </button>
         </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Long advice, one sentence to a line, so it can be followed with a hand in the machine. */
+function Lines({ text }: { text: string }) {
+  const lines = sentences(text);
+  if (lines.length === 1) return <p>{text}</p>;
+  return (
+    <ul className={styles.lines}>
+      {lines.map((line) => (
+        <li key={line}>{line}</li>
       ))}
     </ul>
   );
@@ -160,8 +200,8 @@ function Say({ state, data, go, label }: StepProps & { label: string }) {
           enterKeyHint="send"
           onChange={(e) => setText(e.target.value)}
         />
-        <button type="submit" aria-label="Send">
-          <Icon name="arrow" size={20} />
+        <button type="submit" className={styles.primary}>
+          Send
         </button>
       </div>
     </form>
@@ -172,10 +212,15 @@ function Danger({ state, go }: StepProps) {
   const danger = state.danger!;
   return (
     <div className={styles.danger}>
-      <p className={styles.ask}>{DANGER[danger].title}</p>
-      <p>{DANGER[danger].body}</p>
+      <div className={styles.dangerHead}>
+        <Icon name="alert" size={28} />
+        <Ask>{DANGER[danger].title}</Ask>
+      </div>
+      <div id={DANGER_ID} className={styles.dangerBody}>
+        <Lines text={DANGER[danger].body} />
+      </div>
       {danger !== "gas" && danger !== "co" && (
-        <button type="button" className={styles.choice} onClick={() => go({ ...state, outcome: "stuck" })}>
+        <button type="button" className={styles.secondary} onClick={() => go({ ...state, outcome: "stuck" })}>
           It&apos;s off and everyone&apos;s safe
         </button>
       )}
@@ -189,48 +234,62 @@ function Check({ state, go, leave, problem }: StepProps & { problem: HelperProbl
   const skip = () => go({ ...state, outcome: "stuck" });
   return (
     <>
-      {state.tried === 0 && <p>{problem.answer}</p>}
       {check ? (
         <>
-          <p className={styles.ask}>{state.tried === 0 ? "Try this first." : "Then try this."}</p>
-          <p className={styles.check}>{check}</p>
+          <Ask>{state.tried === 0 ? "Try this first" : "Then try this"}</Ask>
+          {state.tried === 0 && <p>{problem.answer}</p>}
+          <div className={styles.card}>
+            <p className={styles.label}>
+              Check {state.tried + 1} of {total}
+            </p>
+            <Lines text={check} />
+          </div>
           <div className={styles.pair}>
-            <button type="button" className={styles.choice} onClick={() => go({ ...state, outcome: "fixed" })}>
+            <button type="button" className={styles.secondary} onClick={() => go({ ...state, outcome: "fixed" })}>
+              <Icon name="check" size={18} className={styles.fixed} />
               That fixed it
             </button>
-            <button type="button" className={styles.choice} onClick={() => go(stillBroken(state, total))}>
+            <button type="button" className={styles.primary} onClick={() => go(stillBroken(state, total))}>
               Still broken
             </button>
           </div>
-          <p className={styles.meta}>
-            Check {state.tried + 1} of {total}.{" "}
-            <button type="button" className={styles.link} onClick={skip}>
-              Skip the checks
-            </button>
-          </p>
         </>
       ) : (
-        <button type="button" className={`${styles.choice} ${styles.next}`} onClick={skip}>
-          {problem.off ? "It's off. What now?" : "What now?"}
-        </button>
+        <>
+          <Ask>{problem.off ? "Stop using it" : "Start here"}</Ask>
+          <div className={styles.card}>
+            <Lines text={problem.answer} />
+          </div>
+          <button type="button" className={styles.primary} onClick={skip}>
+            {problem.off ? "It's off. What now?" : "What now?"}
+          </button>
+        </>
       )}
-      <p className={styles.stop}>
-        <strong>When to stop. </strong>
-        {problem.stop}
-      </p>
-      {(problem.guide || problem.link) && (
-        <p className={styles.meta}>
-          {problem.link ? (
-            <a href={problem.link.href} target="_blank" rel="noopener noreferrer">
-              {problem.link.label}
-            </a>
-          ) : (
-            <Link href={`/fix/${problem.slug}`} onClick={leave}>
+      <div className={styles.links}>
+        {check && (
+          <button type="button" className={styles.link} onClick={skip}>
+            Skip the checks
+          </button>
+        )}
+        {problem.link ? (
+          <a href={problem.link.href} target="_blank" rel="noopener noreferrer" className={styles.link}>
+            {problem.link.label}
+          </a>
+        ) : (
+          problem.guide && (
+            <Link href={`/fix/${problem.slug}`} onClick={leave} className={styles.link}>
               Read the full guide
             </Link>
-          )}
-        </p>
-      )}
+          )
+        )}
+      </div>
+      <div className={styles.caution}>
+        <h4 className={styles.sub}>
+          <Icon name="alert" size={20} />
+          When to stop
+        </h4>
+        <Lines text={problem.stop} />
+      </div>
     </>
   );
 }
@@ -244,12 +303,12 @@ function Coverage({ state, go, problem }: StepProps & { problem?: HelperProblem 
   return (
     <>
       {problem && (
-        <div>
+        <div className={styles.card}>
           <p>
             This one needs a closer look.{" "}
             {problem.guide ? "Our repair notes usually point to:" : "A technician would check:"}
           </p>
-          <ul className={styles.causes}>
+          <ul className={styles.lines}>
             {problem.causes.map((cause) => (
               <li key={cause}>{cause}</li>
             ))}
@@ -257,7 +316,7 @@ function Coverage({ state, go, problem }: StepProps & { problem?: HelperProblem 
         </div>
       )}
       {unknown && (
-        <div>
+        <div className={styles.card}>
           <p>
             We don&apos;t have a written answer for that one, so we won&apos;t guess. Call and describe it, and
             we&apos;ll tell you whether we fix it.
@@ -268,8 +327,11 @@ function Coverage({ state, go, problem }: StepProps & { problem?: HelperProblem 
           </p>
         </div>
       )}
-      <fieldset className={styles.coverage}>
-        <legend className={styles.ask}>Before you pay, does any of this fit?</legend>
+      <div>
+        <Ask>Before you pay, does any of this fit?</Ask>
+        <p className={styles.hint}>Check all that apply.</p>
+      </div>
+      <fieldset className={styles.ticks} aria-labelledby={ASK_ID}>
         {coverageOptionsFor(state.item).map((o) => (
           <label key={o.id} className={styles.tick}>
             <input type="checkbox" checked={picked.includes(o.id)} onChange={() => toggle(o.id)} />
@@ -277,11 +339,7 @@ function Coverage({ state, go, problem }: StepProps & { problem?: HelperProblem 
           </label>
         ))}
       </fieldset>
-      <button
-        type="button"
-        className={`${styles.choice} ${styles.next}`}
-        onClick={() => go({ ...state, coverage: inOrder })}
-      >
+      <button type="button" className={styles.primary} onClick={() => go({ ...state, coverage: inOrder })}>
         {picked.length ? "Show me where to ask" : "None of these"}
       </button>
     </>

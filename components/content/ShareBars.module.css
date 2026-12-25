@@ -45,7 +45,7 @@ p + .list {
   display: block;
   height: 8px;
   margin-top: var(--sp-3);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
   background: var(--meter-track);
   overflow: hidden;
 }
@@ -54,7 +54,7 @@ p + .list {
   display: block;
   width: var(--share);
   height: 100%;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
   background: var(--meter-fill);
   transform-origin: left;
 }

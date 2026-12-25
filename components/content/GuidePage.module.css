@@ -198,34 +198,35 @@
   margin-block: var(--sp-6);
 }
 
+/* A plain list in columns. A name you can't click must not look like a button,
+   and one you can click is an ordinary underlined link. */
 .brandList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.75rem), 1fr));
+  column-gap: var(--sp-5);
 }
 
 .brand {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap-min);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
+  padding-block: var(--sp-2);
+  border-bottom: 1px solid var(--color-border);
   color: var(--color-text);
-  padding: var(--sp-2) var(--sp-4);
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-full);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
 }
 
-.brand:has(.cardLink) {
-  padding: 0;
+/* Linked and plain names in one list keep the same row height. */
+.brandList:has(.cardLink) .brand {
+  min-height: var(--tap-min);
+  padding-block: 0;
+  align-content: center;
 }
 
 .brand .cardLink {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   min-height: var(--tap-min);
-  padding-inline: var(--sp-4);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (min-width: 900px) {
@@ -395,7 +396,7 @@
   justify-content: center;
   width: 2rem;
   height: 2rem;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-circle);
   background: var(--color-accent);
   color: var(--color-on-accent);
   font-weight: var(--fw-bold);

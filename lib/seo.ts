@@ -5,7 +5,7 @@ import { BUSINESS } from "./business";
  * Per-page metadata helper. Produces the page <title>/description plus a
  * complete, page-specific OpenGraph + Twitter block and the canonical URL —
  * so each route has its own share preview rather than inheriting the home
- * page's. The og:image / twitter:image point at the shared app/opengraph-image.tsx
+ * page's. The og:image / twitter:image point at the shared app/opengraph-image.jpg
  * (resolved against metadataBase). A route that defines its own openGraph block
  * does NOT inherit the root file-based image, so we wire it in explicitly here.
  */
@@ -45,10 +45,10 @@ export function pageMeta({
   const description = snippet(rawDescription);
   const url = `${BUSINESS.url}${path}`;
   const ogTitle = `${title} | ${BUSINESS.name}`;
-  // Shared share card from app/opengraph-image.tsx; relative URL resolves
+  // Shared share card from app/opengraph-image.jpg; relative URL resolves
   // against metadataBase (set in app/layout.tsx).
   const ogImage = {
-    url: "/opengraph-image",
+    url: "/opengraph-image.jpg",
     width: 1200,
     height: 630,
     alt: ogTitle,
@@ -70,7 +70,7 @@ export function pageMeta({
       card: "summary_large_image",
       title: ogTitle,
       description,
-      images: ["/opengraph-image"],
+      images: ["/opengraph-image.jpg"],
     },
   };
 }

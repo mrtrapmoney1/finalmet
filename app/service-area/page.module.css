@@ -135,7 +135,7 @@
   place-items: center;
   width: 1.75rem;
   height: 1.75rem;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-circle);
   background: color-mix(in srgb, var(--color-accent) 14%, transparent);
   transition: transform var(--action-duration) var(--action-ease),
     background var(--action-duration) var(--action-ease);

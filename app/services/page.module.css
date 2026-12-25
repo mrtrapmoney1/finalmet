@@ -110,31 +110,14 @@
   max-width: 38rem;
 }
 
-/* Technical capability chips — the engineering vernacular */
+/* What the technicians can do. Facts, not controls, so a plain list. */
 .caps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
+  display: grid;
+  gap: var(--sp-1);
   margin-bottom: var(--sp-6);
-}
-
-.cap {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
+  padding-left: var(--sp-5);
   color: var(--color-text-muted);
-  padding: var(--sp-1) var(--sp-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
-}
-
-.cap::before {
-  content: "+";
-  font-weight: var(--fw-bold);
-  color: var(--color-accent-text);
+  list-style: disc;
 }
 
 .rowLink {
@@ -178,33 +161,20 @@
   margin-bottom: var(--sp-4);
 }
 
+/* A plain list in columns. A name you can't click must not look like a button,
+   and one you can click is an ordinary underlined link. */
 .brandList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.75rem), 1fr));
+  column-gap: var(--sp-5);
 }
 
-/* Flat spec labels — square hairline tags, not rounded chips. */
 .brand {
-  display: inline-flex;
-  align-items: center;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
+  padding-block: var(--sp-2);
+  border-bottom: 1px solid var(--color-border);
   color: var(--color-text);
-  padding: var(--sp-2) var(--sp-3);
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  cursor: default;
-  transition: border-color var(--action-duration) var(--action-ease),
-    color var(--action-duration) var(--action-ease),
-    background var(--action-duration) var(--action-ease);
-}
-
-.brand:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent-text);
-  background: color-mix(in srgb, var(--color-accent) 6%, var(--color-bg));
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
 }
 
 .divider {

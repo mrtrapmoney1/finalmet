@@ -1,0 +1,319 @@
+/* A wall you walk along: a sideways scroller with the frames hung in one and two rows.
+   Everything that moves is transform or opacity, tied to scroll position, with no script. */
+
+.wall {
+  --hang: 7.25rem; /* picture height of a small frame */
+  --rail-wood: 0.7rem;
+  --plate: 3.25rem;
+  --drop: var(--sp-5);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--wall-paint);
+}
+
+/* The lights over the wall. They come up as the section scrolls into view. */
+.wall::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 58% 62% at 50% 42%, var(--wall-light), transparent) 50% 0 / 34rem 100%;
+}
+
+.head {
+  margin-bottom: var(--sp-6);
+}
+
+.title {
+  font-size: var(--fs-display-sm);
+  color: var(--color-text);
+  margin-bottom: var(--sp-4);
+}
+
+.lede {
+  max-width: 40rem;
+  font-size: var(--fs-lg);
+  line-height: var(--lh-base);
+  color: var(--color-text-muted);
+}
+
+.rail {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--container-pad);
+  padding-block: var(--sp-6) var(--sp-5);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent) transparent;
+}
+
+.rail:focus-visible {
+  outline-offset: -4px;
+}
+
+.hang {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, auto);
+  gap: var(--drop) var(--sp-8);
+  width: max-content;
+  margin: 0;
+  padding: 0 max(var(--container-pad), calc((100vw - var(--container-max)) / 2 + var(--container-pad)));
+  list-style: none;
+}
+
+.spot {
+  --h: var(--hang);
+  width: calc(var(--h) * var(--ratio) + 2 * var(--rail-wood));
+  scroll-snap-align: center;
+}
+
+.large {
+  --h: calc(2 * var(--hang) + 2 * var(--rail-wood) + var(--plate) + var(--drop));
+  grid-row: span 2;
+}
+
+/* ---- The frame ---- */
+.frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: var(--rail-wood);
+  border: 0;
+  border-radius: 2px;
+  background: var(--frame-black);
+  box-shadow: var(--frame-shadow);
+  cursor: zoom-in;
+}
+
+.red {
+  background: var(--frame-red);
+}
+
+/* Gilt: a black frame with a gold lip against the paper. */
+.gilt::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--rail-wood) - 3px);
+  background: var(--frame-lip);
+}
+
+.glass {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: var(--h);
+}
+
+.paper {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Light on the glass. Still, it is one soft streak; moving, it slides as you pass. */
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--frame-glass);
+  pointer-events: none;
+}
+
+.label {
+  min-height: var(--plate);
+  margin: var(--sp-3) 0 0;
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+  color: var(--color-text);
+  text-wrap: balance;
+}
+
+.year {
+  font-weight: var(--fw-black);
+  color: var(--color-accent-text);
+}
+
+/* ---- The end of the walk: the real wall ---- */
+.end {
+  width: calc((var(--h) + 2 * var(--rail-wood)) * var(--ratio));
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: calc(var(--h) + 2 * var(--rail-wood));
+  object-fit: cover;
+  border-radius: var(--control-radius);
+}
+
+/* In the light theme the photo's white wall melts into ours. */
+:global(html:not([data-theme="dark"])) .photo {
+  mix-blend-mode: multiply;
+}
+
+/* Wider than the screen, so its caption travels along. */
+.end .label {
+  position: sticky;
+  left: var(--container-pad);
+  width: fit-content;
+  max-width: calc(100vw - 2 * var(--container-pad));
+}
+
+.note {
+  margin-top: var(--sp-4);
+  max-width: var(--container-max);
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+  color: var(--color-text-muted);
+}
+
+.note a {
+  color: var(--color-text);
+  font-weight: var(--fw-bold);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 3px;
+}
+
+/* ---- One certificate, full size ---- */
+.viewer {
+  display: none;
+}
+
+.viewer:popover-open {
+  display: grid;
+  gap: var(--sp-4);
+  width: min(94vw, 68rem, calc((100dvh - 11rem) * var(--ratio) + 2 * var(--sp-4)));
+  max-height: 96dvh;
+  margin: auto;
+  padding: var(--sp-4);
+  overflow: auto;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: var(--shadow-3);
+}
+
+.viewer::backdrop {
+  background: var(--viewer-backdrop);
+}
+
+.full {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3) var(--sp-6);
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+}
+
+.about p {
+  flex: 1 1 18rem;
+  margin: 0;
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--tap-min);
+  padding-inline: var(--sp-4);
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--control-radius);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+}
+
+.close:hover {
+  border-color: var(--color-accent);
+}
+
+@media (min-width: 900px) {
+  .wall {
+    --hang: 9.75rem;
+    --rail-wood: 0.9rem;
+    --plate: 3rem;
+  }
+
+  .hang {
+    column-gap: var(--sp-10);
+  }
+}
+
+/* ---- The walk ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .viewer:popover-open {
+    transition: opacity var(--action-duration) var(--action-ease), transform var(--action-duration) var(--action-ease);
+  }
+
+  @starting-style {
+    .viewer:popover-open {
+      opacity: 0.4;
+      transform: scale(0.96);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .wall::before {
+      animation: lights linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+
+    .frame {
+      animation: pass linear both;
+      animation-timeline: view(inline);
+    }
+
+    .glass::after {
+      animation: glint linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+
+@keyframes lights {
+  from {
+    opacity: 0.15;
+  }
+}
+
+/* Frames face you in the middle of the view and turn away at its edges. */
+@keyframes pass {
+  from {
+    transform: perspective(60rem) rotateY(-26deg);
+  }
+
+  28%,
+  72% {
+    transform: none;
+  }
+
+  to {
+    transform: perspective(60rem) rotateY(26deg);
+  }
+}
+
+@keyframes glint {
+  from {
+    transform: translateX(-70%);
+  }
+
+  to {
+    transform: translateX(70%);
+  }
+}

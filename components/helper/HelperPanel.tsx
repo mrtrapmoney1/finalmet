@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { START, startFor, stepOf, transcript, type HelperData, type HelperState } from "@/lib/helper-flow";
+import { answersSoFar, progress, START, startFor, stepOf, type HelperData, type HelperState } from "@/lib/helper-flow";
 import type { ShopHours } from "@/lib/shop-hours";
 import { track } from "@/lib/track";
 import { Icon } from "@/components/ui/Icon";
-import { CurrentStep } from "./HelperSteps";
+import { ASK_ID, CurrentStep, DANGER_ID } from "./HelperSteps";
 import { loadHelperData } from "./load-helper";
 import styles from "./Helper.module.css";
 
@@ -76,7 +76,9 @@ export function HelperPanel({ open, path, contact, onClose }: HelperPanelProps) 
 
   const first = useMemo(() => (data ? startFor(path, data) : START), [data, path]);
   const state = past.at(-1) ?? first;
-  const lines = data ? transcript(state, data) : [];
+  const answers = data ? answersSoFar(state, data) : [];
+  const where = data ? progress(state) : null;
+  const step = stepOf(state);
 
   useEffect(() => {
     const el = dialog.current;
@@ -86,15 +88,14 @@ export function HelperPanel({ open, path, contact, onClose }: HelperPanelProps) 
     else el.show();
   }, [open]);
 
-  // Each answer replaces the buttons that had focus, so focus moves to what's
-  // new, and the visitor's own last reply goes to the top of the panel.
+  // Each answer replaces the buttons that had focus, so focus moves to the new
+  // question, and a screen reader reads that question out.
   useEffect(() => {
-    const box = log.current;
-    const now = live.current;
-    if (!open || !box || !now) return;
-    now.focus({ preventScroll: true });
-    const reply = now.previousElementSibling as HTMLElement | null;
-    box.scrollTop = Math.max(0, (reply ?? now).offsetTop - box.offsetTop);
+    if (!open || !log.current || !live.current) return;
+    live.current.focus({ preventScroll: true });
+    log.current.scrollTop = 0;
+    // On a very short screen the whole panel scrolls instead (Helper.module.css).
+    if (dialog.current) dialog.current.scrollTop = 0;
   }, [state, open, data]);
 
   const go = (next: HelperState) => {
@@ -125,24 +126,40 @@ export function HelperPanel({ open, path, contact, onClose }: HelperPanelProps) 
         <div className={styles.head}>
           <div>
             <h2 id="helper-title" className={styles.title}>Repair helper</h2>
-            <p className={styles.sub}>Automatic answers, written by our shop</p>
+            <p className={styles.tagline}>Automatic answers, written by our shop</p>
           </div>
           <button type="button" className={styles.close} onClick={() => onClose(true)} aria-label="Close repair helper">
             <Icon name="close" size={22} />
           </button>
         </div>
 
+        {where && (
+          <ol className={styles.stages} aria-label="Progress">
+            {where.stages.map((stage, i) => (
+              <li key={stage} data-done={i < where.at} aria-current={i === where.at ? "step" : undefined}>
+                {stage}
+              </li>
+            ))}
+          </ol>
+        )}
+
         <div ref={log} className={styles.log}>
-          {lines.map((line) => (
-            <div key={line.key} className={styles.past}>
-              <p className={styles.asked}>{line.asked}</p>
-              <p className={styles.you}>
-                <span className="sr-only">You said: </span>
-                {line.you}
-              </p>
-            </div>
-          ))}
-          <div ref={live} key={`${past.length}-${stepOf(state)}`} tabIndex={-1} className={styles.live}>
+          {answers.length > 0 && (
+            <ul className={styles.answers} aria-label="Your answers so far">
+              {answers.map((answer) => (
+                <li key={answer}>{answer}</li>
+              ))}
+            </ul>
+          )}
+          <div
+            ref={live}
+            key={`${past.length}-${step}`}
+            tabIndex={-1}
+            role="group"
+            aria-labelledby={data ? ASK_ID : "helper-title"}
+            aria-describedby={step === "danger" ? DANGER_ID : undefined}
+            className={styles.live}
+          >
             {data ? (
               <CurrentStep state={state} data={data} contact={contact} go={go} leave={() => onClose(false)} />
             ) : failed ? (
@@ -157,19 +174,21 @@ export function HelperPanel({ open, path, contact, onClose }: HelperPanelProps) 
         </div>
 
         <div className={styles.foot}>
-          <button type="button" className={styles.quiet} onClick={() => setPast(past.slice(0, -1))} disabled={!past.length}>
-            Back
-          </button>
-          <button
-            type="button"
-            className={styles.quiet}
-            onClick={() => setPast([...past, START])}
-            disabled={stepOf(state) === "item"}
-          >
-            Start over
-          </button>
-          <a href={contact.phoneHref} className={styles.quiet}>
-            Call {contact.phone}
+          {past.length > 0 && (
+            <button type="button" className={styles.back} onClick={() => setPast(past.slice(0, -1))}>
+              <Icon name="chevron" size={18} />
+              Back
+            </button>
+          )}
+          {step !== "item" && (
+            <button type="button" className={styles.quiet} onClick={() => setPast([...past, START])}>
+              Start over
+            </button>
+          )}
+          <a href={contact.phoneHref} className={styles.phone}>
+            <Icon name="phone" size={18} />
+            <span className="sr-only">Call </span>
+            {contact.phone}
           </a>
         </div>
       </div>

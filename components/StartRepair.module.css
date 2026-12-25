@@ -28,14 +28,20 @@
 }
 
 .options {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
   gap: var(--sp-2);
+}
+
+@media (min-width: 600px) {
+  .options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .option {
   position: relative;
-  display: inline-flex;
+  display: grid;
 }
 
 /* The real radio covers its label: it takes the taps and the focus. */
@@ -50,26 +56,44 @@
 }
 
 .option span {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  min-height: var(--tap-min);
-  padding: var(--sp-2) var(--sp-5);
+  gap: var(--sp-3);
+  min-height: 3.25rem;
+  padding: var(--sp-2) var(--sp-3);
   border: 1px solid var(--color-border-input);
-  border-radius: var(--radius-full);
+  border-radius: var(--control-radius);
   background: var(--color-bg);
   color: var(--color-text);
   font-weight: var(--fw-semibold);
-  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  line-height: var(--lh-snug);
 }
 
-.option input:hover + span {
-  background: var(--color-surface-2);
+/* The radio mark: the real one sits on top, invisible, and does the work. */
+.option span::before {
+  content: "";
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--color-border-input);
+  border-radius: var(--radius-circle);
+}
+
+@media (hover: hover) {
+  .option input:hover + span {
+    background: var(--color-surface-2);
+  }
 }
 
 .option input:checked + span {
-  background: var(--color-text);
   border-color: var(--color-text);
-  color: var(--color-bg);
+  background: var(--color-surface-2);
+  box-shadow: inset 0 0 0 1px var(--color-text);
+}
+
+.option input:checked + span::before {
+  border: 6px solid var(--color-text);
+  background: var(--color-bg);
 }
 
 .option input:focus-visible + span {

@@ -92,7 +92,6 @@
   right: 0;
   bottom: 0;
   height: 2px;
-  border-radius: var(--radius-full);
   background: var(--gradient-accent);
   transform: scaleX(0);
   transform-origin: left;
@@ -155,7 +154,7 @@
   height: var(--tap-min);
   flex-shrink: 0;
   margin-inline-start: auto;
-  border-radius: var(--radius-full);
+  border-radius: var(--control-radius);
   background: var(--gradient-accent);
   color: var(--color-on-accent);
 }
@@ -168,7 +167,7 @@
   height: var(--tap-min);
   flex-shrink: 0;
   color: var(--color-text);
-  border-radius: var(--radius-md);
+  border-radius: var(--control-radius);
 }
 
 .toggle:hover {

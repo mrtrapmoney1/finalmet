@@ -190,7 +190,7 @@
   gap: var(--sp-2);
   min-height: var(--tap-min);
   padding: 0 var(--sp-6);
-  border-radius: var(--radius-full);
+  border-radius: var(--control-radius);
   background: var(--gradient-accent);
   color: var(--color-on-accent);
   font-size: var(--fs-base);

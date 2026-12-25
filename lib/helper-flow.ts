@@ -253,11 +253,19 @@ const EASY_TO_MISS: readonly CoverageOption[] = [
 export const coverageOptionsFor = (item: string | null) =>
   COVERAGE_OPTIONS.filter((o) => item !== "commercial" || o.business);
 
-export function placesToAsk(state: HelperState): { heading: string; places: readonly CoverageOption[] } | null {
+export interface PlacesToAsk {
+  heading: string;
+  /** True when the order matters, so the list is numbered. */
+  inOrder: boolean;
+  places: readonly CoverageOption[];
+}
+
+export function placesToAsk(state: HelperState): PlacesToAsk | null {
   const picked = coverageOptionsFor(state.item).filter((o) => state.coverage?.includes(o.id));
-  if (picked.length) return { heading: picked.length > 1 ? "Ask here first, in this order:" : "Ask here first:", places: picked };
+  const inOrder = picked.length > 1;
+  if (picked.length) return { heading: inOrder ? "Ask here first, in this order" : "Ask here first", inOrder, places: picked };
   if (state.item === "commercial") return null;
-  return { heading: "Two places that are easy to miss:", places: EASY_TO_MISS };
+  return { heading: "Two places that are easy to miss", inOrder: false, places: EASY_TO_MISS };
 }
 
 export const OUT_OF_POCKET =
@@ -265,29 +273,34 @@ export const OUT_OF_POCKET =
 export const NEXT_TIME =
   "For the next one, it's usually best to have a warranty before something breaks. Home warranties often have a waiting period, and plans generally won't take on a problem that's already there. It isn't right for everyone. We don't sell plans, so compare a few, and compare them with setting the money aside yourself, which can work out better.";
 
-/* ---------- What has been said so far ---------- */
+/* ---------- Where they are, and what they've told us ---------- */
 
-export interface Exchange {
-  key: string;
-  asked: string;
-  you: string;
+const STAGES = ["Problem", "Checks", "Who pays", "Next step"] as const;
+const STAGE_OF: Partial<Record<Step, number>> = { item: 0, problem: 0, guess: 0, check: 1, coverage: 2, result: 3 };
+
+/** The stages, and which one this is. None in an emergency, or once it's fixed. */
+export function progress(state: HelperState): { stages: readonly string[]; at: number } | null {
+  const at = STAGE_OF[stepOf(state)];
+  if (at === undefined) return null;
+  // On the warranty pages it opens at "Who pays", so there was no problem to ask about.
+  const skipped = !state.item && !state.problem && !state.said && at >= 2 ? 2 : 0;
+  return { stages: STAGES.slice(skipped), at: at - skipped };
 }
 
-/** Every question already answered, oldest first. Worked out from the state, never stored. */
-export function transcript(state: HelperState, data: HelperData): Exchange[] {
+/** Their answers in a few words each, oldest first. Worked out from the state, never stored. */
+export function answersSoFar(state: HelperState, data: HelperData): string[] {
   const item = data.items.find((i) => i.slug === state.item);
   const problem = data.problems.find((p) => p.slug === state.problem);
-  const step = stepOf(state);
   const opening = state.said ?? item?.label;
-  const picked = COVERAGE_OPTIONS.filter((o) => state.coverage?.includes(o.id)).map((o) => o.label);
   return [
-    ...(opening ? [{ key: "opening", asked: "What's broken?", you: opening }] : []),
-    ...(problem ? [{ key: "problem", asked: "What's it doing?", you: item ? problem.short : problem.label }] : []),
-    ...(problem?.checks.slice(0, state.tried).map((check, i) => ({ key: `check-${i}`, asked: check, you: "Still broken" })) ?? []),
-    ...(step === "fixed" && problem ? [{ key: "fixed", asked: problem.checks[state.tried] ?? "", you: "That fixed it" }] : []),
-    ...(step === "result" ? [{ key: "coverage", asked: "Before you pay, does any of this fit?", you: picked.join(". ") || "None of these" }] : []),
+    ...(opening ? [opening] : []),
+    ...(problem ? [item ? problem.short : problem.label] : []),
+    ...(state.tried ? [`${state.tried} ${state.tried === 1 ? "check" : "checks"} tried`] : []),
   ];
 }
+
+/** One sentence to a line. Nothing is dropped, reordered or stressed: a warning can be in any of them. */
+export const sentences = (text: string): string[] => text.split(/(?<=[.!?])\s+(?=[A-Z0-9])/);
 
 /* ---------- The note they walk away with ---------- */
 

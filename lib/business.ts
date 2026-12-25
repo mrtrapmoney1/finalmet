@@ -5,6 +5,8 @@ export const BUSINESS = {
   name: "Metro TV & Appliances",
   shortName: "Metro TV & Appliances",
   legalAlt: "Metro TV/Audiotech and Appliance Services",
+  /** Older name people still search for and see on the awning. */
+  shortAlt: "Metro TV/Audiotech",
   address: "1107 North Cotner Blvd, Lincoln, NE 68505",
   street: "1107 North Cotner Blvd",
   city: "Lincoln",

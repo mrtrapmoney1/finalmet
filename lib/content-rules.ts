@@ -25,6 +25,8 @@ import { COVERAGE_ROUTES, COVERAGE_SOURCES, COVERAGE_DISCLAIMER } from "@/lib/co
 import { helperData } from "@/lib/helper-data";
 import { SITUATIONS } from "@/lib/situations";
 import { POSTS, linksIn } from "@/lib/blog";
+import { CERTIFICATES } from "@/lib/certificates";
+import { img } from "@/lib/images";
 import { MSA, SUPPLIERS, SUPPLIER_DISCLAIMER } from "@/lib/partners";
 import { COVERAGE_OPTIONS, DANGER, dangerIn, NEXT_TIME, OUT_OF_POCKET, say, START } from "@/lib/helper-flow";
 import { HELPER_CASES } from "@/lib/helper-cases";
@@ -51,7 +53,7 @@ const PUBLISHED_CONTENT = {
   BRANDS, RETAILERS, SERVICE_AREA_PAGES, BRAND_APPLIANCE_RECORDS,
   COVERAGE_ROUTES, COVERAGE_SOURCES, COVERAGE_DISCLAIMER,
   COVERAGE_OPTIONS, NEXT_TIME, OUT_OF_POCKET, SITUATIONS, DANGER, POSTS,
-  SUPPLIERS, MSA, SUPPLIER_DISCLAIMER,
+  SUPPLIERS, MSA, SUPPLIER_DISCLAIMER, CERTIFICATES,
 };
 
 /** Returns every violation, so one build run reports them all. */
@@ -69,6 +71,10 @@ export function findContentViolations(): string[] {
     // the FAQ answer #what-does-a-diagnostic-cost renders.
     const priced = name === "BUSINESS" ? JSON.stringify({ ...BUSINESS, diagnostic: null }) : text;
     if (/\$\d/.test(priced)) problems.push(`${name}: contains a dollar figure outside BUSINESS.diagnostic`);
+  }
+
+  for (const post of POSTS) {
+    if (img(post.photo).shapes?.length !== 3) problems.push(`post "${post.slug}": photo "${post.photo}" is missing its three search shapes`);
   }
 
   const symptomSlugs = new Set(SYMPTOMS.map((s) => s.slug));

@@ -7,6 +7,7 @@ import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Figure } from "@/components/ui/Figure";
+import { CertificateWall } from "@/components/sections/CertificateWall";
 import { CTA } from "@/components/sections/CTA";
 import { ServiceLinks } from "@/components/ServiceLinks";
 import { cssVars } from "@/lib/css-vars";
@@ -164,6 +165,8 @@ export default function AboutPage() {
           />
         </div>
       </section>
+
+      <CertificateWall />
 
       <section className={`section ${styles.services}`} aria-labelledby="services-heading">
         <div className="container">

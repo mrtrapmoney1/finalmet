@@ -4,7 +4,15 @@
 
 import type { ApplianceSlug } from "@/lib/brands";
 
-const PATHS: Record<ApplianceSlug, string> = {
+export type PictogramName = ApplianceSlug | "tv" | "audio" | "commercial";
+
+const PATHS: Record<PictogramName, string> = {
+  // The first three are drawn here, on the same 24px grid, to match the set.
+  tv: "M4,4H20A2,2 0 0,1 22,6V16A2,2 0 0,1 20,18H15V20H17V22H7V20H9V18H4A2,2 0 0,1 2,16V6A2,2 0 0,1 4,4M4,6V16H20V6H4Z",
+  audio:
+    "M4,3H20A2,2 0 0,1 22,5V19A2,2 0 0,1 20,21H4A2,2 0 0,1 2,19V5A2,2 0 0,1 4,3M10,6A6,6 0 0,0 4,12A6,6 0 0,0 10,18A6,6 0 0,0 16,12A6,6 0 0,0 10,6ZM10,9.5A2.5,2.5 0 0,1 12.5,12A2.5,2.5 0 0,1 10,14.5A2.5,2.5 0 0,1 7.5,12A2.5,2.5 0 0,1 10,9.5ZM17.5,6V13.2L15.4,16.3L16.7,17.2L19,13.7V6H17.5Z",
+  commercial:
+    "M4,5H20A2,2 0 0,1 22,7V17A2,2 0 0,1 20,19V20.5H17V19H7V20.5H4V19A2,2 0 0,1 2,17V7A2,2 0 0,1 4,5M4,7.5V16.5H15.5V7.5H4ZM18.7,8.2A1.3,1.3 0 0,0 17.4,9.5A1.3,1.3 0 0,0 18.7,10.8A1.3,1.3 0 0,0 20,9.5A1.3,1.3 0 0,0 18.7,8.2ZM18.7,12.2A1.3,1.3 0 0,0 17.4,13.5A1.3,1.3 0 0,0 18.7,14.8A1.3,1.3 0 0,0 20,13.5A1.3,1.3 0 0,0 18.7,12.2Z",
   refrigerator:
     "M7,2H17A2,2 0 0,1 19,4V9H5V4A2,2 0 0,1 7,2M19,19A2,2 0 0,1 17,21V22H15V21H9V22H7V21A2,2 0 0,1 5,19V10H19V19M8,5V7H10V5H8M8,12V15H10V12H8Z",
   washer:
@@ -17,8 +25,11 @@ const PATHS: Record<ApplianceSlug, string> = {
     "M6,14H8L11,17H9L6,14M4,4H5V3A1,1 0 0,1 6,2H10A1,1 0 0,1 11,3V4H13V3A1,1 0 0,1 14,2H18A1,1 0 0,1 19,3V4H20A2,2 0 0,1 22,6V19A2,2 0 0,1 20,21V22H17V21H7V22H4V21A2,2 0 0,1 2,19V6A2,2 0 0,1 4,4M18,7A1,1 0 0,1 19,8A1,1 0 0,1 18,9A1,1 0 0,1 17,8A1,1 0 0,1 18,7M14,7A1,1 0 0,1 15,8A1,1 0 0,1 14,9A1,1 0 0,1 13,8A1,1 0 0,1 14,7M20,6H4V10H20V6M4,19H20V12H4V19M6,7A1,1 0 0,1 7,8A1,1 0 0,1 6,9A1,1 0 0,1 5,8A1,1 0 0,1 6,7M13,14H15L18,17H16L13,14Z",
 };
 
-/** Always decorative: the row beside it says the same thing in words. */
-export function Pictogram({ name, className }: { name: ApplianceSlug; className?: string }) {
+/** True when an item has a picture of its own. */
+export const hasPictogram = (name: string): name is PictogramName => Object.hasOwn(PATHS, name);
+
+/** Always decorative: the words beside it say the same thing. */
+export function Pictogram({ name, className }: { name: PictogramName; className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
       <path d={PATHS[name]} />

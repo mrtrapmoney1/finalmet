@@ -29,6 +29,22 @@ export function businessRef() {
   return { "@id": `${BUSINESS.url}/#business` };
 }
 
+/**
+ * The site's name for Google results. Homepage only: Google reads it nowhere else, and
+ * without it shows the bare domain. Alternates go from most to least wanted.
+ */
+export function webSiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${BUSINESS.url}/#website`,
+    name: BUSINESS.name,
+    alternateName: [BUSINESS.shortAlt, BUSINESS.legalAlt, new URL(BUSINESS.url).hostname],
+    url: `${BUSINESS.url}/`,
+    publisher: businessRef(),
+  };
+}
+
 /** The in-home service radius around the shop (160 km). */
 function inHomeArea() {
   return {
@@ -210,7 +226,8 @@ export function articleJsonLd(
     "@type": "BlogPosting",
     headline: post.title,
     description: post.dek,
-    image: `${BUSINESS.url}${img(post.photo).src}`,
+    // Google asks for the photo in three shapes; `shapes` is checked by lib/content-rules.ts.
+    image: (img(post.photo).shapes ?? [img(post.photo).src]).map((src) => `${BUSINESS.url}${src}`),
     url,
     mainEntityOfPage: url,
     ...(published && { datePublished: published }),

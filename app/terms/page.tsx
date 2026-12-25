@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-const UPDATED = "December 24, 2026";
+const UPDATED = "December 25, 2026";
 
 export default function TermsPage() {
   return (
@@ -79,6 +79,9 @@ export default function TermsPage() {
           <p>
             The text, design, logo and photos on this site belong to {BUSINESS.name} or are used with
             permission. You are welcome to link to any page and to print pages for your own use.
+          </p>
+          <p>
+            We use AI tools to help draft our blog posts, and check the facts against the pages they link to.
           </p>
 
           <h2>Disclaimer and liability</h2>

@@ -122,7 +122,7 @@ p {
   content: "";
   width: 0.5rem;
   height: 0.5rem;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-circle);
   background: var(--color-accent);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 22%, transparent);
   flex-shrink: 0;

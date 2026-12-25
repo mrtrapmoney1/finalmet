@@ -37,6 +37,7 @@ const SECURITY_HEADERS = [
 //    on 2026-10-10, left over from the pre-rebuild site.
 const LEGACY_REDIRECTS = [
   { source: "/how-it-works", destination: "/services" },
+  { source: "/opengraph-image", destination: "/opengraph-image.jpg" },
   { source: "/cod", destination: "/faq#what-does-a-diagnostic-cost" },
   { source: "/index.html", destination: "/" },
   { source: "/index.php", destination: "/" },

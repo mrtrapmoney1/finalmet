@@ -4,7 +4,12 @@
     "width": 1920,
     "height": 1281,
     "alt": "A technician's hands working on the opened circuit board of an electronic device at a repair bench.",
-    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwAgCdASoQAAsAA4BaJQBOgMXDugkceCzwAADOEFMBZHXjkXww03i/yuL1eo5A7iTADhHsqdLEZELlOhrtw9KIt/VuXUaST8c5xTKVxCOAAA=="
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwAgCdASoQAAsAA4BaJQBOgMXDugkceCzwAADOEFMBZHXjkXww03i/yuL1eo5A7iTADhHsqdLEZELlOhrtw9KIt/VuXUaST8c5xTKVxCOAAA==",
+    "shapes": [
+      "/images/share/repair-hands-16x9.jpg",
+      "/images/share/repair-hands-4x3.jpg",
+      "/images/share/repair-hands-1x1.jpg"
+    ]
   },
   "workbench": {
     "src": "/images/workbench.jpg",
@@ -39,21 +44,36 @@
     "width": 1920,
     "height": 1151,
     "alt": "A clean modern kitchen with built-in appliances.",
-    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoQAAoAA4BaJYwCw7EQEonZiX6gAAD+yPAJFM2nZMpxcF178fm7JMvQTtNh/HhoSN+6T89ONo4R1auUTW7FoGiY/8auMYSy22He+jScOn/xgAAA"
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoQAAoAA4BaJYwCw7EQEonZiX6gAAD+yPAJFM2nZMpxcF178fm7JMvQTtNh/HhoSN+6T89ONo4R1auUTW7FoGiY/8auMYSy22He+jScOn/xgAAA",
+    "shapes": [
+      "/images/share/kitchen-16x9.jpg",
+      "/images/share/kitchen-4x3.jpg",
+      "/images/share/kitchen-1x1.jpg"
+    ]
   },
   "washer": {
     "src": "/images/washer.jpg",
     "width": 1920,
     "height": 1280,
     "alt": "A front-loading washing machine in a tidy laundry room.",
-    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAQCdASoQAAsAA4BaJZQCdACGroL4oAD+64VzYAuzQ6eiLJGbsXFC+s/5KJf6Hn2tvibv/nAPbyfRVZYBxFx6F0Fsf6bOmYSP6kUsAIANfbAzEhG7do0YXo3vmNhmIdbDqAAA"
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAQCdASoQAAsAA4BaJZQCdACGroL4oAD+64VzYAuzQ6eiLJGbsXFC+s/5KJf6Hn2tvibv/nAPbyfRVZYBxFx6F0Fsf6bOmYSP6kUsAIANfbAzEhG7do0YXo3vmNhmIdbDqAAA",
+    "shapes": [
+      "/images/share/washer-16x9.jpg",
+      "/images/share/washer-4x3.jpg",
+      "/images/share/washer-1x1.jpg"
+    ]
   },
   "tv-living": {
     "src": "/images/tv-living.jpg",
     "width": 1920,
     "height": 1079,
     "alt": "A modern flat-screen television on a media console in a living room.",
-    "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACQAQCdASoQAAkAA4BaJQAAUjSyTGgA/u5od1qnKqz3WHXdEt/OAdRBefL73MVescz5S605HEM3hYNeqKKfgoJBhse2NVAQK+YcPvHA8EoMV+5u0vwAAA=="
+    "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACQAQCdASoQAAkAA4BaJQAAUjSyTGgA/u5od1qnKqz3WHXdEt/OAdRBefL73MVescz5S605HEM3hYNeqKKfgoJBhse2NVAQK+YcPvHA8EoMV+5u0vwAAA==",
+    "shapes": [
+      "/images/share/tv-living-16x9.jpg",
+      "/images/share/tv-living-4x3.jpg",
+      "/images/share/tv-living-1x1.jpg"
+    ]
   },
   "bookshelf-speakers": {
     "src": "/images/bookshelf-speakers.jpg",
@@ -88,14 +108,24 @@
     "width": 1920,
     "height": 1280,
     "alt": "A chef cooking on a stainless steel range in a commercial kitchen.",
-    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAgCdASoQAAsAA4BaJZwCw7EUi/wVl2vCYAD+8tHScx8LT4dGMP4loEnCrTVNYH1qTkHWJ0dcrbGy3Fw/S7VFM9i5D9RlCZXOyAAA"
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAgCdASoQAAsAA4BaJZwCw7EUi/wVl2vCYAD+8tHScx8LT4dGMP4loEnCrTVNYH1qTkHWJ0dcrbGy3Fw/S7VFM9i5D9RlCZXOyAAA",
+    "shapes": [
+      "/images/share/commercial-kitchen-16x9.jpg",
+      "/images/share/commercial-kitchen-4x3.jpg",
+      "/images/share/commercial-kitchen-1x1.jpg"
+    ]
   },
   "storefront": {
     "src": "/images/storefront.jpg",
     "width": 2048,
     "height": 1152,
     "alt": "The front of the Metro TV shop in Lincoln: a red Metro TV Audio Tech awning over glass doors, brick walls and a lit open sign.",
-    "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAQCdASoQAAkAA4BaJbACdAEflgV4JDAA/tgSz/EXfEntauMfO1UEWPVrfCyblnC2GUYyl2IERCKP1VYbWsrYdb9XunPOuOJNrwRXP8/vMS215+T1Pcnx/YHJ+njQAAA="
+    "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAQCdASoQAAkAA4BaJbACdAEflgV4JDAA/tgSz/EXfEntauMfO1UEWPVrfCyblnC2GUYyl2IERCKP1VYbWsrYdb9XunPOuOJNrwRXP8/vMS215+T1Pcnx/YHJ+njQAAA=",
+    "shapes": [
+      "/images/share/storefront-16x9.jpg",
+      "/images/share/storefront-4x3.jpg",
+      "/images/share/storefront-1x1.jpg"
+    ]
   },
   "storefront-cutout": {
     "src": "/images/storefront-cutout.png",
@@ -109,7 +139,12 @@
     "width": 1600,
     "height": 960,
     "alt": "Five Metro TV service vans parked in a row outside the Lincoln shop.",
-    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAoAA4BaJbACdAEO42N13AAA/rmidTvu9iIGLeqTqvgnQDlav3bbIUJp1Vy36OyFqtaH9uwkve7AAHvU8tjpP/BL+JnBE3xD7UAA"
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAoAA4BaJbACdAEO42N13AAA/rmidTvu9iIGLeqTqvgnQDlav3bbIUJp1Vy36OyFqtaH9uwkve7AAHvU8tjpP/BL+JnBE3xD7UAA",
+    "shapes": [
+      "/images/share/print-vans-16x9.jpg",
+      "/images/share/print-vans-4x3.jpg",
+      "/images/share/print-vans-1x1.jpg"
+    ]
   },
   "print-tv": {
     "src": "/images/print-tv.jpg",
@@ -201,5 +236,75 @@
     "height": 1440,
     "alt": "A brick apartment building with balconies, seen from the street.",
     "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAwAA4BaJYwC7AEXfuUH01gYAP7zzhoBP+kSVXjy6N6hNiq4+2Qa9mF1r49OE10VNzLoRZfz7EZX4pniqMNHs8n4bny/8M2gAA=="
+  },
+  "cert-toshiba-1994": {
+    "src": "/images/cert-toshiba-1994.jpg",
+    "width": 1300,
+    "height": 983,
+    "alt": "Toshiba Certificate of Achievement awarded to Metro TV for a training course on projection TVs, dated April 21, 1994.",
+    "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoQAAwAA4BaJZQAAudSH5XYAAD+8HiaMStmI9Alr4lj5khRHGqLRuIuSF7dYAAA"
+  },
+  "cert-toshiba-1997": {
+    "src": "/images/cert-toshiba-1997.jpg",
+    "width": 1100,
+    "height": 1457,
+    "alt": "Toshiba Certificate of Excellence presented to Metro TV & VCR Service Center, dated October 1997.",
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoQABUAPu1iqk2ppaQiMAgBMB2JYwAAUzPi2tYHxNGgtAD+62/gmqaPnMAFZwIsI5cfokziWT2M0YwSbRTyHMWhxloOOmjZO5EB/MTlAAA="
+  },
+  "cert-panasonic-quasar": {
+    "src": "/images/cert-panasonic-quasar.jpg",
+    "width": 721,
+    "height": 549,
+    "alt": "Matsushita Services Company Certificate of Appointment authorizing Metro T.V. to perform warranty repairs for Panasonic and Quasar.",
+    "blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADQAQCdASoQAAwAA4BaJYwCdAEQKmSJwAD+865DgyJmJdlCFQuhfQEU/uHUVIEsAAA="
+  },
+  "certificate-wall": {
+    "src": "/images/certificate-wall.jpg",
+    "width": 1911,
+    "height": 651,
+    "alt": "Two rows of framed certificates on the shop wall, from the Better Business Bureau, Sharp, Toshiba, Pioneer, Samsung, Panasonic, RCA and Sony.",
+    "blurDataURL": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAADQAQCdASoQAAUAA4BaJZwAAuso4G1YMAD+4UFCfLHud8dqImdaqEmAAAA="
+  },
+  "cert-yamaha-1987": {
+    "src": "/images/cert-yamaha-1987.jpg",
+    "width": 1400,
+    "height": 1030,
+    "alt": "Yamaha Electronics Corporation certificate naming a Metro TV technician a Home Audio Service Specialist, dated August 15, 1987.",
+    "blurDataURL": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADwAQCdASoQAAwAA4BaJZQCsAEO+S67cUAA/vJg3PPE7KsUAp1hsIOcjdZfCFggTeqpDozJdl1XUAAA"
+  },
+  "cert-toshiba-1993": {
+    "src": "/images/cert-toshiba-1993.jpg",
+    "width": 1084,
+    "height": 1358,
+    "alt": "Toshiba Certificate of Excellence presented to Metro TV, dated April 16, 1993.",
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAwCdASoQABQAPu1iqk2ppaQiMAgBMB2JZQC/OCPtwyxt3PvEvFQAAP7tmuSVdFnvdtLP4Wz4pml4upPO7n18/ZirJ3iAAAA="
+  },
+  "cert-jvc-1996": {
+    "src": "/images/cert-jvc-1996.jpg",
+    "width": 612,
+    "height": 812,
+    "alt": "JVC Certificate of Completion naming a Metro TV technician for a service seminar on surround sound, dated October 16, 1996.",
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JaQAAg+TOY4AA/u/wVE9Chk5dNvS9SP0srslj12BKPjp2C99nd9ibY4AAAA=="
+  },
+  "cert-yamaha-1999": {
+    "src": "/images/cert-yamaha-1999.jpg",
+    "width": 1400,
+    "height": 1036,
+    "alt": "Yamaha Full-Line Service Specialist, July 28, 1999.",
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABwAQCdASoQAAwAA4BaJZzuAACmgAD+8JQrxuUMfFpngolwA6ig8upmScHrBJ3O3h3xEPLWNqvD7WjT0w16pDgA"
+  },
+  "cert-zenith-1996": {
+    "src": "/images/cert-zenith-1996.jpg",
+    "width": 1200,
+    "height": 900,
+    "alt": "Zenith Technical Training Certificate of Accomplishment naming a Metro TV and Audio technician for a course on color televisions and video cassette recorders, dated November 1996.",
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAwAA4BaJZwAAxU24O6AIgAA/u5TNde0BuX4EMs1c0CIzxb25QyZHIXzuFLP6gWeg2UX34bQj1jXNQVVtvQgAAA="
+  },
+  "cert-sharp": {
+    "src": "/images/cert-sharp.jpg",
+    "width": 640,
+    "height": 489,
+    "alt": "Sharp Electronics Certificate of Training naming a Metro TV technician for a course in color television.",
+    "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAQCdASoQAAwAA4BaJYwCdAEO/G50EAAA/vB9LkY9P/Mzu+UM50RrPUv9H2+qecI6aOwAAAA="
   }
 }

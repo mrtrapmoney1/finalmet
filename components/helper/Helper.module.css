@@ -12,7 +12,7 @@
   min-height: 3rem;
   padding: var(--sp-2) var(--sp-5);
   border: 1px solid var(--color-bg);
-  border-radius: var(--radius-full);
+  border-radius: var(--control-radius);
   background: var(--color-helper-button);
   backdrop-filter: blur(8px);
   color: var(--color-bg);
@@ -44,7 +44,7 @@
   margin-top: var(--sp-6);
   padding: var(--sp-2) var(--sp-5);
   border: 1px solid var(--color-border-input);
-  border-radius: var(--radius-full);
+  border-radius: var(--control-radius);
   background: var(--color-bg);
   color: var(--color-text);
   font: inherit;
@@ -79,9 +79,12 @@
   background: rgba(10, 13, 18, 0.5);
 }
 
+/* Type, smallest to largest: --fs-sm labels, --fs-base text, --fs-lg section heads,
+   --fs-xl the question. Controls come in three looks, so they can't be confused:
+   rows and tiles to pick from, a square field to type in, buttons to act. */
 .frame {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  display: flex;
+  flex-direction: column;
   height: 100%;
 }
 
@@ -90,8 +93,9 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-4);
-  padding: var(--sp-4) var(--sp-3) var(--sp-4) var(--sp-5);
-  border-bottom: 1px solid var(--color-border);
+  padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-5);
+  background: var(--color-helper-head);
+  color: var(--color-on-primary);
 }
 
 .title {
@@ -100,9 +104,8 @@
   line-height: var(--lh-snug);
 }
 
-.sub {
+.tagline {
   font-size: var(--fs-sm);
-  color: var(--color-text-muted);
 }
 
 .close {
@@ -112,41 +115,73 @@
   width: var(--tap-min);
   height: var(--tap-min);
   border: 0;
-  border-radius: var(--radius-full);
+  border-radius: var(--control-radius);
   background: transparent;
-  color: var(--color-text);
+  color: inherit;
   cursor: pointer;
 }
 
 .close:hover {
-  background: var(--color-surface-2);
+  background: color-mix(in srgb, currentColor 16%, transparent);
 }
 
+/* Where you are. The bar and the weight both change, never the color alone. */
+.stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: var(--sp-3) var(--sp-5);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+  list-style: none;
+}
+
+.stages li {
+  flex: 1 1 0;
+  min-width: max-content;
+  padding-top: var(--sp-2);
+  border-top: 4px solid var(--color-border-strong);
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+}
+
+.stages li[data-done="true"] {
+  border-top-color: var(--color-text-subtle);
+}
+
+.stages li[aria-current] {
+  border-top-color: var(--color-text);
+  color: var(--color-text);
+  font-weight: var(--fw-bold);
+}
+
+/* Solid, so nothing on the page shows through behind the words. */
 .log {
+  flex: 1 1 0;
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: var(--sp-5);
+  background: var(--color-bg);
   line-height: var(--lh-base);
 }
 
-.past {
-  display: grid;
-  gap: var(--sp-2);
-  margin-bottom: var(--sp-5);
-}
-
-.asked {
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 var(--sp-4);
+  padding: 0;
   color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+  list-style: none;
+  overflow-wrap: anywhere;
 }
 
-.you {
-  justify-self: end;
-  max-width: 85%;
-  padding: var(--sp-2) var(--sp-4);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-2);
-  font-weight: var(--fw-semibold);
-  overflow-wrap: anywhere;
+.answers li:not(:last-child)::after {
+  content: "/" / "";
+  padding-inline: var(--sp-2);
 }
 
 .live {
@@ -169,32 +204,58 @@
   }
 }
 
-.live p > a,
-.live li > a,
-.link {
-  color: var(--color-accent-text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.ask {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-black);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-snug);
+  text-wrap: balance;
 }
 
-.ask {
-  padding: 0;
+.sub {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
   line-height: var(--lh-snug);
 }
 
-.choices {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
+.sub svg {
+  flex-shrink: 0;
 }
 
-.choice {
-  min-height: var(--tap-min);
-  padding: var(--sp-2) var(--sp-4);
+.label,
+.hint {
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.label {
+  font-weight: var(--fw-semibold);
+}
+
+/* ---------- To pick from ---------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  height: 100%;
+  min-height: 3.5rem;
+  padding: var(--sp-2) var(--sp-3);
   border: 1px solid var(--color-border-input);
-  border-radius: var(--radius-full);
+  border-radius: var(--control-radius);
   background: var(--color-bg);
   color: var(--color-text);
   font: inherit;
@@ -202,31 +263,128 @@
   line-height: var(--lh-snug);
   text-align: left;
   cursor: pointer;
-  transition: background var(--dur-fast) var(--ease);
 }
 
-.choice:hover {
-  background: var(--color-surface-2);
+.picture {
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
-.choice:active {
-  transform: translateY(1px);
+/* One frame around the list, a line between rows. */
+.choices,
+.ticks {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-md);
+  list-style: none;
 }
 
+.choices li + li,
+.tick + .tick {
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.choice,
 .more summary {
-  min-height: var(--tap-min);
-  align-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-4);
+  border: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
   font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  text-align: left;
   cursor: pointer;
 }
 
-.more .choices {
-  padding-top: var(--sp-2);
+.choice svg,
+.more summary svg {
+  flex-shrink: 0;
+  color: var(--color-text-subtle);
 }
+
+/* Only for a mouse: on a phone the color would stay behind and look like a choice. */
+@media (hover: hover) {
+  :is(.tile, .choice, .tick, .secondary, .more summary):hover {
+    background: var(--color-surface-2);
+  }
+
+  .primary:hover {
+    background: var(--color-text-muted);
+  }
+}
+
+/* The same frame as the list above it, and it opens into the rest of that list. */
+.more {
+  overflow: hidden;
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-md);
+}
+
+.more .choices {
+  border-width: 1px 0 0;
+  border-radius: 0;
+}
+
+.more summary {
+  list-style: none;
+}
+
+.more summary::-webkit-details-marker {
+  display: none;
+}
+
+.more summary svg {
+  transform: rotate(90deg);
+}
+
+.more[open] summary svg {
+  transform: rotate(-90deg);
+}
+
+.ticks {
+  min-width: 0;
+}
+
+.tick {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 3rem;
+  padding: var(--sp-2) var(--sp-4);
+  line-height: var(--lh-snug);
+  cursor: pointer;
+}
+
+.tick:has(input:checked) {
+  background: var(--color-surface-2);
+  font-weight: var(--fw-semibold);
+}
+
+.tick input {
+  flex-shrink: 0;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: 0;
+  accent-color: var(--color-text);
+}
+
+/* ---------- To type in ---------- */
 
 .say {
   display: grid;
   gap: var(--sp-2);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--color-border);
 }
 
 .say label {
@@ -240,66 +398,76 @@
 }
 
 .sayRow input {
-  min-height: var(--tap-min);
-  padding: var(--sp-2) var(--sp-4);
+  min-height: 3rem;
+  padding: var(--sp-2) var(--sp-3);
   border: 1px solid var(--color-border-input);
-  border-radius: var(--radius-full);
+  border-radius: var(--control-radius);
   background: var(--color-bg);
   color: var(--color-text);
   font: inherit;
 }
 
-.sayRow button {
-  display: grid;
-  place-items: center;
-  width: var(--tap-min);
-  height: var(--tap-min);
-  border: 0;
-  border-radius: var(--radius-full);
-  background: var(--color-text);
-  color: var(--color-bg);
+/* ---------- To act ---------- */
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 3rem;
+  padding: var(--sp-2) var(--sp-5);
+  border: 1px solid var(--color-text);
+  border-radius: var(--control-radius);
+  font: inherit;
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
   cursor: pointer;
 }
 
-.causes {
-  display: grid;
-  gap: var(--sp-1);
-  margin-top: var(--sp-2);
-  padding-left: var(--sp-5);
-  list-style: disc;
+.primary {
+  background: var(--color-text);
+  color: var(--color-bg);
 }
 
-.stop {
-  color: var(--color-text-muted);
-}
-
-.stop strong {
+.secondary {
+  background: var(--color-bg);
   color: var(--color-text);
 }
 
-.check {
-  padding: var(--sp-4);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-2);
+:is(.tile, .choice, .primary, .secondary):active {
+  transform: translateY(1px);
 }
 
 .pair {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
   gap: var(--sp-2);
 }
 
-.pair .choice {
-  text-align: center;
+.pair > button {
+  padding-inline: var(--sp-3);
 }
 
-.meta {
-  font-size: var(--fs-sm);
-  color: var(--color-text-muted);
+.fixed {
+  flex-shrink: 0;
+  color: var(--color-success);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--sp-6);
+}
+
+.links:empty {
+  display: none;
 }
 
 .link {
-  min-height: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
   padding: 0;
   border: 0;
   background: none;
@@ -307,79 +475,124 @@
   cursor: pointer;
 }
 
+.link,
+.live p > a {
+  color: var(--color-accent-text);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- To read ---------- */
+
+.lines {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding-left: var(--sp-5);
+  list-style: disc;
+}
+
+.card,
+.caution {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.card > button {
+  justify-self: start;
+}
+
+.caution {
+  border-color: var(--color-caution-border);
+  background: var(--color-caution-bg);
+}
+
 .danger {
   display: grid;
-  justify-items: start;
-  gap: var(--sp-3);
-  padding: var(--sp-5);
+  gap: var(--sp-4);
+  padding-bottom: var(--sp-4);
+  overflow: hidden;
   border: 2px solid var(--color-accent);
   border-radius: var(--radius-md);
 }
 
-.coverage {
-  display: grid;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.coverage legend {
-  margin-bottom: var(--sp-2);
-}
-
-.tick {
+.dangerHead {
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  min-height: var(--tap-min);
-  cursor: pointer;
+  padding: var(--sp-4);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
-.tick input {
+.dangerHead svg {
   flex-shrink: 0;
-  width: 1.25rem;
-  height: 1.25rem;
-  margin: 0;
-  accent-color: var(--color-text);
 }
 
-.next {
-  justify-self: start;
+.dangerBody,
+.danger > button {
+  margin-inline: var(--sp-4);
 }
 
 .places {
   display: grid;
-  gap: var(--sp-4);
   margin: 0;
   padding: 0;
+  border-top: 1px solid var(--color-border-strong);
   list-style: none;
+  counter-reset: place;
 }
 
 .places li {
   display: grid;
   justify-items: start;
   gap: var(--sp-1);
+  padding-block: var(--sp-4);
+  border-bottom: 1px solid var(--color-border-strong);
+}
+
+ol.places .sub::before {
+  counter-increment: place;
+  content: counter(place) ".";
+}
+
+.part {
+  display: grid;
+  gap: var(--sp-2);
+  padding-top: var(--sp-2);
+}
+
+.part + .part {
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--color-border-strong);
 }
 
 .note {
+  margin: var(--sp-2) 0;
+}
+
+.note > div {
   display: grid;
-  gap: var(--sp-2);
-  padding: var(--sp-4);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-2);
+  grid-template-columns: minmax(0, 5.5rem) minmax(0, 1fr);
+  gap: var(--sp-3);
+  padding-block: var(--sp-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.note dt {
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.note dd {
+  margin: 0;
+  font-weight: var(--fw-semibold);
   overflow-wrap: anywhere;
-}
-
-.note ul {
-  display: grid;
-  gap: var(--sp-1);
-}
-
-.noteHead {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--sp-4);
 }
 
 .reach {
@@ -398,19 +611,19 @@
 
 .foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--sp-1);
   padding: var(--sp-1) var(--sp-3);
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--color-border-strong);
 }
 
-.foot > a {
-  margin-left: auto;
-}
-
-.quiet {
+.back,
+.quiet,
+.phone {
   display: inline-flex;
   align-items: center;
+  gap: var(--sp-1);
   min-height: var(--tap-min);
   padding: 0 var(--sp-2);
   border: 0;
@@ -418,26 +631,68 @@
   color: var(--color-text);
   font: inherit;
   font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  text-decoration: none;
   cursor: pointer;
 }
 
-.quiet:hover:not(:disabled) {
+.back,
+.phone {
+  font-weight: var(--fw-bold);
+}
+
+.back svg {
+  transform: rotate(180deg);
+}
+
+.phone {
+  gap: var(--sp-2);
+  margin-left: auto;
+  text-decoration: none;
+}
+
+:is(.back, .quiet, .phone):hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.quiet:disabled {
-  color: var(--color-text-subtle);
-  cursor: default;
+/* Zoomed in a long way, or a phone on its side: scroll the whole panel, so the
+   bars don't squeeze out what they belong to. */
+@media (max-height: 30rem) {
+  .panel[open] {
+    height: calc(100dvh - var(--sp-8));
+    overflow-y: auto;
+  }
+
+  .frame {
+    height: auto;
+    min-height: 100%;
+  }
+
+  .log {
+    flex: 1 0 auto;
+    overflow: visible;
+  }
 }
 
 .panel :is(button, input, a):focus-visible,
 .launcher:focus-visible,
 .inPage:focus-visible {
-  outline: 2px solid var(--color-focus);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+/* Rows sit inside a frame that clips, so their ring goes inside. */
+.panel :is(.choice, .more summary):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
+}
+
+.panel .tick input:focus-visible {
+  outline-offset: 2px;
+}
+
+.panel .close:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -4px;
 }
 
 /* Phones: a sheet from the bottom edge, with the page still visible above it. */
@@ -466,7 +721,7 @@
     align-items: center;
     padding-inline: var(--sp-4) var(--tap-min);
     border: 1px solid var(--color-bg);
-    border-radius: var(--radius-full);
+    border-radius: var(--control-radius);
     background: var(--color-helper-button);
     white-space: nowrap;
   }
@@ -509,7 +764,7 @@
 
 @keyframes launcherWords {
   from {
-    clip-path: inset(0 0 0 calc(100% - var(--tap-min)) round var(--radius-full));
+    clip-path: inset(0 0 0 calc(100% - var(--tap-min)) round var(--control-radius));
   }
 
   to {

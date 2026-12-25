@@ -30,25 +30,20 @@
 .topGuides {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-2);
-  margin-top: var(--sp-3);
+  column-gap: var(--sp-6);
+  margin-top: var(--sp-1);
 }
 
 .topGuide {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap-min);
-  padding-inline: var(--sp-4);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-full);
-  background: var(--color-bg);
-  font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
-  color: var(--color-text);
-  transition: border-color var(--action-duration) var(--action-ease);
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .topGuide:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent-text);
+  text-decoration-thickness: 2px;
 }

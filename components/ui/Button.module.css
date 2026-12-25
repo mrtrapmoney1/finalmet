@@ -6,7 +6,7 @@
   gap: var(--sp-2);
   min-height: var(--tap-min);
   padding: var(--sp-2) var(--sp-6);
-  border-radius: var(--radius-full);
+  border-radius: var(--control-radius);
   font-weight: var(--fw-bold);
   font-size: var(--fs-sm);
   letter-spacing: 0.08em;

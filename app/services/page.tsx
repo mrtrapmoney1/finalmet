@@ -18,7 +18,7 @@ const PHOTO_BY_SLUG: Record<string, ImageName> = {
 };
 
 export const metadata = pageMeta({
-  title: "Repair Services",
+  title: "Appliance, TV & Audio Repair Services in Lincoln",
   description:
     "Appliance, TV, audio, and commercial microwave repair in Lincoln, NE. Factory-authorized, root-cause diagnosis with original manufacturer parts.",
   path: "/services",
@@ -78,7 +78,7 @@ export default function ServicesPage() {
                   <p className={styles.rowBody}>{s.description}</p>
                   <ul className={styles.caps}>
                     {s.capabilities.map((c) => (
-                      <li key={c} className={styles.cap}>
+                      <li key={c}>
                         {c}
                       </li>
                     ))}
