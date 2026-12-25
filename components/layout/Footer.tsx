@@ -46,6 +46,11 @@ export function Footer() {
                 Bought It at a Store?
               </Link>
             </li>
+            <li>
+              <Link href="/dealers" className={styles.link}>
+                Dealers &amp; Property Managers
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -62,6 +67,16 @@ export function Footer() {
                 About Us
               </Link>
             </li>
+            <li>
+              <Link href="/partners" className={styles.link}>
+                Who We Work With
+              </Link>
+            </li>
+            <li>
+              <Link href="/parts" className={styles.link}>
+                Parts &amp; Suppliers
+              </Link>
+            </li>
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className={styles.link}>
@@ -72,6 +87,11 @@ export function Footer() {
             <li>
               <Link href="/glossary" className={styles.link}>
                 Glossary
+              </Link>
+            </li>
+            <li>
+              <Link href="/is-this-normal" className={styles.link}>
+                Is This Normal?
               </Link>
             </li>
           </ul>

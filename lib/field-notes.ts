@@ -62,7 +62,7 @@ export interface FieldNote {
 export const FIELD_NOTES: Record<string, FieldNote> = {
   "dryer-not-heating": {
     tldr:
-      "Before you blame the dryer, check the vent. In our records, when a dryer that tumbles but won't heat needed parts, it was usually the heating element, often along with the thermal fuse that blew to protect it. That fuse usually blows because the vent is clogged.",
+      "Before you blame the dryer, check the vent. In our records, when a dryer that tumbles but won't heat needed parts, it was usually the heating element, often along with the thermal fuse that blew to protect it. A clogged vent is a common reason that fuse blows.",
     n: 50,
     repaired: 20,
     pace: 80,
@@ -84,23 +84,23 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
       },
     ],
     notBroken: [
-      "Plenty of these calls needed no dryer part. The vent to the outside was full of lint, crushed behind the dryer, or had slipped off the back of the machine.",
-      "One electric dryer was only getting half its power from a worn 240-volt outlet. It tumbled fine but couldn't heat.",
-      "Heavy or oversized loads can trick the moisture sensor into ending a cycle early.",
+      "The vent to the outside was full of lint, kinked, or had slipped off the back of the machine.",
+      "On one call the dryer heated, tumbled and blew air as it should. The blockage was in the duct inside the wall.",
+      "In one building, the ducting couldn't carry the air away. The dryer itself was fine.",
     ],
     checks: [
-      "Clean the lint screen, then run the dryer and feel the outside vent hood. You should feel strong, warm air. Weak air means a restricted vent.",
-      "Pull the dryer out and look at the duct behind it. Foil ducts that are crushed or kinked are a common culprit.",
-      "Check the breaker. An electric dryer uses a double breaker, and if one half trips, the drum still turns but there's no heat.",
-      "Have the whole vent run cleaned if it hasn't been done in a few years, especially if it's long or goes through the roof.",
+      "Clean the lint screen, then run the dryer and feel the outside vent hood. The air should be strong, even if it isn't warm. Weak air usually means a blocked vent. Stop using the dryer until it's cleared: it's a fire risk, and a gas dryer can also leak carbon monoxide.",
+      "Look behind the dryer for a crushed or kinked duct. If it's electric, unplug it before you move it. If it's gas, leave it where it is: moving it can damage the gas line.",
+      "Check the breaker. An electric dryer uses a double breaker, and if one half trips, the drum can still turn with no heat. Switch it fully off and on once. If it trips again, leave it off.",
+      "Have the whole vent run cleaned if it hasn't been done in the past year, especially if it's long or goes through the roof.",
     ],
     stop:
-      "If you smell burning or see scorch marks, unplug it and stop using it. Lint plus a failed safety part is a fire risk. Inside the cabinet is 240 volts, and on a gas dryer there's a gas valve. Both are jobs for a technician.",
+      "If you see smoke or flames, get everyone out and call 911 from outside. If you smell burning or see scorch marks, unplug it and stop using it. Lint plus a failed safety part is a fire risk. If you smell gas, leave it alone, get everyone out, and call 911 or the gas company from outside. Behind the panels there is live power, 240 volts on most electric dryers, and a gas valve on gas models. Both are jobs for a technician.",
   },
 
   "fridge-not-cooling": {
     tldr:
-      "If the freezer is cold but the fridge is warm, a common cause is frost blocking the air path between them. In our 2025 sample that usually came down to the controls or temperature sensor, a fan, or the defrost system, rather than the compressor. If neither side is cold, it's more serious.",
+      "If the freezer is cold but the fridge is warm, a common cause is frost blocking the air path between them. In our 2025 sample, when a fridge that wasn't cooling needed parts, it was most often a control board or temperature sensor, then a fan, then defrost parts. If neither side is cold, it can be more serious, so take care of the food first.",
     n: 50,
     repaired: 20,
     pace: 140,
@@ -127,21 +127,21 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
       },
     ],
     notBroken: [
-      "Food pushed against the back wall blocked the vents. The fridge was working and the air just couldn't circulate.",
-      "A door had been left slightly open, and the machine was running constantly trying to keep up.",
-      "Condenser coils caked with dust made the fridge run warm on and off. Cleaning them fixed it.",
-      "Fridges in unheated garages struggle when the garage gets cold or very hot. That's the location, not a defect.",
-      "A dial thermometer in open air reads warm. A thermometer in a glass of water reads what your food actually feels.",
+      "Dusty condenser coils. Cleaning them was the whole repair.",
+      "A plug that sat loose in its outlet. In the other socket, the fridge started right up.",
+      "Food packed against the vents, so the cold air couldn't move.",
+      "Temperatures that were normal when we measured them.",
     ],
     checks: [
-      "Check the settings first. A bumped temperature dial is an easy thing to miss.",
+      "Food first. Meat, milk, eggs, leftovers and other perishables that have been above 40°F for two hours or more should be thrown out, even if they look fine.",
+      "Check the settings, and check that the plug is tight in the outlet. A bumped temperature dial is an easy thing to miss. If the plug sits loose, have the outlet replaced.",
       "Clear space around the vents inside, usually at the back of the freezer and the top of the fridge.",
-      "Look at the back panel inside the freezer. Heavy frost or ice there points to a defrost failure, and a technician will need to confirm it.",
-      "Vacuum the condenser coils (behind the bottom grille or on the back) with the fridge unplugged.",
+      "Look at the back panel inside the freezer. Heavy frost or ice there often points to a defrost failure, and a technician will need to confirm it.",
+      "Unplug the fridge, then vacuum the condenser coils, behind the bottom grille or on the back. If it sits in a garage, remember that many fridges aren't built for very cold or very hot rooms.",
       "Check the door gaskets. Close a dollar bill in the door and pull it. It should drag.",
     ],
     stop:
-      "If neither side is cold and the compressor is hot or clicking, stop and move your food. That can be a sealed-system (refrigerant) failure. Many newer fridges use a flammable refrigerant, so that work is never DIY.",
+      "If neither side is cold and you hear the compressor clicking, stop and move your food to a cooler with ice or another fridge. That can be a sealed-system (refrigerant) failure. Many newer fridges use a flammable refrigerant, so that work is never DIY.",
   },
 
   "washer-not-spinning": {
@@ -173,16 +173,14 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
       },
     ],
     notBroken: [
-      "A kinked drain hose behind the machine, or a hose lying on the floor so the tub drained on its own mid-cycle.",
-      "A clogged house standpipe that overflowed. The washer was fine.",
-      "A machine that wasn't level on a sloped floor kept going off balance.",
-      "A cycle paused for too long times out and drains by design.",
-      "A 15 to 20 minute spin on some cycles is normal, not a fault.",
+      "A washer that wasn't level kept going off balance. Leveling it fixed the spin.",
+      "A drain hose that was kinked or sitting wrong, so the tub couldn't empty.",
+      "A drain filter that was completely full. Clearing it was the repair.",
     ],
     checks: [
       "Run a Drain & Spin cycle with the tub empty. If it drains and spins empty, the load was probably unbalanced or too big.",
-      "Pull the washer out and check that the drain hose isn't kinked and is hooked into the standpipe, not lying on the floor.",
-      "On front-loaders, open the small drain filter door at the bottom front (put towels down first) and clear anything caught in it.",
+      "Check behind the washer that the drain hose isn't kinked and is hooked into the standpipe, not lying on the floor. Unplug it before you move it, and get help: washers are heavy.",
+      "On front-loaders with a drain filter at the bottom front: unplug the washer, let hot water cool, and put down towels and a shallow pan. Open it slowly, because a lot of water can come out. Then clear anything caught in it.",
       "Check that the washer is level and all four feet are firm on the floor.",
       "Write down any error code on the display. It saves a lot of time.",
     ],
@@ -215,14 +213,14 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     ],
     notBroken: [
       "A brand-new garbage disposal still had its knockout plug in, so the dishwasher had nowhere to drain.",
-      "Drain hoses that were kinked, clogged or routed through long runs of pipe with tight bends.",
-      "Debris lodged under a spray arm or in the pump inlet. Clearing it fixed the problem.",
+      "A clog in the drain hose. The pump tested fine.",
+      "Something caught in the drain. Clearing it fixed the problem.",
     ],
     checks: [
-      "Pull out the bottom rack, twist out the filter and rinse it. Clear anything in the sump underneath.",
+      "Switch the dishwasher off at the breaker. Pull out the bottom rack, twist out the filter and rinse it. Look for anything stuck underneath, and don't feel around bare-handed: broken glass collects there.",
       "If you recently installed a garbage disposal, make sure the knockout plug on its dishwasher inlet was removed.",
       "Look under the sink for a kinked or sagging drain hose. It should rise in a high loop before going down to the drain.",
-      "Run the disposal, then run a short cycle. A clogged disposal blocks the dishwasher too.",
+      "Run the disposal with cold water, then run a short cycle. A clogged disposal can block the dishwasher too.",
     ],
     stop:
       "If it hums and still won't drain after the filter and hose are clear, turn it off. Running it with a jammed pump can burn out the motor.",
@@ -230,7 +228,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "dishwasher-not-cleaning": {
     tldr:
-      "Poor cleaning is often setup, not a broken part: water that isn't hot yet, no rinse aid, a missing high loop. When parts were needed in our 2025 sample, it was usually the wash pump or motor, then the control board.",
+      "Poor cleaning is often setup, not a broken part: a clogged filter, water that isn't hot yet, a missing high loop. When parts were needed in our 2025 sample, it was usually the wash pump or motor, then the control board.",
     n: 20,
     repaired: 20,
     pace: 50,
@@ -257,13 +255,12 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
       },
     ],
     notBroken: [
-      "The dishwasher was filling with cold water because the hot line takes a minute to reach the kitchen. Running the sink hot first helped.",
-      "No rinse aid. Newer dishwashers depend on it for drying and spotting.",
-      "The drain hose had no high loop, so dirty water flowed back into the tub.",
-      "A spray arm had come loose or a diverter piece had come off during loading or cleaning.",
+      "Cold water going in at the start of the cycle. Our technician's advice was to run the kitchen tap hot first.",
+      "A drain hose with no high loop under the sink.",
+      "Debris in the spray arm holes, found alongside a weak wash motor.",
     ],
     checks: [
-      "Clean the filter under the bottom rack. A clogged filter is the most common cause of gritty dishes.",
+      "Switch the dishwasher off at the breaker and let it cool. Lift out the filter under the bottom rack and rinse it. Don't feel around underneath bare-handed: broken glass can collect there. A clogged filter is a common cause of gritty dishes.",
       "Spin each spray arm by hand. It should turn freely. Clear clogged holes with a toothpick.",
       "Run the kitchen tap hot until it's hot, then start the dishwasher.",
       "Fill the rinse aid dispenser, and use fresh detergent. Old pods clump.",
@@ -276,7 +273,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
   // ---- Laundry (written from ticket packs, see DECISIONS.md 2026-09-23) ----
   "washer-not-draining": {
   tldr:
-    "Check the drain hose for a kink and clear the drain filter before assuming the worst. In our records, when a washer that wouldn't drain needed parts, the drain pump was replaced most often, with control-board or wiring faults and worn suspension parts not far behind.",
+    "Check the drain hose for a kink and clear the drain filter before assuming the worst. In our records, when a washer that wouldn't drain needed parts, the drain pump was replaced in most of them, well ahead of control-board or wiring faults and worn suspension parts.",
   n: 50,
   repaired: 20,
   pace: 80,
@@ -303,16 +300,14 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     },
   ],
   notBroken: [
-    "Some of these calls needed no part at all: the drain hose was kinked, lying flat on the floor, or missing the high loop the installation calls for.",
-    "A clogged household standpipe overflowed and looked like a washer problem.",
-    "A cycle paused for more than 10 minutes timed out and drained by design, not a fault.",
-    "The washer wasn't level, and leveling it cleared the complaint.",
-    "Debris caught in the drain pump was cleared without replacing the pump.",
+    "A kinked drain hose. Straightening it was the whole repair.",
+    "A drain filter that was completely full.",
+    "A slow household drain that backed up and looked like a washer problem.",
   ],
   checks: [
-    "Run a Drain & Spin cycle with the tub empty. If the water drains out empty, an overloaded or bunched-up load may have been the problem, not the pump.",
-    "Pull the washer out and check that the drain hose isn't kinked or lying flat, and that it rises into a high loop before going down to the standpipe.",
-    "On front-loaders, open the small drain filter door at the bottom front (towels down first) and clear anything caught in it.",
+    "If the lid opens, or there's no water behind the door glass, take the clothes out and run a Drain & Spin cycle. If the water goes, the load may have been too big or bunched up. If you can see water behind the glass, leave the door shut.",
+    "Unplug the washer before moving it, then check that the drain hose isn't kinked or lying flat, and that it rises before it goes down into the standpipe.",
+    "Many front-loaders have a drain filter behind a small door at the bottom front. Unplug the washer, let the water cool, and put down towels and a shallow pan. With a full tub, a lot of water can come out, so use the small drain hose first if yours has one. Then open the filter slowly and clear what's caught in it.",
     "Check that the washer is level and all four feet sit firmly on the floor.",
     "Write down any error code on the display before calling.",
   ],
@@ -349,13 +344,13 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     },
   ],
   notBroken: [
-    "Shipping bolts or a lock bar left in place from delivery. Removing them stopped the banging on more than one of these calls.",
-    "A damaged or crooked pedestal under the washer, not the washer itself, more than once.",
-    "The washer wasn't level, sitting on a slanted or uneven floor.",
-    "Vibration carrying over from a dryer stacked on top, with no fault found in the washer.",
+    "Shipping bolts left in place from delivery. Removing them stopped the banging.",
+    "A crooked pedestal under the washer, not the washer itself.",
+    "A washer that wasn't level.",
+    "Water moving inside the balance ring, which is how that washer is built to work.",
   ],
   checks: [
-    "If the washer was recently installed, check the back panel for shipping bolts or a lock bar and remove them per the manual.",
+    "If the washer was just installed or moved, unplug it and check the back panel for shipping bolts or a lock bar. Take them out the way the manual shows, and keep them for the next move.",
     "Check that all four feet sit level and firm on the floor, and adjust them if the machine rocks.",
     "Redistribute or reduce a heavy, unbalanced load and run the spin cycle again.",
     "If it's a stacked washer and dryer, run the dryer alone to see if the noise is actually coming from it.",
@@ -393,11 +388,12 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     },
   ],
   notBroken: [
-    "In one call, the washer just needed leveling on an uneven floor; nothing was actually broken.",
+    "Bad power at the wall outlet. That one needed an electrician, not a washer part.",
+    "A lid-lock error after several cycles were run without opening the lid. A reset cleared it.",
   ],
   checks: [
     "Make sure the door or lid is fully closed and latches; many washers won't start with it even slightly open.",
-    "Check the breaker and outlet, and try a different outlet if one is available.",
+    "Check the breaker, and test the outlet with a lamp. Reset a tripped breaker once only, and don't run a washer from an extension cord.",
     "Unplug the washer for a full minute, then plug it back in to reset the control board.",
     "Write down any error code or blinking light pattern before calling.",
     "Make sure a previous cycle actually finished; a paused cycle can block a new one from starting.",
@@ -435,11 +431,13 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     },
   ],
   notBroken: [
-    "Some calls needed no part: a drain hose or hose clamp had come loose at the connection and just needed reseating.",
-    "A slow household drain pipe backed up and looked like the washer was leaking; that's a plumbing issue, not the machine.",
-    "Lint and soap residue had clogged the small holes in the detergent dispenser funnel. Clearing it stopped the drip.",
+    "A drain hose or clamp that had come loose at the connection and just needed reseating.",
+    "A slow household drain that backed up and looked like a washer leak. That's plumbing, not the machine.",
+    "Clogged holes under the detergent dispenser. Clearing them stopped the drip.",
+    "Plugged drain holes in the rubber door gasket on a front-loader.",
   ],
   checks: [
+    "Look at the floor before you step in. If water is near an outlet or a cord, stay out of it and switch the power off at the breaker. If you'd have to stand in water to reach the breaker, call your electric company instead.",
     "Check the water inlet hoses at the wall and at the back of the machine for a loose connection or a worn washer.",
     "Pull out the detergent drawer and check for buildup or a crack around the housing.",
     "Look at the rubber door boot on front-loaders for a tear or debris caught in the fold.",
@@ -447,7 +445,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     "Make sure the washer is level and the drain hose isn't overflowing the standpipe.",
   ],
   stop:
-    "If the leak is coming from underneath mid-cycle and you can't trace it to a hose or the dispenser, stop using the washer. A cracked tub seal, drain pump or door boot needs a technician, and running it further risks water damage.",
+    "If water is near the outlet or the cord, don't step in it: switch the power off at the breaker. If you'd have to stand in water to reach the breaker, call your electric company instead. If the leak is coming from underneath and you can't trace it to a hose or the dispenser, close the two water valves and stop using the washer. A cracked tub seal, drain pump or door boot needs a technician, and running it further risks water damage.",
   },
 
   "dryer-wont-start": {
@@ -479,18 +477,17 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     },
   ],
   notBroken: [
-    "In one call, a loose motor connection and a slipped belt were reseated and adjusted with no new parts needed.",
-    "In another, a cracked clip on the start button assembly was refitted rather than replaced.",
+    "A loose motor connection and a belt out of place. Both were put right with no new part.",
   ],
   checks: [
     "Make sure the door is fully closed; most dryers won't start if the door switch isn't engaged.",
-    "Check the breaker. Electric dryers use a double breaker, and either half tripping can stop it from starting.",
+    "Check the breaker. Electric dryers use a double breaker, and either half tripping can stop it from starting. Reset it once. If it trips again, leave it off and call.",
     "Unplug the dryer for a full minute, then plug it back in.",
-    "Press and hold the start button firmly; a worn button sometimes needs a second try.",
+    "Press and hold the start button firmly, once or twice. If the motor hums but the drum doesn't turn, stop and unplug it.",
     "Write down any error code before calling.",
   ],
   stop:
-    "If the dryer has power but won't start even with the door firmly latched, or you smell anything burning, stop and call. Inside the cabinet is 240 volts, and a gas dryer adds a gas valve; neither is a DIY job.",
+    "If the dryer has power but won't start even with the door firmly latched, stop and call. If you smell anything burning, unplug it first. Inside the cabinet there is live power, 240 volts on most electric dryers, and a gas valve on gas models. Neither is a DIY job.",
   },
 
   "dryer-noisy": {
@@ -530,16 +527,16 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     "Clean the lint screen, then run the dryer empty for a minute and listen; that tells you whether the noise needs a load to happen.",
     "Check for a coin, button, or other small object caught in the drum seam or the lint trap opening.",
     "Make sure the dryer is level and that nothing is resting against the cabinet.",
-    "If the noise showed up along with weak drying, also check the outside vent hood for a strong airflow; a restricted vent adds strain that can show up as noise too.",
+    "If the noise showed up along with weak drying, check the outside vent hood too. If the air is weak, stop using the dryer until the vent is cleared: a blocked vent is a fire risk.",
   ],
   stop:
-    "A loud metal-on-metal grinding, a burning smell, or scorch marks means stop and call. The drum support and heater sit under the outer cabinet, and reaching them safely with the power fully disconnected is a technician's job.",
+    "A loud metal-on-metal grinding, a burning smell, or scorch marks means stop, unplug it and call. The drum support and heater sit under the outer cabinet, and reaching them safely with the power fully disconnected is a technician's job.",
   },
 
   // ---- Kitchen (written from ticket packs, see DECISIONS.md 2026-09-23) ----
   "fridge-leaking": {
   tldr:
-    "In our records, most refrigerator leaks trace back to the ice maker's own plumbing, either overflowing into the freezer or freezing up around the fill tube, rather than a crack in the fridge itself. A clogged internal drain is the other common cause, and neither one needs you to touch the sealed system.",
+    "In our 2025 sample, when a leaking refrigerator needed parts, it was most often the ice maker or the water route that feeds it. Defrost parts, the water valve and the control board came next. A clogged drain can also leak, and clearing it may be the whole repair.",
   n: 50,
   repaired: 20,
   pace: 90,
@@ -566,23 +563,24 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     },
   ],
   notBroken: [
-    "A plugged internal drain in the back of the fridge or freezer compartment. Clearing it stopped the leak with no parts needed.",
-    "A brand new fridge, about a week old, with frost around the door seal while it settled in. No fault was found.",
-    "A drip tray or evaporator drain area catching water because of how it was seated, not because anything was broken.",
+    "Debris in the drain at the back of the freezer. Clearing it stopped the leak.",
+    "Some frost in the first week after delivery, with no fault found.",
+    "A leak that never came back while we were there, with every connection we checked dry.",
   ],
   checks: [
+    "Look at the floor before you step in. If water is near an outlet or a cord, stay out of it and switch the power off at the breaker. If you'd have to stand in water to reach the breaker, call your electric company instead.",
+    "If the fridge has ice or water, find the small valve that feeds it, usually under the sink, behind the fridge or in the basement. Closing it is the fastest way to limit the damage.",
     "Open the freezer and look at the floor and the back wall behind the ice maker for ice buildup or standing water.",
     "Check that the fridge is sitting level. A tilt toward the front can make normal condensation pool and run out instead of draining away.",
     "Look under the fridge for water pooling near the front, which can point to a clogged drain rather than the ice maker.",
-    "If the leak is near the door dispenser, check that the water line connection behind the fridge isn't dripping.",
   ],
   stop:
-    "If water is pooling near an outlet, or the leak keeps coming back after you've cleared visible ice, stop and call it in. A cracked water line behind the fridge or a sealed-system leak both need a technician, and that side of the fridge is never a DIY repair.",
+    "If water is near an outlet or cord, stay out of it and switch the power off at the breaker, not at the plug. If you'd have to stand in water to reach the breaker, call your electric company instead. If the leak keeps coming back, close the water valve to the fridge and call. A cracked water line behind the fridge or a sealed-system leak both need a technician, and that side of the fridge is never a DIY repair.",
   },
 
   "fridge-noisy": {
   tldr:
-    "Refrigerator noise in our records usually points to something in or near the ice maker, most often the motor and gears that make and drop the ice, or a fan catching on built-up frost, rather than the compressor. A rattle that stops when you open the door is almost always a fan.",
+    "When a noisy refrigerator needed parts in our 2025 sample, it was most often the ice maker's motor and gears, or a fan. Some clicks, hums and ticks are normal. A rattle that stops when you open the door is usually a fan.",
   n: 50,
   repaired: 20,
   pace: 100,
@@ -604,24 +602,23 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     },
   ],
   notBroken: [
-    "Noise that traced back to a neighbor's apartment or appliance, not the fridge, confirmed after nothing was found on our end.",
-    "A refrigerant line vibrating against a side panel, or doors slightly out of adjustment. Adjusting it, not replacing anything, quieted it.",
-    "A brand new fridge settling in: thermal expansion ticking or a condenser fan breaking in during its first few weeks.",
-    "Beeping with no clear cause found after checking sensors, door switches and wiring at the control level.",
+    "The noise was coming from another apartment, not the fridge.",
+    "Ticking as the cabinet warmed and cooled. That's normal.",
+    "A thin line vibrating inside the fridge. Securing it made it quieter.",
   ],
   checks: [
     "Note when the noise happens: constantly, only during a defrost cycle, or only when the door is closed. That narrows things down a lot.",
     "Open the door while the noise is happening. If it stops, a fan is a likely source.",
     "Check that nothing (a box, a shelf, packaging) is touching the back wall of the freezer, which can rattle against a fan or coil.",
-    "If it's a new delivery, give it a couple of weeks. Ticking as the cabinet and lines settle is normal.",
+    "If it's a new delivery, some ticking is normal as the cabinet and lines settle. If the noise is loud or worries you, tell the store right away. Some give you only a short time to return a major appliance.",
   ],
   stop:
-    "If the noise is a loud grinding or you smell anything burning, unplug it and call. Inside the cabinet are refrigerant lines and a compressor, and that side of the fridge is never a DIY repair.",
+    "If the noise is a loud grinding, or you smell anything burning, unplug it, move your food, and call. Inside the cabinet are refrigerant lines and a compressor, and that side of the fridge is never a DIY repair.",
   },
 
   "ice-maker-not-working": {
   tldr:
-    "Most ice makers that stop producing in our records need a part inside the ice maker itself: the motor, ejector arm or gears that make and drop the cubes. Slow or small ice, though, is often just weak water pressure or a full bin, not a broken machine.",
+    "Most ice makers that stop producing in our records need a part inside the ice maker itself: the motor, ejector arm or gears that make and drop the cubes. Slow or small ice, though, is often just weak water pressure or an old water filter, not a broken machine.",
   n: 50,
   repaired: 50,
   pace: 320,
@@ -648,14 +645,13 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     },
   ],
   notBroken: [
-    "A fill cup that had shifted out of alignment inside the ice maker. Straightening it and resetting fixed the fill, no parts needed.",
-    "A freezer packed too full to leave airflow around the ice maker, or an owner using more ice than the unit could keep up with.",
-    "Weak incoming water pressure from the house supply, which gives small or hollow cubes even though the ice maker itself is fine.",
-    "A water line simply turned off, or a wiring connector that had come loose when a nearby drawer or shelf was moved.",
+    "Weak water pressure from the house. The ice maker itself was fine.",
+    "A wire that a sliding drawer had pulled loose. We reconnected it and routed it out of the way.",
+    "Mineral deposits inside the ice maker. Descaling and cleaning got it making ice again.",
   ],
   checks: [
     "Confirm the water line to the fridge is turned on, and check for a kink in the line behind it.",
-    "Look inside the freezer for ice jammed in the chute, tray or bin, and clear it if you can do so safely with the machine unplugged.",
+    "Look for ice jammed in the chute, tray or bin. Switch the ice maker off first, and never use a knife or anything sharp to chip it.",
     "Check that nothing in the freezer is blocking the ice maker or crowding its airflow.",
     "If the ice maker has an on/off switch or arm, confirm it's actually turned on.",
     "Replace the water filter if it hasn't been changed recently. A clogged filter can starve the ice maker of water.",
@@ -666,7 +662,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "dishwasher-wont-start": {
   tldr:
-    "A dishwasher that won't start is usually the control board or user interface misreading a stuck button or a bad signal, not a dead machine. Check the breaker and any GFCI outlet first: a tripped one looks exactly like a dead dishwasher.",
+    "Check the breaker and any GFCI outlet first: a tripped one looks just like a dead dishwasher. In our 2025 sample, when a dishwasher that wouldn't start needed parts, it was usually the control board or the button panel.",
   n: 20,
   repaired: 20,
   pace: 60,
@@ -674,7 +670,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     {
       name: "Control board or user interface",
       share: 0.82,
-      note: "This is the most common fix by far. A stuck key or a board that isn't sending the start signal looks identical to total failure from the outside.",
+      note: "This is the most common fix in our records. A stuck key or a board that isn't sending the start signal looks identical to total failure from the outside.",
     },
     {
       name: "Drain pump or motor",
@@ -688,17 +684,15 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     },
   ],
   notBroken: [
-    "A GFCI outlet that had tripped. Resetting it at the outlet solved it, no dishwasher part involved.",
-    "No power reaching the unit at all, traced to house wiring between the outlet and the breaker rather than anything inside the dishwasher.",
-    "A dishwasher that wasn't sitting level, tilting enough to trip a false leak sensor and stop the cycle before it started.",
-    "A control lock or delay-start setting left on, which looks like the dishwasher won't start when it's just waiting or locked out.",
+    "A broken power line inside the cabinet. The dishwasher had no power to start with.",
+    "A machine stuck in its pump-out mode. Pressing Cancel reset it.",
   ],
   checks: [
-    "Check the breaker and any GFCI outlet under the sink or nearby. A tripped GFCI is one of the most common causes and takes seconds to reset.",
+    "Check the breaker and any GFCI outlet under the sink or nearby. Reset it once. If it trips again, leave it off: it's doing its job, and something needs a look.",
     "Make sure the door latches fully and look for anything blocking it from closing all the way.",
     "Look for a control lock icon lit on the panel, and check whether a delay-start option is set.",
     "Confirm the dishwasher is level. Set a level on the top rack's edge with the door open.",
-    "Try a full power cycle: turn off the breaker for a minute, then back on.",
+    "If the breaker hasn't tripped, try a full power cycle: turn it off for a minute, then back on.",
   ],
   stop:
     "If the breaker keeps tripping, or you smell anything burning, stop and call. That points to a wiring or electrical fault, and resetting a breaker that keeps tripping is a fire risk, not a fix.",
@@ -733,25 +727,25 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     },
   ],
   notBroken: [
-    "A door not sealing because of food debris caught in the gasket, not a torn or worn seal. Cleaning it stopped the leak.",
-    "A dishwasher that wasn't installed level or square in its cabinet opening, binding the door edge and letting water past it.",
-    "A loose vent or filter cover left slightly open after cleaning, letting water splash past it during the wash.",
-    "An installation problem, either with the dishwasher itself or the plumbing feeding it, rather than a failed part on a machine that had been running fine.",
+    "Debris on the door where it meets the seal. Keeping it clean stopped the leak.",
+    "A dishwasher that wasn't sitting level.",
+    "A problem with how it was installed, not with a part inside it.",
   ],
   checks: [
+    "Look at the floor before you step in. If water is near an outlet or a cord, stay out of it and switch the power off at the breaker. If you'd have to stand in water to reach the breaker, call your electric company instead.",
     "Run a hand along the door gasket for trapped food or debris, and wipe it clean.",
     "Check that the dishwasher is level side to side and front to back.",
     "Look under the sink for a kinked, loose or disconnected water line or drain hose.",
-    "Make sure the filter and any vent cover under the bottom rack are fully seated after cleaning.",
+    "Make sure the filter is fully seated after cleaning.",
     "Check the floor under and around the dishwasher right after a cycle to narrow down where the water is actually coming from.",
   ],
   stop:
-    "If water is pooling near an outlet, or the leak seems to be coming from inside the machine rather than around the door, stop running it and call. A leaking dishwasher can also damage the cabinet and floor underneath it the longer it runs.",
+    "If water is near an outlet or cord, stay out of it and switch the power off at the breaker. If you'd have to stand in water to reach the breaker, call your electric company instead. If the leak seems to come from inside the machine rather than around the door, stop running it, close the water valve under the sink, and call. A leaking dishwasher can also damage the cabinet and floor underneath it the longer it runs.",
   },
 
   "range-not-heating": {
   tldr:
-    "Start with the basics: on electric ranges, check the breaker (it uses two), and on gas ranges, confirm the burner cap and head are seated correctly after cleaning. Beyond that, the heating element led in our 2025 sample, followed by the burner switch and the control board.",
+    "Start with the basics: on electric ranges, check the breaker (it's a double one), and on gas ranges, confirm the burner cap and head are seated correctly after cleaning. Beyond that, the heating element led in our 2025 sample, followed by the burner switch and the control board.",
   n: 50,
   repaired: 50,
   pace: 140,
@@ -759,7 +753,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     {
       name: "Heating element (surface or bake)",
       share: 0.65,
-      note: "Elements burn out with age on electric ranges. A visibly warped, blistered or split element is a clear sign.",
+      note: "Elements burn out with age on electric ranges. A visibly warped, blistered or split element is a clear sign, and a reason to stop using it.",
     },
     {
       name: "Burner or infinite switch",
@@ -783,20 +777,19 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     },
   ],
   notBroken: [
-    "Switching from natural gas to propane, or the reverse, without converting the orifices and regulator for the new gas type, so burners won't light at all.",
-    "A gas supply line connected to the wrong side of the pressure regulator after an install or a plumbing repair.",
-    "A glass cooktop that felt hot outside the burner ring. That's normal heat conducting through the glass, not a stray element.",
-    "Slow boil times or uneven baking that measured within normal range once we tested the voltage and the elements.",
+    "A range moved from natural gas to propane without being converted, so none of the burners would light.",
+    "Two surface burners that had been wired backward. Correcting the wires fixed it.",
+    "Heat that tested normal. The range was working as designed.",
   ],
   checks: [
-    "On an electric range, check the breaker. It uses a double breaker, and if only one side trips, some burners or the oven can go dead while others still work.",
-    "On a gas range, make sure the burner cap and head are seated correctly, especially right after cleaning. A cap set down wrong is a common reason a burner won't light evenly.",
+    "On an electric range, check the breaker. It uses a double breaker, and if only one side trips, some burners or the oven can go dead while others still work. Reset it once. If it trips again, leave it off.",
+    "On a gas range, smell first. If you smell gas, don't try to light it: get everyone out, then call 911 or the gas company from outside. If there's no smell, turn everything off, let it cool, and make sure the burner cap and head sit flat, especially after cleaning.",
     "Look for a control lock or child-lock setting active on the display.",
-    "If you recently switched fuel types between natural gas and propane, confirm the range was converted for it. That's a technician job, but it explains a sudden across-the-board failure.",
+    "If the home changed between natural gas and propane, stop using the range until a technician confirms it was converted. The wrong setup can burn badly and make carbon monoxide.",
     "Check that oven racks and any drip pans aren't blocking a vent or sensor.",
   ],
   stop:
-    "Never work on gas lines, valves or igniters yourself, and don't keep trying to light a burner if you smell gas, even briefly. Shut off the supply and call. Anything past the surface controls on a gas range is a technician's job.",
+    "If you smell gas, don't try to light it, don't touch switches or the gas valve, and don't use a phone inside. Get everyone out, then call 911 or the gas company from outside. If an electric burner won't turn off, switch the range off at the breaker and leave it off. Never work on gas lines, valves or igniters yourself.",
   },
 
   "appliance-error-code": {
@@ -828,10 +821,9 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     },
   ],
   notBroken: [
-    "A dryer heat-related code traced to a restricted outside vent rather than a heating part. Clearing the vent run fixed it, not a repair to the machine.",
-    "A code that cleared on its own after a full power cycle and never came back, because whatever triggered it (a stuck button, a brief power dip) had passed.",
-    "A leak or fill code where nothing was actually leaking on the machine. Testing pointed to something outside it, like a nearby drain backing up.",
-    "A vane or hose that had simply popped loose and was reconnected, no part needed.",
+    "A washer drain code from a filter that was completely full. Clearing the filter cleared the problem.",
+    "A lid-lock error after several cycles without opening the lid. A reset cleared it.",
+    "A dryer sensor that had come unplugged. Reconnecting it was the repair.",
   ],
   checks: [
     "Write down the exact code before doing anything else, letters and numbers both. It's the single most useful thing you can hand a technician.",
@@ -864,11 +856,9 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
       note: "Sometimes the set actually powers on but the backlight never lights, which looks identical to no power from across the room.",
     },
   ],
-  notBroken: [
-    "At least one TV in our records just had a loose internal connection. Reseating it fixed the problem with no parts needed.",
-  ],
+  notBroken: [],
   checks: [
-    "Unplug the TV from the wall for a full minute, then plug it directly into a wall outlet rather than a power strip or surge protector.",
+    "Unplug the TV from the wall for a full minute, then plug it directly into a wall outlet rather than a power strip or surge protector. That's only for this test. Put it back on the surge protector afterward.",
     "Test the outlet with another device, like a lamp or phone charger, to rule out a dead outlet or tripped breaker.",
     "If the standby light blinks rather than staying dark, count the blinks. That pattern often matches a code in the manual and can save a trip.",
     "If the set powers on partway (a logo, then goes dark), try a different HDMI cable and input before assuming it's the TV itself.",
@@ -879,7 +869,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "tv-sound-no-picture": {
   tldr:
-    "If you can hear the TV but the screen stays black, check the backlight and picture settings first, since an energy-saving mode or a bumped setting can dim the screen to nothing. In our records, when the picture didn't come back on its own, it was usually the backlight or power supply, sometimes the main board or the panel itself.",
+    "If you can hear the TV but the screen stays black, check the backlight and picture settings first, since an energy-saving mode or a bumped setting can make it very dark. In our records, when the picture didn't come back on its own, it was usually the backlight or power supply, sometimes the main board or the panel itself.",
   causes: [
     {
       name: "Backlight or LED strips",
@@ -894,22 +884,20 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
       note: "Sometimes paired with a power supply issue on sets that combine the two onto one board.",
     },
   ],
-  notBroken: [
-    "One TV was fixed with a software update alone: an intermittent picture problem came back on track after updating from the settings menu, no parts needed.",
-  ],
+  notBroken: [],
   checks: [
     "Check the backlight or picture setting, and turn off any energy-saving or ambient light mode that could be dimming the screen.",
-    "Check for a software update in the TV's settings menu if you can still navigate by sound and memory.",
+    "In a dark room, hold a flashlight close to the screen. If you can faintly see a picture, that points to the backlight.",
     "Unplug the TV for a full minute, plug it straight into a wall outlet, and see whether the picture comes back with the sound.",
     "Try a different HDMI input and cable. Sound-only can sometimes trace to a bad video connection rather than the TV.",
   ],
   stop:
-    "If the screen stays black after a fresh power cycle and a settings check, that's a backlight, power supply, or panel problem inside the TV, and it needs a technician to open the chassis.",
+    "If the screen stays black after a fresh power cycle and a settings check, that's usually a backlight, power supply, main board or panel problem inside the TV, and it needs a technician to open the chassis.",
   },
 
   "tv-no-sound": {
   tldr:
-    "A fair number of no-sound calls in our records turned out to be a signal issue rather than a broken TV, with the sound returning after switching inputs or waiting a moment. When a repair was actually needed, it was usually the main board.",
+    "Some no-sound calls in our records tested fine: the cable box, its cable or a weak signal was the likelier cause. When a repair was actually needed, it was usually the main board.",
   causes: [
     {
       name: "Main board",
@@ -921,21 +909,21 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     },
   ],
   notBroken: [
-    "Several no-sound calls in our records tested fine in the shop with no defect found: one came back once the customer changed inputs, and others were traced to a weak broadcast signal rather than the TV.",
+    "Sets that played sound the whole time in our shop. The cable box, its cable or a weak signal was the likelier cause.",
   ],
   checks: [
     "Check the volume and mute status, and try the TV's own remote rather than a universal one.",
     "If a soundbar or external speakers are connected, unplug them and test the TV's built-in speakers directly.",
-    "Switch inputs away from and back to the one you're using. A few of our records show sound returning after that alone.",
+    "Try another input, or an app on the TV itself. If the sound works there, look at the cable box or its cable, not the TV.",
     "Unplug the TV for a full minute and plug it straight into a wall outlet, then test the sound with the TV's own speakers before any soundbar.",
   ],
   stop:
-    "If switching inputs, checking the volume, and testing without a soundbar doesn't bring sound back, that's a board-level issue inside the TV and needs a technician.",
+    "If switching inputs, checking the volume, and testing without a soundbar doesn't bring sound back, that's usually a board-level issue inside the TV and needs a technician.",
   },
 
   "tv-lines-on-screen": {
   tldr:
-    "Lines or bars across the screen almost always point to the display panel itself in our records, sometimes alongside the main board. There's no setting that fixes a failing panel, so if a power cycle doesn't help, it's a hardware issue.",
+    "Lines or bars across the screen usually point to the display panel in our records, sometimes along with the main board. No setting fixes a failing panel. A new panel can cost more than the TV is worth, so call with the model number and ask before you bring it in.",
   causes: [
     {
       name: "Panel",
@@ -954,7 +942,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     "Note whether the lines move, change color, or stay fixed in place. That detail is useful to tell a technician.",
   ],
   stop:
-    "If the lines stay put or spread after a power cycle and a cable check, that's the panel, and replacing it means opening the TV chassis, which isn't a homeowner repair.",
+    "If the lines stay put or spread after a power cycle and a cable check, that's most likely the panel. Replacing it means opening the TV, which isn't a homeowner repair.",
   },
 
   "tv-half-dark": {
@@ -978,7 +966,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     "Shine a flashlight close to the dark area. If you can faintly see a picture, that points to the backlight rather than the panel, which is useful to tell a technician.",
   ],
   stop:
-    "If one side stays dark after a power cycle and a settings check, that's a backlight or panel problem inside the TV chassis, and it needs a technician to open it up.",
+    "If one side stays dark after a power cycle and a settings check, that's usually a backlight or panel problem inside the TV chassis, and it needs a technician to open it up.",
   },
 
   "tv-flickering": {
@@ -995,7 +983,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     },
   ],
   notBroken: [
-    "At least one flickering complaint couldn't be reproduced in the shop at all. The TV tested fine after extended observation.",
+    "Some sets never flickered in our shop, even after a long test.",
   ],
   checks: [
     "Unplug the TV for a full minute and plug it into a wall outlet rather than a power strip, then watch whether the flicker comes back.",
@@ -1004,7 +992,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     "Note whether the flicker happens on every input or just one, since that detail helps narrow down the cause.",
   ],
   stop:
-    "If the flicker continues across every input after a power cycle, that's a hardware issue inside the TV and needs a technician.",
+    "If the flicker continues across every input after a power cycle, that's usually a hardware issue inside the TV and needs a technician.",
   },
 
   "tv-color-distorted": {
@@ -1025,7 +1013,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     },
   ],
   notBroken: [
-    "One screen had a persistent colored dot from panel burn-in, a static image left on screen too long. That's cosmetic wear, not something a repair fixes.",
+    "Burn-in: a faint image left behind by something that stayed on screen too long. That's wear, not a failed part.",
   ],
   checks: [
     "Check the picture mode and color or temperature settings for anything changed by accident.",
@@ -1034,7 +1022,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     "Check the settings menu for a software update, then reset the picture settings to their defaults.",
   ],
   stop:
-    "If the color problem stays the same across every input and after a power cycle, that's the backlight or panel inside the TV, and it needs a technician. Also stop if you notice a fixed dot or shape that never changes. That's burn-in, which isn't repairable.",
+    "If the color problem stays the same across every input and after a power cycle, that's usually the backlight or panel inside the TV, and it needs a technician. A fixed dot or shape that never changes may be burn-in or a panel fault. If the TV has a pixel or panel refresh in its menu, try it once. If the mark stays, the fix may be a new panel, and warranties often leave burn-in out.",
   },
 
   "tv-keeps-restarting": {
@@ -1058,12 +1046,12 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     "Note how long it runs before restarting and whether it happens on every input. That detail helps narrow down the cause.",
   ],
   stop:
-    "If it keeps restarting after a power cycle and a software update check, that's a hardware fault inside the TV and needs a technician.",
+    "If it keeps restarting after a power cycle and a software update check, that's usually a hardware fault inside the TV and needs a technician.",
   },
 
   "microwave-no-power": {
   tldr:
-    "Before assuming the worst, check the outlet, breaker, and GFCI (a tripped GFCI is a common, harmless cause), and make sure the door is closing and latching fully, since the door switches have to confirm that before the unit will run. In our records, when a commercial microwave that wouldn't turn on needed parts, it was usually more than one: a high-voltage part, a blown fuse, a door interlock switch or the control board, often replaced together.",
+    "Before assuming the worst, check the outlet, breaker, and GFCI (a tripped GFCI is a common cause: reset it once, and stop if it trips again), and make sure the door is closing and latching fully, since the door switches have to confirm that before the unit will run. In our records, when a commercial microwave that wouldn't turn on needed parts, it was usually more than one: a high-voltage part, a blown fuse, a door interlock switch or the control board, often replaced together.",
   causes: [
     {
       name: "High-voltage circuit (magnetron, capacitor, diode)",
@@ -1083,16 +1071,16 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     },
   ],
   notBroken: [
-    "Some microwaves in our records that wouldn't start needed no parts at all: a loose internal connection, a range hood vent installed backward that tripped a safety cutoff, and one that simply heated fine every time it was tested in the shop.",
+    "Some units ran normally every time we tested them in the shop, with no part needed.",
   ],
   checks: [
-    "Check the outlet, breaker, and GFCI. Commercial kitchens often run microwaves on a GFCI-protected circuit that can trip.",
-    "Make sure the door closes and latches fully. The door switches won't let the microwave run if they don't sense the door is completely shut.",
+    "Check the outlet, breaker, and GFCI. Reset a tripped one once. If it trips again, leave the microwave unplugged.",
+    "Make sure the door closes and latches fully. The door switches won't let the microwave run if they don't sense the door is completely shut. If the door is bent, warped or won't close firmly, don't use it.",
     "Look for anything blocking the door from closing all the way.",
-    "Try a different outlet if one is available, to rule out the outlet itself.",
+    "Only try another outlet if it matches the plug and the rating on the microwave's label. Never use an adapter or an extension cord.",
   ],
   stop:
-    "If the outlet and breaker check out and the door latches fine but the unit still won't turn on, stop there. Microwaves keep a lethal charge in the high-voltage capacitor even after they're unplugged, so getting past the outer cabinet is never a homeowner job.",
+    "If the outlet and breaker check out and the door latches fine but the unit still won't turn on, stop there. The high-voltage capacitor can hold a lethal charge even after the microwave is unplugged, so nobody but a technician should open the cabinet.",
   },
 
   "microwave-not-heating": {
@@ -1117,18 +1105,17 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     },
   ],
   notBroken: [
-    "A fair number of microwaves in our records that seemed to have a heating failure needed no failed part: loose internal connections, a missing or clogged air filter, grease buildup in the cavity, or a unit that simply tested within spec once reassembled and cleaned.",
-    "One unit kept shutting off mid-cook because a range hood vent above it had been installed upside down, tripping a safety cutoff, not because anything inside the microwave had failed.",
-    "A couple of callbacks couldn't be reproduced in the shop at all. The unit heated normally through extended testing.",
+    "Loose internal connections, a missing or clogged air filter, or grease built up in the cavity.",
+    "Units that heated within their rated power when we measured them.",
   ],
   checks: [
-    "Make sure the door closes and latches completely. The door interlock switches have to confirm this before the unit will heat.",
+    "Make sure the door closes and latches completely. The door interlock switches have to confirm this before the unit will heat. If the door is bent, warped or won't close firmly, don't use it.",
     "With the microwave unplugged, wipe down visible food splatter from inside the cavity and off the cover over the small vent opening (the waveguide cover). Buildup there is linked to several of the failures in our records.",
     "Check the outlet, breaker, and GFCI to rule out a power issue before assuming it's the microwave.",
     "Check that the turntable and its roller ring are seated correctly and turn freely, since a jammed turntable is easy to mistake for a heating problem.",
   ],
   stop:
-    "If the display lights up, the fan runs, and the turntable turns but food still comes out cold after those checks, that's the magnetron or high-voltage circuit, and it needs a technician. The capacitor inside a microwave holds a lethal charge even after it's unplugged, so nothing past the cavity is a homeowner job.",
+    "If the display lights up, the fan runs, and the turntable turns but food still comes out cold after those checks, it's usually the magnetron, the high-voltage circuit or a door switch, and it needs a technician. The capacitor inside can hold a lethal charge even after the microwave is unplugged, so nobody but a technician should open the cabinet. If it ever runs with the door open, unplug it and don't use it again until it's repaired.",
   },
 
   "microwave-sparking": {
@@ -1149,21 +1136,21 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     },
   ],
   notBroken: [
-    "More than once in our records, the arcing traced back to burned food or overcooking rather than a failed part. The unit worked fine once cleaned out.",
+    "Burned-on food and grease, not a failed part. The unit ran normally once it was cleaned.",
   ],
   checks: [
-    "Unplug it immediately and don't run it again until it's been looked at.",
+    "Press stop and unplug it. If there's a fire inside, keep the door shut. If it doesn't go out, get everyone out and call 911. If metal, foil or a gold-rimmed dish was in there, take it out once everything is cool.",
     "If there's visible food splatter on the cavity walls or the cover over the small vent opening, wipe it down from inside the cavity once it's unplugged. Grease and food buildup there is a common trigger for arcing.",
-    "Check that the ceramic or glass turntable tray is seated flat and isn't cracked, since a cracked tray can also arc.",
-    "Don't run it again just to see if the sparking has stopped.",
+    "Check the tray. If it's cracked or chipped, don't use it again, even if the sparking stops.",
+    "If there was no metal inside, don't run it again just to see if the sparking has stopped.",
   ],
   stop:
-    "Sparking is always a stop-and-call situation, not a wait-and-see one. Continuing to run a microwave that has arced risks a fire and can damage the magnetron beyond repair. Never open the cabinet: the high-voltage capacitor inside stays dangerous even after it's unplugged.",
+    "Stop it right away and unplug it. If there's a fire inside, keep the door shut. If it doesn't go out, get everyone out and call 911. If metal, foil or a gold-rimmed dish was inside, that's a likely cause. If it sparks with only food in a microwave-safe dish, unplug it and call. Continuing to run a microwave that has arced risks a fire and can damage the magnetron beyond repair. Never open the cabinet: the high-voltage capacitor inside stays dangerous even after it's unplugged.",
   },
 
   "microwave-keypad-dead": {
   tldr:
-    "When the buttons or touchpad stop responding, our records show it's almost always the control panel or touchpad assembly itself needing replacement, occasionally the main control board behind it. A couple of dead-keypad calls turned out to be nothing wrong at all.",
+    "When the buttons or touchpad stop responding, our records usually point to the control panel or touchpad, and sometimes to the main control board behind it.",
   causes: [
     {
       name: "Control panel or touchpad assembly",
@@ -1175,16 +1162,16 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     },
   ],
   notBroken: [
-    "More than once in our records, nothing was actually broken. The unit had newer touch controls that worked differently than the customer expected, and once we walked them through it, it worked fine.",
+    "Controls that worked differently from what the owner was used to. Nothing had failed.",
   ],
   checks: [
     "Check the outlet, breaker, and GFCI to rule out a power problem rather than a keypad problem.",
-    "Make sure the door is closing and latching fully. Some units won't accept keypad input if they don't sense the door is shut.",
-    "If the microwave is new to your household, check the manual for how the touch controls work. A few dead-keypad calls in our records turned out to be an unfamiliar button layout rather than a fault.",
+    "Make sure the door is closing and latching fully. Some units won't accept keypad input if they don't sense the door is shut. If the door is bent, warped or won't close firmly, don't use it.",
+    "If the microwave is new to your kitchen, check the manual for how the touch controls work. Some need a longer press or a different order than an older unit.",
     "Try pressing one button firmly at a time rather than several in a row, in case a stuck or double-pressed key is confusing the input.",
   ],
   stop:
-    "If the keypad still doesn't respond after a power check and a full door latch check, that's the control panel or the board behind it, and it needs a technician. Don't try to remove the control panel yourself. It sits right next to the high-voltage circuit, which stays dangerous even unplugged.",
+    "If the keypad still doesn't respond after a power check and a full door latch check, that's usually the control panel or the board behind it, and it needs a technician. Don't try to remove the control panel yourself. It sits right next to the high-voltage circuit, which stays dangerous even unplugged.",
   },
 
   "microwave-uneven-heating": {
@@ -1200,21 +1187,23 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
       note: "Less often, a failing interlock affected both the turntable and the heating.",
     },
   ],
-  notBroken: [],
+  notBroken: [
+    "A turntable that seemed dead. On that model it can be switched off and on.",
+  ],
   checks: [
-    "Make sure the turntable and its roller ring are seated correctly and turn freely by hand with the door open.",
-    "Use microwave-safe containers only. Metal or foil can cause uneven heating and other problems.",
+    "If yours has a turntable, make sure it and its roller ring are seated correctly and turn freely by hand with the door open.",
+    "Use microwave-safe containers only. Metal or foil can spark and start a fire.",
     "Check that the tray is centered and nothing is blocking it from turning.",
-    "Stir or rotate food partway through cooking if the turntable is working but spots still cook unevenly.",
+    "Until it's repaired, stir or turn the food and check it with a food thermometer in several places. Cold spots can leave food unsafe to serve.",
   ],
   stop:
-    "If the turntable doesn't turn freely by hand, or it still won't turn with a clean roller ring and a properly seated tray, that's the drive motor or coupler, and it needs a technician.",
+    "If the turntable doesn't turn freely by hand, or it still won't turn with a clean roller ring and a properly seated tray, that's usually the drive motor or coupler, and it needs a technician.",
   },
 
   // ---- Audio (written from ticket packs, see DECISIONS.md 2026-09-23) ----
   "receiver-no-power": {
     tldr:
-      "Check the speaker wiring before assuming the receiver has failed. A short or a stray strand of bare speaker wire is one of the most common reasons a receiver drops into protect mode and won't power back on, and disconnecting the speakers to test is often enough to tell wiring apart from a real fault. When it is the receiver itself, our records point most often to the power supply or the output stage, and parts for older or discontinued models aren't always available.",
+      "Check the speaker wiring before assuming the receiver has failed. A short or a stray strand of bare speaker wire can put a receiver into protect mode, and testing with the speakers disconnected helps tell wiring apart from a real fault. When it is the receiver itself, our records point most often to the power supply or the output stage, and parts for older or discontinued models aren't always available.",
     causes: [
       {
         name: "Power supply",
@@ -1229,14 +1218,11 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
         note: "Reseating a connector or resoldering a joint has fixed units that looked like a bigger failure. It's worth ruling out before assuming a part needs replacing.",
       },
     ],
-    notBroken: [
-      "More than one 'won't power on' call in our records turned out to be a receiver in protect mode from a shorted or miswired speaker connection. Disconnecting the speakers and testing again showed the receiver itself was fine.",
-      "One unit that seemed stuck in protect mode tested clean after running for two full days on the bench. No part was needed.",
-    ],
+    notBroken: [],
     checks: [
-      "Unplug the receiver for a full minute, then plug it back in and try powering on with no speakers connected.",
-      "Check every speaker wire connection for a stray strand of bare wire touching the wrong terminal or the cabinet, which can short two connections together.",
-      "Try each speaker one at a time on a single channel to see whether the protect condition follows a specific speaker or cable.",
+      "If it's a tube amp, skip this test. Running one without speakers can damage it. Otherwise, unplug the receiver and disconnect every speaker wire. Wait a full minute, then plug it in and try it with no speakers connected.",
+      "With it unplugged again, look at each speaker wire for a stray strand of bare wire touching the wrong terminal or the cabinet.",
+      "If it runs without speakers, switch it off and add them back one at a time, unplugging it before you touch each wire. If it trips again, the last speaker or cable is the suspect.",
       "Confirm the outlet is actually powered, and try a different outlet.",
     ],
     stop:
@@ -1245,7 +1231,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "receiver-one-channel": {
     tldr:
-      "Before assuming a channel has failed, swap the left and right speaker cables at the receiver to see whether the dead side follows the cable or stays on the same channel. In our records, several 'one channel is out' calls tested fine on both sides once the cables, the balance and mode settings, and the speakers themselves were ruled out. When a channel really is out, it's usually a blown fuse, a cracked solder joint, or a worn switch on that channel's circuit.",
+      "Before assuming a channel has failed, unplug the receiver and swap the left and right speaker wires at the back. If the same speaker stays silent, it's that speaker or its wire. If the silence moves to the other speaker, it's the receiver or the source. In our records, some of these units played fine on both sides once they were on the bench. When a channel really is out, it's usually a blown fuse, a cracked solder joint, or a worn switch on that channel's circuit.",
     causes: [
       {
         name: "Blown fuse or cracked solder joint",
@@ -1265,13 +1251,12 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
       },
     ],
     notBroken: [
-      "A balance control set toward one side, or a stereo/mono mode switch in the wrong position, made only one speaker play. Both channels worked once the controls were checked.",
-      "More than one unit tested clean on both channels after an extended run on the bench, with the original complaint never reproducing.",
+      "Units that played clean from every speaker once they were on the bench.",
     ],
     checks: [
-      "Swap the left and right speaker cables at the back of the receiver. If the dead side follows the cable, the cable or speaker is at fault, not the receiver.",
+      "With the receiver unplugged, swap the left and right speaker wires at the back, then try again. If the same speaker is still silent, that speaker or its wire is at fault. If the other speaker goes silent instead, it's the receiver or the source.",
       "Check the balance control is centered and the speaker A/B or stereo/mono mode is set the way you expect.",
-      "Check each speaker wire connection for a loose strand touching the wrong terminal or the chassis.",
+      "While it's unplugged, check each speaker wire for a loose strand touching the wrong terminal or the metal case.",
       "Try a different input source on the same channel to rule out the source itself.",
     ],
     stop:
@@ -1300,17 +1285,16 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
       },
     ],
     notBroken: [
-      "Several 'crackling' or 'cutting out' complaints tested clean, with no dropout at all after a day or more of continuous running on the bench.",
-      "One unit's radio reception that had been fading in and out for weeks tested clean for 24 hours straight, with no cause found.",
+      "Units that ran for a day or more on the bench without a single dropout.",
     ],
     checks: [
-      "Check every speaker wire and input cable connection, and reseat anything that isn't fully plugged in.",
+      "With the unit unplugged, check every speaker wire and input cable, and reseat anything that isn't fully plugged in.",
       "Try a different input source and a different input jack to see if the problem follows the source or the receiver.",
-      "Gently work the volume, tuning and power controls while listening. If the sound cuts with the movement, that points to the control itself.",
+      "Start with the volume low. Gently work the volume, tuning and power controls while listening. If the sound cuts with the movement, that points to the control itself.",
       "If a turntable is involved, check its ground wire is attached to the ground post, not left loose.",
     ],
     stop:
-      "If the problem is inside the unit rather than the cables or controls, stop there. Testing capacitors and solder joints means opening the chassis, which stays at mains voltage and holds a charge in the capacitors even unplugged.",
+      "If the problem is inside the unit rather than the cables or controls, stop there. Testing capacitors and solder joints means opening the case, and the capacitors inside can hold a dangerous charge even after it's unplugged.",
   },
 
   "phono-hum": {
@@ -1333,12 +1317,12 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     notBroken: [],
     checks: [
       "Check that the turntable's ground wire is connected to the receiver, amp or preamp's ground post, not dangling loose.",
-      "Make sure the turntable is plugged into the phono input, not a line or aux input, if the unit has both. A phono signal needs that input's extra amplification.",
-      "Reseat the RCA cables at both ends. A loose or corroded connection is a common source of hum.",
+      "Match the input to the turntable. If it has its own built-in preamp switched on, use a line or aux input. If it doesn't, it needs the phono input.",
+      "Switch everything off first, then reseat the RCA cables at both ends. A loose or corroded connection is a common source of hum.",
       "Try a different set of interconnect cables if you have them, to rule out a bad cable.",
     ],
     stop:
-      "If the hum is still there with a solid ground connection and the right input selected, stop there. Testing capacitors on the preamp board means opening the chassis, and that can hold a charge even unplugged.",
+      "If the hum is still there with a solid ground connection and the right input selected, stop there. Testing the preamp board means opening the case, and parts inside can hold a charge even after it's unplugged.",
   },
 
   "amp-distortion": {
@@ -1363,17 +1347,17 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
       },
     ],
     notBroken: [
-      "More than one distortion or crackling complaint tested clean, with nothing found after a day or more of continuous running.",
-      "One unit with distorted audio just needed its controls cleaned. The circuit itself was fine.",
+      "Dirty controls. Cleaning them cleared up the sound.",
+      "A unit that ran for two days straight with no distortion at all.",
     ],
     checks: [
-      "Clean the volume, tone and input selector controls, or work them back and forth several times. Dirt and oxidation on the contacts is a common cause.",
+      "With the amp switched off, turn the volume, tone and input controls through their whole range several times. Dirt and oxidation on the contacts is a common cause. Set the volume back to low before you switch it on. Don't spray anything inside.",
       "Try a different input source and a different set of cables to see if the distortion follows the source.",
-      "Check the speaker wire connections for a loose strand or a partial short.",
-      "Note the volume level where the distortion starts. If it's only at high volume, that narrows it toward the output stage.",
+      "With the amp unplugged, check the speaker wires for a loose strand touching anything it shouldn't.",
+      "Note the volume level where the distortion starts, and turn it down. Playing distorted sound loud can damage the speakers.",
     ],
     stop:
-      "If cleaning the controls and swapping sources and cables doesn't clear it up, stop there. The output stage and its capacitors are inside the chassis, which stays at mains voltage and holds a charge even unplugged.",
+      "If cleaning the controls and swapping sources and cables doesn't clear it up, stop there. The output stage is inside the case, and its capacitors can hold a dangerous charge even after it's unplugged.",
   },
 
   "turntable-speed": {
@@ -1423,7 +1407,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     ],
     notBroken: [],
     checks: [
-      "Check the stylus for visible wear, damage or dust buildup, and replace it if it's worn or the wrong one for your cartridge.",
+      "Check the stylus for visible wear, damage or dust buildup, and replace it if it's worn or the wrong one for your cartridge. A worn tip is hard to see, so if you don't know its age, have it checked before you play a record you care about.",
       "Check the tracking force is set to what the cartridge manufacturer recommends in the manual. Too light a tracking force is a common cause of skipping.",
       "Make sure the turntable is level. An unlevel platter can cause the tonearm to drift toward one side.",
       "Clean the record itself. Dust and debris in the groove can cause skipping that has nothing to do with the turntable.",
@@ -1453,9 +1437,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
         note: "Some turntables won't run unless a tonearm switch is in the right position. A failed switch here can look exactly like a dead motor, and the part isn't always available on older units.",
       },
     ],
-    notBroken: [
-      "At least one 'won't spin' call tested fine once the mechanism was run on the bench, with no fault found and no part needed.",
-    ],
+    notBroken: [],
     checks: [
       "Check the belt, if it has one, is seated on the motor pulley and platter, and isn't broken, stretched or slipped off.",
       "Turn the platter by hand with the power off. It should spin freely; heavy resistance points to a mechanism that needs cleaning, not a dead motor.",

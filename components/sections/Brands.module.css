@@ -39,6 +39,14 @@
   line-height: var(--lh-base);
 }
 
+.lede a {
+  color: var(--color-text);
+  font-weight: var(--fw-bold);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 3px;
+}
+
 /* Parts-manifest grid — authorized brands read as a spec sheet, not a pill
    cloud. Hairline cells, monospace index, scrolls like an instrument readout. */
 .ticker {
@@ -89,7 +97,7 @@
   align-items: center;
   gap: var(--sp-2);
   min-height: var(--tap-min);
-  margin-top: var(--sp-6);
+  margin: var(--sp-6) var(--sp-8) 0 0;
   font-weight: var(--fw-bold);
   color: var(--color-accent-text);
 }

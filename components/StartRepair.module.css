@@ -161,12 +161,15 @@
 .more {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-6);
-  margin-top: var(--sp-3);
+  gap: 0 var(--sp-6);
+  margin-top: var(--sp-2);
   font-size: var(--fs-sm);
 }
 
 .more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
   color: var(--color-accent-text);
   text-decoration: underline;
   text-underline-offset: 3px;

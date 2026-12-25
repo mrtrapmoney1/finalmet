@@ -26,7 +26,14 @@
   }
 }
 
+@media (max-width: 374px) {
+  .bar .brandText {
+    font-size: var(--fs-sm);
+  }
+}
+
 .brand {
+  composes: tap from global;
   display: inline-flex;
   align-items: center;
   gap: var(--sp-3);
@@ -171,14 +178,22 @@
 /* Mobile menu. It sits in the sticky header, so it scrolls itself: on a phone
    held sideways it is taller than the screen. */
 .mobileNav {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
   max-height: calc(100dvh - 4.5rem);
   overflow-y: auto;
   overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   padding: var(--sp-4) var(--container-pad) var(--sp-8);
-  border-top: 1px solid var(--color-border);
+  border-block: 1px solid var(--color-border);
   background: var(--color-bg);
+}
+
+.mobileNav[data-open="false"] {
+  visibility: hidden;
 }
 
 .mobileLink {
@@ -285,7 +300,8 @@
 
 @media (min-width: 1000px) {
   .callNow,
-  .toggle {
+  .toggle,
+  .mobileNav {
     display: none;
   }
   .desktopNav {

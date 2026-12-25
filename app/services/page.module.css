@@ -138,6 +138,7 @@
 }
 
 .rowLink {
+  composes: tap from global;
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);

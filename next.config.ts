@@ -42,7 +42,6 @@ const LEGACY_REDIRECTS = [
   { source: "/index.php", destination: "/" },
   { source: "/home", destination: "/" },
   { source: "/warranty", destination: "/home-warranty" },
-  { source: "/partners", destination: "/home-warranty" },
   { source: "/troubleshooting/:path*", destination: "/fix" },
   { source: "/products/:path*", destination: "/appliance" },
   { source: "/appliance-repair-:city", destination: "/service-area" },

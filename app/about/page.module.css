@@ -6,7 +6,7 @@
 
 .heroInner {
   max-width: 46rem;
-  padding-block: clamp(var(--sp-16), 8vw, var(--sp-32));
+  padding-block: clamp(var(--sp-8), 8vw, var(--sp-32));
 }
 
 .heroEyebrow {
@@ -55,6 +55,7 @@
 
 /* Matches the hero credential strip: a verifiable badge links to its proof. */
 .heroCredLink {
+  composes: tap from global;
   color: inherit;
   text-decoration: underline dotted var(--color-border-strong);
   text-underline-offset: 0.35em;
@@ -158,6 +159,14 @@
   line-height: var(--lh-base);
   margin-bottom: var(--sp-5);
   max-width: 42rem;
+}
+
+.storyBody a {
+  color: var(--color-text);
+  font-weight: var(--fw-bold);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 3px;
 }
 
 .storyLink {

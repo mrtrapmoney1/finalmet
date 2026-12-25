@@ -2,10 +2,11 @@ import Link from "next/link";
 import { BUSINESS } from "@/lib/business";
 import { GLOSSARY, GLOSSARY_CATEGORIES, glossaryByCategory } from "@/lib/glossary";
 import { pageMeta } from "@/lib/seo";
-import { jsonLdScript } from "@/lib/schema";
+import { breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { CTA } from "@/components/sections/CTA";
+import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import { ServiceLinks } from "@/components/ServiceLinks";
 import styles from "./page.module.css";
 
@@ -37,14 +38,19 @@ function glossaryJsonLd() {
   };
 }
 
+const trail: Crumb[] = [
+  { name: "Home", path: "" },
+  { name: "Glossary", path: "/glossary" },
+];
+
 export default function GlossaryPage() {
   return (
     <>
-      <script {...jsonLdScript(glossaryJsonLd())} />
+      <script {...jsonLdScript(glossaryJsonLd(), breadcrumbJsonLd(trail))} />
 
       <section className={styles.hero}>
         <div className={`container ${styles.heroInner}`}>
-          <p className={`eyebrow ${styles.heroEyebrow}`}>Plain English</p>
+          <Breadcrumbs trail={trail} />
           <h1 className={`${styles.heroTitle} display`}>
             What the words mean<span className="dot">.</span>
           </h1>

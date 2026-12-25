@@ -25,7 +25,7 @@
   to { transform: translate3d(-4%, 4%, 0) scale(1.12); }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (max-width: 759px) {
   .glow { animation: none; }
 }
 

@@ -18,7 +18,8 @@ export function Brands() {
           </h2>
           <p className={styles.lede}>
             Factory authorization means direct access to original manufacturer
-            parts and service documentation.
+            parts and service documentation. We order parts through{" "}
+            <Link href="/parts#marcone">Marcone</Link> and <Link href="/parts#encompass">Encompass</Link>.
           </p>
         </div>
 
@@ -27,6 +28,10 @@ export function Brands() {
       <div className={`container ${styles.inner}`}>
         <Link href="/home-warranty#coverage-map" className={styles.coverage}>
           Which warranty goes with your brand?
+          <Icon name="arrow" size={18} />
+        </Link>
+        <Link href="/partners" className={styles.coverage}>
+          Who we work with
           <Icon name="arrow" size={18} />
         </Link>
       </div>

@@ -45,6 +45,10 @@ export default function RepairGuidesPage() {
             Not sure it&apos;s broken? Is this normal?
             <Icon name="arrow" size={16} />
           </Link>
+          <Link href="/blog" className={styles.normalLink}>
+            Who pays, and what to try first: the blog
+            <Icon name="arrow" size={16} />
+          </Link>
         </div>
       </section>
 

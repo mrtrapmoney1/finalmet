@@ -7,6 +7,8 @@ import { MotionRoot } from "@/components/motion/MotionRoot";
 import { Analytics } from "@/components/Analytics";
 import { ConversionEvents } from "@/components/ConversionEvents";
 import { BUSINESS, START_REPAIR } from "@/lib/business";
+import { MSA } from "@/lib/partners";
+import { img } from "@/lib/images";
 import { jsonLdScript } from "@/lib/schema";
 import { SERVED_CITIES, SERVED_COUNTIES } from "@/lib/service-area";
 import { assertContentRules } from "@/lib/content-rules";
@@ -65,6 +67,9 @@ function localBusinessJsonLd() {
     description:
       "Factory-authorized appliance, TV, audio, and commercial microwave repair in Lincoln, NE. Serving Nebraska since 1947.",
     url: BUSINESS.url,
+    image: `${BUSINESS.url}${img("storefront").src}`,
+    logo: `${BUSINESS.url}/icons/mark-512.png`,
+    memberOf: { "@type": "Organization", name: MSA.name, url: MSA.url },
     telephone: BUSINESS.phoneIntl,
     faxNumber: BUSINESS.faxIntl,
     foundingDate: String(BUSINESS.founded),

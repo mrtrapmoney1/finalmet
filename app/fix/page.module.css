@@ -5,7 +5,7 @@
 
 .heroInner {
   max-width: 46rem;
-  padding-block: clamp(var(--sp-12), 6vw, var(--sp-20));
+  padding-block: clamp(var(--sp-8), 6vw, var(--sp-20));
 }
 
 .title {
@@ -57,6 +57,7 @@
 }
 
 .link {
+  composes: tap from global;
   display: block;
   color: var(--color-text);
 }
@@ -94,10 +95,11 @@
 }
 
 .normalLink {
+  composes: tap from global;
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
-  margin-top: var(--sp-6);
+  margin: var(--sp-6) var(--sp-6) 0 0;
   font-weight: var(--fw-bold);
   color: var(--color-accent-text);
   text-decoration: underline;

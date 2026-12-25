@@ -25,7 +25,7 @@ export function ServicesGrid() {
           </h2>
           <p className={styles.lede}>
             Four kinds of customer. We go to the house for appliances;
-            everything else gets fixed at the shop.
+            everything else is repaired at the shop.
           </p>
         </div>
 

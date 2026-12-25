@@ -6,7 +6,7 @@
 
 .heroInner {
   max-width: 46rem;
-  padding-block: clamp(var(--sp-16), 8vw, var(--sp-32));
+  padding-block: clamp(var(--sp-8), 8vw, var(--sp-32));
 }
 
 .heroEyebrow {
@@ -145,6 +145,7 @@
 }
 
 .termLink {
+  composes: tap from global;
   font-size: var(--fs-base);
   font-weight: var(--fw-bold);
   color: var(--color-accent-text);
@@ -206,6 +207,7 @@
 .brand {
   display: inline-flex;
   align-items: center;
+  min-height: var(--tap-min);
   font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
   color: var(--color-text);
@@ -213,6 +215,17 @@
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
+}
+
+.brand:has(.cardLink) {
+  padding: 0;
+}
+
+.brand .cardLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding-inline: var(--sp-4);
 }
 
 @media (min-width: 900px) {
@@ -250,9 +263,15 @@
 .brandLinks {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-3) var(--sp-5);
-  margin-top: var(--sp-4);
+  gap: 0 var(--sp-5);
+  margin-top: var(--sp-3);
   font-size: var(--fs-sm);
+}
+
+.brandLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
 }
 
 .relatedHead {
@@ -308,11 +327,12 @@
 .moreFoot {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-4) var(--sp-8);
+  gap: var(--sp-6) var(--sp-8);
   margin-top: var(--sp-8);
 }
 
 .moreFootLink {
+  composes: tap from global;
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
@@ -454,6 +474,7 @@
 }
 
 .causeName {
+  composes: tap from global;
   font-size: var(--fs-xl);
   font-weight: var(--fw-bold);
   color: var(--color-text);

@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { BUSINESS } from "@/lib/business";
+import { BOLT_PATH, MARK_BOX } from "@/lib/brand-mark";
 
 // Dynamic 1200x630 social share image (also used as the Twitter card image).
 // Pure code — no external font or asset needed; matches the brand red on ink.
@@ -37,12 +38,11 @@ export default function OpengraphImage() {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: 40,
-              fontWeight: 800,
-              color: "#fff",
             }}
           >
-            M
+            <svg width="50" height="50" viewBox={`0 0 ${MARK_BOX} ${MARK_BOX}`}>
+              <path d={BOLT_PATH} fill="#fff" />
+            </svg>
           </div>
           <div style={{ fontSize: 30, fontWeight: 700 }}>{BUSINESS.name}</div>
         </div>

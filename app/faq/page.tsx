@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { BUSINESS } from "@/lib/business";
 import { pageMeta } from "@/lib/seo";
-import { faqJsonLd, jsonLdScript } from "@/lib/schema";
+import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/schema";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Figure } from "@/components/ui/Figure";
 import { CTA } from "@/components/sections/CTA";
+import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import { ServiceLinks } from "@/components/ServiceLinks";
 import { FaqHashOpener } from "@/components/FaqHashOpener";
 import styles from "./page.module.css";
@@ -33,19 +34,19 @@ const FAQS: Faq[] = [
   },
   {
     q: "What does a diagnostic cost?",
-    a: `If a home warranty, extended plan, or manufacturer warranty covers it, the diagnostic is typically free. Otherwise: shop drop-off diagnostics (TV, audio, commercial microwave) are ${BUSINESS.diagnostic.dropOff}. In-home appliance diagnostics are ${BUSINESS.diagnostic.inHomeLincolnOmaha} in the Lincoln/Omaha area and ${BUSINESS.diagnostic.inHomeExtended} in the extended coverage area. Either way, the fee is applied toward your repair if you choose to proceed.`,
+    a: `If a home warranty, extended plan, or manufacturer warranty covers it, the diagnostic is typically free, though a plan may charge its own service fee or deductible. Otherwise: shop drop-off diagnostics (TV, audio, commercial microwave) are ${BUSINESS.diagnostic.dropOff}. In-home appliance diagnostics are ${BUSINESS.diagnostic.inHomeLincolnOmaha} in the Lincoln/Omaha area and ${BUSINESS.diagnostic.inHomeExtended} in the extended coverage area. If you go ahead with the repair, the fee comes off the total. If you decide not to, it normally still applies, because it pays for the diagnosis. We can make accommodations in certain circumstances, so please ask.`,
   },
   {
     q: "Will I get an estimate before any work is done?",
-    a: "Yes. You always receive a written estimate covering parts and labor before any repair begins. Nothing moves forward without your approval, so there are no surprise charges. On an out-of-pocket repair, expect the OEM part itself, not labor, to usually be the larger share of that estimate.",
+    a: "Yes. You always receive a written estimate covering parts and labor before any repair begins. Nothing moves forward without your approval. If we find something else along the way, we ask you first. On an out-of-pocket repair, expect the OEM part itself, not labor, to usually be the larger share of that estimate.",
   },
   {
     q: "Do you use original manufacturer parts?",
-    a: "Yes. As a factory-authorized service center we repair with original manufacturer (OEM) parts and service documentation for the brands we carry, no aftermarket substitutes.",
+    a: "Yes, for the brands we're authorized to service we repair with original manufacturer (OEM) parts and service documentation. Older audio gear is the exception: some originals are no longer made, so a belt, capacitor or transistor may be a matching part instead. Ask, and we'll tell you what goes in.",
   },
   {
     q: "Do you offer in-home service for TVs and audio gear?",
-    a: "Appliances are our only in-home category. TVs, audio equipment and commercial microwaves are board-level repairs handled at our Lincoln shop. TVs and audio gear come in as drop-offs; a commercial microwave can be dropped off or picked up from your location.",
+    a: "Appliances are our only in-home category. TVs, audio equipment and commercial microwaves are repaired on the bench at our Lincoln shop. TVs and audio gear come in as drop-offs; a commercial microwave can be dropped off or picked up from your location.",
   },
   {
     q: "How long does audio repair take?",
@@ -54,11 +55,11 @@ const FAQS: Faq[] = [
   },
   {
     q: "Is the repair covered by a warranty?",
-    a: "Out-of-pocket repairs are backed by a 30-day parts-and-labor warranty, covering defective OEM parts we installed and recurrence of the same issue due to our workmanship. Coverage on manufacturer-warranty or extended-plan repairs follows the terms of that plan.",
+    a: "Out-of-pocket repairs are backed by a 30-day parts-and-labor warranty, covering defective OEM parts we installed and recurrence of the same issue due to our workmanship. It doesn't cover misuse, power-surge damage, a new unrelated failure, or consumables such as filters, bulbs and belts. Coverage on manufacturer-warranty or extended-plan repairs follows the terms of that plan.",
   },
   {
     q: "Can you work with my home warranty or extended plan?",
-    a: "Yes. From in-home appliance claims to extended plans like SquareTrade, we can help put your coverage to work. Approvals and coverage are determined by your warranty provider.",
+    a: "Often, yes. We repair on claims from several plan companies, including SquareTrade (Allstate) and Asurion. Your plan decides what's covered and who it sends, so open the claim first, wait for approval, and ask whether you can request us.",
     link: { href: "/home-warranty", label: "How warranty service works" },
   },
   {
@@ -78,15 +79,20 @@ const FAQS: Faq[] = [
   },
 ];
 
+const trail: Crumb[] = [
+  { name: "Home", path: "" },
+  { name: "FAQ", path: "/faq" },
+];
+
 export default function FaqPage() {
   return (
     <>
-      <script {...jsonLdScript(faqJsonLd(FAQS))} />
+      <script {...jsonLdScript(faqJsonLd(FAQS), breadcrumbJsonLd(trail))} />
       <FaqHashOpener />
       <section className={`section ${styles.wrap}`}>
         <div className={`container ${styles.grid}`}>
           <div className={styles.aside}>
-            <p className="eyebrow">Frequently Asked</p>
+            <Breadcrumbs trail={trail} />
             <h1 className={`${styles.title} display`}>
               Answers, straight up<span className="dot">.</span>
             </h1>

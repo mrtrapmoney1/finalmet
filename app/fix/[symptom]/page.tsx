@@ -6,6 +6,7 @@ import { SYMPTOMS, symptomBySlug, symptomsByService, type Symptom } from "@/lib/
 import { APPLIANCE_TYPES } from "@/lib/brands";
 import { glossaryBySlug } from "@/lib/glossary";
 import { FIELD_NOTES, fieldNoteFor } from "@/lib/field-notes";
+import { termLinker } from "@/lib/autolink";
 import { SAMPLE, SAMPLE_PHRASE, paceDisplay } from "@/lib/shares";
 import { pageMeta } from "@/lib/seo";
 import { serviceJsonLd, breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
@@ -14,6 +15,8 @@ import { OpenHelper } from "@/components/helper/OpenHelper";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { CTA, ctaBodyFor } from "@/components/sections/CTA";
+import { FromTheBlog } from "@/components/content/FromTheBlog";
+import { LinkedText } from "@/components/content/LinkedText";
 import { ShareBars } from "@/components/content/ShareBars";
 import type { ImageName } from "@/lib/images";
 import styles from "@/components/content/GuidePage.module.css";
@@ -127,6 +130,12 @@ export default async function SymptomPage({
       : APPLIANCE_TYPES.find((a) => a.symptoms.includes(symptom.slug));
   const label = symptom.label.charAt(0).toLowerCase() + symptom.label.slice(1);
 
+  // Terms are linked in reading order: the causes first, then the rest.
+  const link = termLinker(symptom.service);
+  const linked = (text: string) => <LinkedText>{link(text)}</LinkedText>;
+  const causeRows = (note?.causes ?? []).map((c) => ({ label: c.name, share: c.share, note: linked(c.note) }));
+  const notBroken = (note?.notBroken ?? []).map((text) => ({ text, linked: linked(text) }));
+
   // One trail drives the visible <Breadcrumbs> and the JSON-LD both.
   const trail: Crumb[] = [
     { name: "Home", path: "" },
@@ -208,7 +217,7 @@ export default async function SymptomPage({
               </div>
               <div className={styles.metaItem}>
                 <dt className={styles.metaLabel}>What it costs</dt>
-                <dd className={styles.metaValue}>Free if covered</dd>
+                <dd className={styles.metaValue}>Usually free if covered</dd>
               </div>
               {isAudio && (
                 <div className={styles.metaItem}>
@@ -264,27 +273,30 @@ export default async function SymptomPage({
               </h2>
               <p className={`${styles.lede} reveal`}>
                 {note.repaired
-                  ? `When a “${label}” repair needed parts in our ${SAMPLE.year} sample, this is what it involved, most common first. One repair often needs more than one part, so the shares add up to more than 100%.`
-                  : `We see “${label}” less often, too few repairs to rank. These are the causes our technicians' notes point to.`}
+                  ? `When “${label}” repairs needed parts in our ${SAMPLE.year} sample, this is what they involved, most common first. One repair often needs more than one part, so the shares add up to more than 100%.`
+                  : `We see “${label}” less often, too few repairs to put numbers on. These are the causes our technicians' notes point to.`}
               </p>
 
               <div className={styles.findingsGrid}>
                 <ShareBars
                   sample={note.repaired ?? 0}
-                  rows={note.causes.map((c) => ({ label: c.name, share: c.share, note: c.note }))}
+                  rows={causeRows}
                 />
 
                 {note.notBroken.length > 0 && (
                 <div className={`${styles.notBroken} reveal`}>
                   <h3 className={styles.h3}>Sometimes it isn&apos;t broken</h3>
                   <p className={styles.notBrokenLede}>
-                    {`Real “${label}” calls where the fix needed no new part:`}
+                    {`What our technicians have also found on “${label}” calls, besides a failed part:`}
                   </p>
                   <ul className={styles.notBrokenList}>
-                    {note.notBroken.map((n) => (
-                      <li key={n}>{n}</li>
+                    {notBroken.map((n) => (
+                      <li key={n.text}>{n.linked}</li>
                     ))}
                   </ul>
+                  <Link href="/is-this-normal" className={styles.termLink}>
+                    What else is normal?
+                  </Link>
                 </div>
                 )}
               </div>
@@ -350,7 +362,7 @@ export default async function SymptomPage({
           <div className={`${styles.card} reveal`}>
             <p className={styles.cardLabel}>Diagnostic fee</p>
             <p className={styles.cardNote}>
-              {`Calling about “${label}”? Under a warranty or manufacturer plan, the diagnostic fee is typically covered; otherwise it's applied toward the repair if you go ahead. `}
+              {`Calling about “${label}”? Under a warranty or plan it's typically free to you, though a plan may charge its own service fee. Otherwise it's applied toward the repair if you go ahead. `}
               <Link href="/home-warranty" className={styles.cardLink}>
                 Check your coverage
               </Link>
@@ -418,6 +430,7 @@ export default async function SymptomPage({
                   <Icon name="arrow" size={16} />
                 </Link>
               )}
+              <FromTheBlog path={`/fix/${symptom.slug}`} />
             </div>
           </div>
         </section>

@@ -3,10 +3,12 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { BUSINESS } from "@/lib/business";
 import { RETAILERS, RETAILER_DISCLAIMER, retailerBySlug } from "@/lib/retailers";
+import { photoForRetailer } from "@/lib/photos";
 import { SAMPLE, mixDisplay } from "@/lib/shares";
 import { ShareBars } from "@/components/content/ShareBars";
 import { pageMeta } from "@/lib/seo";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
+import { FromTheBlog } from "@/components/content/FromTheBlog";
 import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -95,8 +97,8 @@ export default async function RetailerPage({ params }: Params) {
             )}
             <p className={styles.method}>
               From a sample of our {SAMPLE.year} repair tickets that name {r.name} as where the item
-              was bought. Most tickets leave that field blank, so this shows the mix, not how many{" "}
-              {r.name} appliances we fix, and appliances under 20 {r.name}{" "}tickets aren&apos;t listed.
+              was bought. Most tickets leave that field blank, so this shows the mix, not how many
+              appliances from {r.name} we fix. Appliances with too few tickets to rank aren&apos;t listed.
             </p>
           </div>
         </section>
@@ -108,7 +110,7 @@ export default async function RetailerPage({ params }: Params) {
             Bought a brand we&apos;re authorized for at {r.name}<span className="dot">?</span>
           </h2>
           <p className={`${styles.lede} reveal`}>
-            {`Where you bought it doesn't change the brand's warranty. If your ${r.name} appliance is from a brand we're authorized for, its manufacturer can send the warranty repair to us. `}
+            {`Where you bought it doesn't change the brand's warranty. If the appliance you bought at ${r.name} is from a brand we're authorized for, its manufacturer can send the warranty repair to us. `}
             <Link href="/brands" className={styles.cardLink}>
               Which brands
             </Link>
@@ -122,11 +124,12 @@ export default async function RetailerPage({ params }: Params) {
                 <Icon name="arrow" size={16} />
               </Link>
             ))}
+            <FromTheBlog path={`/bought-at/${r.slug}`} />
           </div>
         </div>
       </section>
 
-      <CTA photo="kitchen" />
+      <CTA photo={photoForRetailer(r.slug)} />
     </>
   );
 }

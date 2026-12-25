@@ -7,6 +7,7 @@ import { CTA, ctaBodyFor } from "@/components/sections/CTA";
 import { DiagnosticSlider } from "@/components/DiagnosticSlider";
 import { ServiceLinks } from "@/components/ServiceLinks";
 import { serviceJsonLd, breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
+import { FromTheBlog } from "@/components/content/FromTheBlog";
 import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import type { ImageName } from "@/lib/images";
 import { cssVars } from "@/lib/css-vars";
@@ -17,13 +18,13 @@ import styles from "./ServiceDetail.module.css";
 const PHOTO_BY_SLUG: Record<string, ImageName> = {
   appliance: "washer",
   tv: "tv-living",
-  commercial: "kitchen",
+  commercial: "commercial-kitchen",
   audio: "stereo-receiver",
 };
 
 const CTA_PHOTO_BY_SLUG: Record<string, ImageName> = {
-  appliance: "kitchen",
-  tv: "tv-couch",
+  appliance: "kitchen-set",
+  tv: "sports-bar",
   commercial: "restaurant-kitchen",
   audio: "bookshelf-speakers",
 };
@@ -87,14 +88,14 @@ export function ServiceDetail({ slug }: { slug: string }) {
             </div>
             <div className={styles.metaItem}>
               <dt className={styles.metaLabel}>Diagnostic</dt>
-              <dd className={styles.metaValue}>Free if covered</dd>
+              <dd className={styles.metaValue}>Usually free if covered</dd>
             </div>
             <div className={styles.metaItem}>
               <dt className={styles.metaLabel}>
                 {isAudio ? "Turnaround" : "Parts"}
               </dt>
               <dd className={styles.metaValue}>
-                {isAudio ? "1–3 months" : "OEM only"}
+                {isAudio ? "1–3 months" : "Original (OEM)"}
               </dd>
             </div>
             {isTV && (
@@ -124,8 +125,7 @@ export function ServiceDetail({ slug }: { slug: string }) {
               What we actually repair<span className="dot">.</span>
             </h2>
             <p className={styles.lede}>
-              We work at the component and board level, diagnosing to the root
-              cause, not swapping boxes and hoping. A sample of the work this
+              We diagnose to the root cause first, down to the board, instead of swapping parts and hoping. A sample of the work this
               bench handles:
             </p>
           </div>
@@ -174,7 +174,7 @@ export function ServiceDetail({ slug }: { slug: string }) {
               </li>
               <li className={styles.point}>
                 <Icon name="check" size={22} />
-                <span>Repairs completed with original manufacturer parts.</span>
+                <span>{isAudio ? "Original parts where the maker still supplies them. We tell you when a matching part is used instead." : "Repairs completed with original manufacturer parts."}</span>
               </li>
               {isAudio && (
                 <li className={styles.point}>
@@ -223,8 +223,7 @@ export function ServiceDetail({ slug }: { slug: string }) {
           <div className={`${styles.card} reveal`}>
             <p className={styles.cardLabel}>Diagnostic fee</p>
             <p className={styles.cardNote}>
-              Covered by a warranty or manufacturer plan? It&apos;s typically free.
-              Otherwise, applied toward your repair when you choose to proceed.{" "}
+              Covered by a warranty or plan? It&apos;s typically free, though a plan may charge its own service fee. Otherwise it&apos;s applied toward your repair if you go ahead.{" "}
               <Link href="/home-warranty" className={styles.cardLink}>
                 Check your coverage
               </Link>
@@ -266,10 +265,7 @@ export function ServiceDetail({ slug }: { slug: string }) {
               </h2>
               <p className={styles.lede}>
                 A homeowner replacing one living-room TV and a bar running a dozen
-                screens through last call aren&apos;t the same repair. Downtime on
-                yours can mean downtime for a customer&apos;s night. We built the
-                same board-level bench work into a relationship that plans around
-                that.
+                screens through last call aren&apos;t the same repair. A dark screen on a game night costs you more than it costs them. Bring it to the shop, and we diagnose it before you decide.
               </p>
               <ul className={styles.points}>
                 <li className={styles.point}>
@@ -282,15 +278,13 @@ export function ServiceDetail({ slug }: { slug: string }) {
                 <li className={styles.point}>
                   <Icon name="clock" size={22} />
                   <span>
-                    Board-level diagnosis and a written estimate, so you&apos;re
-                    planning around a real timeline, not a guess.
+                    A diagnosis and a written estimate first, so you can compare the repair with a new screen before you spend anything on it.
                   </span>
                 </li>
                 <li className={styles.point}>
                   <Icon name="shield" size={22} />
                   <span>
-                    We&apos;d rather be the shop you call every time a screen acts
-                    up than a one-off fix.
+                    Screens left on one channel or menu all day can get burn-in. Changing what&apos;s on them helps.
                   </span>
                 </li>
               </ul>
@@ -299,8 +293,7 @@ export function ServiceDetail({ slug }: { slug: string }) {
             <div className={`${styles.card} reveal`}>
               <p className={styles.cardLabel}>For your business</p>
               <p className={styles.cardNote}>
-                Tell us how many screens you&apos;re running and where, and
-                we&apos;ll work out a drop-off plan that keeps them covered.
+                Tell us how many screens you have, and the make and model of the one that&apos;s down. We&apos;ll tell you what we need to look at it.
               </p>
               <hr className={styles.cardDivider} />
               <Button href={BUSINESS.phoneHref} variant="accent" size="lg">
@@ -339,6 +332,11 @@ export function ServiceDetail({ slug }: { slug: string }) {
               Check if it&apos;s already covered
               <Icon name="arrow" size={16} />
             </Link>
+            <Link href="/dealers" className={styles.moreFootLink}>
+              Dealers, landlords and businesses
+              <Icon name="arrow" size={16} />
+            </Link>
+            <FromTheBlog path={`/${service.slug}`} />
           </div>
         </div>
       </section>

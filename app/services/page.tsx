@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { BUSINESS, SERVICES, deliveryLabel } from "@/lib/business";
 import { pageMeta } from "@/lib/seo";
+import { breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
+import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Figure } from "@/components/ui/Figure";
@@ -29,12 +31,18 @@ const ICON_BY_SLUG: Record<string, IconName> = {
   audio: "speaker",
 };
 
+const trail: Crumb[] = [
+  { name: "Home", path: "" },
+  { name: "Services", path: "/services" },
+];
+
 export default function ServicesPage() {
   return (
     <>
+      <script {...jsonLdScript(breadcrumbJsonLd(trail))} />
       <section className={styles.head}>
         <div className={`container ${styles.headInner}`}>
-          <p className={`eyebrow ${styles.eyebrow}`}>What We Repair</p>
+          <Breadcrumbs trail={trail} />
           <h1 className={`${styles.title} display`}>
             Built to get it right<span className="dot">.</span>
           </h1>
@@ -43,7 +51,7 @@ export default function ServicesPage() {
             manufacturer parts. In-home for appliances; shop drop-off for TVs, audio
             and commercial microwaves.
           </p>
-          <p className={styles.headMeta}>4 specialties, 13+ authorized brands, OEM parts only</p>
+          <p className={styles.headMeta}>4 specialties, 13+ authorized brands</p>
           <Button href={BUSINESS.phoneHref} variant="accent" size="lg" className={styles.headCall}>
             <Icon name="phone" size={20} />
             Call {BUSINESS.phone}
@@ -76,7 +84,7 @@ export default function ServicesPage() {
                     ))}
                   </ul>
                   <Link href={`/${s.slug}`} className={styles.rowLink}>
-                    Learn more about {s.title.toLowerCase()}
+                    See {s.slug === "tv" ? "TV repair" : s.title.toLowerCase()}
                     <Icon name="arrow" size={16} />
                   </Link>
                 </div>

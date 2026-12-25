@@ -7,8 +7,10 @@ import { fieldNoteFor } from "@/lib/field-notes";
 import { APPLIANCE_TYPES, BRANDS, appliancePagesFor, symptomsFor, joinList, type ApplianceType } from "@/lib/brands";
 import { SERVICE_AREA_PAGES } from "@/lib/service-area";
 import { SAMPLE, shareDisplay } from "@/lib/shares";
+import { photoForAppliance } from "@/lib/photos";
 import { pageMeta } from "@/lib/seo";
 import { brandServiceJsonLd, breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
+import { FromTheBlog } from "@/components/content/FromTheBlog";
 import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -124,14 +126,14 @@ export default async function ApplianceTypePage({ params }: { params: Promise<{ 
             <div className={styles.metaItem}>
               <dt className={styles.metaLabel}>What it costs</dt>
               <dd className={styles.metaValue}>
-                <Link href="/home-warranty" className={styles.cardLink}>
-                  Free if covered
+                <Link href="/home-warranty" className={`${styles.cardLink} tap`}>
+                  Usually free if covered
                 </Link>
               </dd>
             </div>
             <div className={styles.metaItem}>
               <dt className={styles.metaLabel}>Parts</dt>
-              <dd className={styles.metaValue}>OEM only</dd>
+              <dd className={styles.metaValue}>Original (OEM)</dd>
             </div>
           </dl>
         </div>
@@ -173,7 +175,7 @@ export default async function ApplianceTypePage({ params }: { params: Promise<{ 
           <div className="container">
             <div className={`${styles.notBroken} reveal`}>
               <h2 id="fine-heading" className={styles.h3}>
-                {sentence} calls where nothing was broken
+                {sentence} calls that didn&apos;t need a new part
               </h2>
               <ul className={styles.notBrokenList}>
                 {notBroken.map((n) => (
@@ -204,6 +206,13 @@ export default async function ApplianceTypePage({ params }: { params: Promise<{ 
                 </li>
               ))}
             </ul>
+            <div className={styles.moreFoot}>
+              <Link href="/is-this-normal" className={styles.moreFootLink}>
+                Is this normal?
+                <Icon name="arrow" size={16} />
+              </Link>
+              <FromTheBlog path={`/appliance/${appliance.slug}-repair`} />
+            </div>
           </div>
           {areaRows.length > 0 && (
             <div className={`${styles.card} reveal`}>
@@ -212,7 +221,7 @@ export default async function ApplianceTypePage({ params }: { params: Promise<{ 
               </p>
               <ShareBars sample={SAMPLE.tickets} rows={areaRows} />
               <p className={styles.cardNote}>
-                <Link href="/service-area" className={styles.cardLink}>
+                <Link href="/service-area" className={`${styles.cardLink} tap`}>
                   Check your zip code
                 </Link>
               </p>
@@ -224,7 +233,7 @@ export default async function ApplianceTypePage({ params }: { params: Promise<{ 
       <CTA
         heading={`${name} down?`}
         body={`Call the shop with the ${item}'s make and what it's doing. We'll book the visit.`}
-        photo="kitchen"
+        photo={photoForAppliance(appliance.slug)}
         item={appliance.slug}
       />
     </>

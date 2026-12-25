@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ brand: st
   if (!brand) return {};
   return pageMeta({
     title: `${brand.name} TV Repair in Lincoln, NE`,
-    description: `Authorized ${brand.name} TV repair at our Lincoln shop: board-level work, walk-in drop-off. ${brand.warranty.summary}`,
+    description: `Authorized ${brand.name} TV repair at our Lincoln shop: tested on the bench, walk-in drop-off. ${brand.warranty.summary}`,
     path: `/tv/${brand.slug}`,
   });
 }
@@ -76,8 +76,8 @@ export default async function TvBrandPage({ params }: { params: Promise<{ brand:
           </h1>
           <p className={styles.tldr}>
             We&apos;re an authorized {brand.name} TV servicer. {brand.name} sets go on our bench in{" "}
-            {BUSINESS.city} for board-level repair: power supply, T-Con, LED driver and main board.
-            Bring it in; we never repair TVs in the home.
+            {BUSINESS.city} for testing and repair: power supply, T-Con, LED driver and main board.
+            Under warranty? Start with the steps below. Otherwise, bring it in; we never repair TVs in the home.
           </p>
           <div className={styles.actions}>
             <Button href={BUSINESS.phoneHref} variant="accent" size="lg">

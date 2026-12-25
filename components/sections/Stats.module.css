@@ -45,6 +45,8 @@
 }
 
 .link {
+  composes: tap from global;
+  display: inline-block;
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }

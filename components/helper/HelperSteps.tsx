@@ -56,7 +56,7 @@ function AskItem(props: StepProps) {
   const { state, data, go } = props;
   return (
     <>
-      <p className={styles.ask}>What&apos;s broken?</p>
+      <p className={styles.ask}>{state.said ? "Which one is it?" : "What's broken?"}</p>
       <Choices
         options={data.items.map((i) => ({ key: i.slug, label: i.label }))}
         onPick={(slug) => go({ ...state, item: slug })}
@@ -66,18 +66,29 @@ function AskItem(props: StepProps) {
   );
 }
 
+const NONE = { key: "", label: "None of these" };
+/** With this few written guides, the rest of the list is shown straight away. */
+const FEW_GUIDES = 3;
+
 function AskProblem(props: StepProps) {
   const { state, data, go } = props;
   // Error codes belong to appliances, not to a TV or a stereo.
   const takesCodes = data.items.find((i) => i.slug === state.item)?.service === "appliance";
   const problems = data.problems.filter((p) => p.item === state.item || (p.item === null && takesCodes));
+  const options = (guide: boolean) =>
+    problems
+      .filter((p) => p.guide === guide)
+      .map((p) => ({ key: p.slug, label: p.short }));
+  const pick = (slug: string) => go(slug ? pickProblem(state, slug, data) : { ...state, outcome: "stuck" });
+  const guides = options(true);
   return (
     <>
-      <p className={styles.ask}>What&apos;s it doing?</p>
-      <Choices
-        options={problems.map((p) => ({ key: p.slug, label: p.item ? p.short : "Showing an error code" }))}
-        onPick={(slug) => go(pickProblem(state, slug, data))}
-      />
+      <p className={styles.ask}>{state.said ? "Which of these is closest?" : "What's it doing?"}</p>
+      <Choices options={guides} onPick={pick} />
+      <details className={styles.more} open={guides.length <= FEW_GUIDES}>
+        <summary>More problems</summary>
+        <Choices options={[...options(false), ...(state.said ? [NONE] : [])]} onPick={pick} />
+      </details>
       <Say {...props} label="Something else? Say it your way" />
     </>
   );
@@ -89,7 +100,7 @@ function Guess({ state, data, go }: StepProps) {
     <>
       <p className={styles.ask}>Is it one of these?</p>
       <Choices
-        options={[...guesses.map((p) => ({ key: p.slug, label: p.label })), { key: "", label: "None of these" }]}
+        options={[...guesses.map((p) => ({ key: p.slug, label: p.label })), NONE]}
         onPick={(slug) => go(slug ? pickProblem(state, slug, data) : { ...state, guesses: null, outcome: "stuck" })}
       />
     </>
@@ -163,7 +174,7 @@ function Danger({ state, go }: StepProps) {
     <div className={styles.danger}>
       <p className={styles.ask}>{DANGER[danger].title}</p>
       <p>{DANGER[danger].body}</p>
-      {danger !== "gas" && (
+      {danger !== "gas" && danger !== "co" && (
         <button type="button" className={styles.choice} onClick={() => go({ ...state, outcome: "stuck" })}>
           It&apos;s off and everyone&apos;s safe
         </button>
@@ -172,7 +183,7 @@ function Danger({ state, go }: StepProps) {
   );
 }
 
-function Check({ state, go, problem }: StepProps & { problem: HelperProblem }) {
+function Check({ state, go, leave, problem }: StepProps & { problem: HelperProblem }) {
   const total = problem.checks.length;
   const check = problem.checks[state.tried];
   const skip = () => go({ ...state, outcome: "stuck" });
@@ -200,13 +211,26 @@ function Check({ state, go, problem }: StepProps & { problem: HelperProblem }) {
         </>
       ) : (
         <button type="button" className={`${styles.choice} ${styles.next}`} onClick={skip}>
-          It&apos;s unplugged. What now?
+          {problem.off ? "It's off. What now?" : "What now?"}
         </button>
       )}
       <p className={styles.stop}>
         <strong>When to stop. </strong>
         {problem.stop}
       </p>
+      {(problem.guide || problem.link) && (
+        <p className={styles.meta}>
+          {problem.link ? (
+            <a href={problem.link.href} target="_blank" rel="noopener noreferrer">
+              {problem.link.label}
+            </a>
+          ) : (
+            <Link href={`/fix/${problem.slug}`} onClick={leave}>
+              Read the full guide
+            </Link>
+          )}
+        </p>
+      )}
     </>
   );
 }
@@ -221,7 +245,10 @@ function Coverage({ state, go, problem }: StepProps & { problem?: HelperProblem 
     <>
       {problem && (
         <div>
-          <p>This one needs a closer look. Our repair notes usually point to:</p>
+          <p>
+            This one needs a closer look.{" "}
+            {problem.guide ? "Our repair notes usually point to:" : "A technician would check:"}
+          </p>
           <ul className={styles.causes}>
             {problem.causes.map((cause) => (
               <li key={cause}>{cause}</li>
@@ -230,10 +257,16 @@ function Coverage({ state, go, problem }: StepProps & { problem?: HelperProblem 
         </div>
       )}
       {unknown && (
-        <p>
-          That one isn&apos;t in our notes, so we won&apos;t guess. Call and describe it, and we&apos;ll tell you
-          whether we fix it.
-        </p>
+        <div>
+          <p>
+            We don&apos;t have a written answer for that one, so we won&apos;t guess. Call and describe it, and
+            we&apos;ll tell you whether we fix it.
+          </p>
+          <p>
+            Until then, stop using it if it smells hot, sparks, leaks near an outlet or trips the breaker. Note the
+            model number, when it happens, and what changed just before.
+          </p>
+        </div>
       )}
       <fieldset className={styles.coverage}>
         <legend className={styles.ask}>Before you pay, does any of this fit?</legend>

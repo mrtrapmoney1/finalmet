@@ -35,7 +35,7 @@ export function RootCause() {
           <ul className={styles.points}>
             <li>Written estimate before any work</li>
             <li>Diagnostic fee credited toward the repair</li>
-            <li>Original manufacturer (OEM) parts only</li>
+            <li>Original manufacturer (OEM) parts</li>
           </ul>
         </div>
 

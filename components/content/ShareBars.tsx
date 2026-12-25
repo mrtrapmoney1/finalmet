@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { shareDisplay, type ShareDisplay } from "@/lib/shares";
 import { cssVars } from "@/lib/css-vars";
 import styles from "./ShareBars.module.css";
@@ -8,7 +9,7 @@ export interface ShareRow {
   share?: number;
   /** Precomputed value (mixDisplay rounds a part-to-whole list together). Wins over `share`. */
   shown?: ShareDisplay;
-  note?: string;
+  note?: ReactNode;
 }
 
 /**

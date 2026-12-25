@@ -18,7 +18,9 @@ export function SymptomIndex() {
         return (
           <div key={service.slug} className={styles.indexGroup}>
             <h3 className={styles.indexTitle}>
-              <Link href={`/${service.slug}`}>{service.title}</Link>
+              <Link href={`/${service.slug}`} className="tap">
+                {service.title}
+              </Link>
             </h3>
             <p className={styles.indexMeta}>
               {service.delivery === "in-home" ? "In-home · 200+ zip codes" : "Drop-off · Lincoln shop"}

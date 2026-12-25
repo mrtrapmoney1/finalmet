@@ -1,5 +1,9 @@
+import Link from "next/link";
 import { BUSINESS, TRUST_BADGES } from "@/lib/business";
+import { MSA } from "@/lib/partners";
 import { pageMeta } from "@/lib/seo";
+import { breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
+import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Figure } from "@/components/ui/Figure";
@@ -10,7 +14,7 @@ import styles from "./page.module.css";
 
 export const metadata = pageMeta({
   title: "About Us",
-  description: `Factory-authorized appliance, TV, audio and commercial microwave repair in Lincoln, NE since ${BUSINESS.founded}. Board-level repair, OEM parts, and a written estimate before any work.`,
+  description: `Factory-authorized appliance, TV, audio and commercial microwave repair in Lincoln, NE since ${BUSINESS.founded}. Root-cause diagnosis, OEM parts, and a written estimate before any work.`,
   path: "/about",
 });
 
@@ -22,7 +26,7 @@ const PRINCIPLES = [
   {
     icon: "chip" as const,
     title: "Root-cause diagnosis",
-    body: "We find what actually failed before we talk about parts. Fault codes and board reads come first, not a guess.",
+    body: "We find what actually failed before we talk about parts. Fault codes and testing come first, not a guess.",
   },
   {
     icon: "doc" as const,
@@ -31,32 +35,36 @@ const PRINCIPLES = [
   },
   {
     icon: "shield" as const,
-    title: "OEM parts only",
-    body: "Original manufacturer parts and the service documentation written for your exact model, no aftermarket substitutes.",
+    title: "Original parts first",
+    body: "We repair with original manufacturer (OEM) parts and the service documentation for your model. For older audio gear, some originals are no longer made, so ask what will go in.",
   },
   {
     icon: "wrench" as const,
-    title: "Board-level, not panel-swap",
-    body: "Where the industry says buy new or swap the whole module, we repair the failed component itself.",
+    title: "Tested down to the board",
+    body: "TVs, audio and commercial microwaves are tested at the board before we quote. Sometimes one component is enough. Sometimes the board or panel has to be replaced, and the estimate says so.",
   },
+];
+
+const trail: Crumb[] = [
+  { name: "Home", path: "" },
+  { name: "About us", path: "/about" },
 ];
 
 export default function AboutPage() {
   return (
     <>
+      <script {...jsonLdScript(breadcrumbJsonLd(trail))} />
       <section className={styles.hero}>
         <div className={`container ${styles.heroInner}`}>
-          <p className={`eyebrow ${styles.heroEyebrow}`}>About Us</p>
+          <Breadcrumbs trail={trail} />
           <h1 className={`${styles.heroTitle} display`}>
             Lincoln&apos;s repair shop since {BUSINESS.founded}
             <span className="dot">.</span>
           </h1>
           <p className={styles.heroSub}>
             Metro TV &amp; Appliances was founded in {BUSINESS.founded} by Mr.
-            Fiedler. {BUSINESS.yearsInService} years later, the same standard
-            still holds: diagnose to the real cause, repair with original
-            manufacturer parts, and never start work without your approval in
-            writing first.
+            Fiedler. {BUSINESS.yearsInService} years later, we diagnose
+            to the real cause, put the estimate in writing, and never start a repair without your approval.
           </p>
           <div className={styles.heroActions}>
             <Button href={BUSINESS.phoneHref} variant="accent" size="lg">
@@ -130,10 +138,16 @@ export default function AboutPage() {
               your exact model instead of working from a generic guide.
             </p>
             <p className={styles.storyBody}>
+              Parts come through <Link href="/parts#marcone">Marcone</Link> and{" "}
+              <Link href="/parts#encompass">Encompass</Link>, and we&apos;re a member of the{" "}
+              <Link href="/parts#msa">
+                {MSA.name} ({MSA.short})
+              </Link>
+              .
+            </p>
+            <p className={styles.storyBody}>
               Appliance repair happens at your home, across 200+ zip codes in
-              Nebraska and western Iowa. TV, audio and commercial microwave
-              repair are board-level work done on the bench at our Lincoln
-              shop, since that work needs instruments that don&apos;t travel.
+              Nebraska and western Iowa. TV, audio and commercial microwave repair is bench work done at our Lincoln shop, since it needs instruments that don&apos;t travel.
             </p>
             <Button href="/service-area" variant="ghost" className={styles.storyLink}>
               Check if we reach you
@@ -158,7 +172,7 @@ export default function AboutPage() {
               What we repair<span className="dot">.</span>
             </h2>
             <p className={styles.lede}>
-              One bench, four specialties, every one factory-authorized.
+              Four specialties, each with brands we&apos;re factory-authorized to service.
             </p>
           </div>
           <ServiceLinks />

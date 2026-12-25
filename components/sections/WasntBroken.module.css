@@ -1,9 +1,10 @@
 /* "It wasn't broken": real no-fault findings from the field notes. No cards:
    a hairline above each finding, so it reads as a list of notes rather than
    another grid of boxes next to ServicesGrid. */
-/* The brand list below shares this background, so one gap is enough. */
+/* The brand list below shares this background, so one gap is enough. The sliver
+   left here keeps the last link's tap area out of the next section. */
 .section {
-  padding-bottom: 0;
+  padding-bottom: var(--sp-2);
   background: var(--color-bg);
 }
 
@@ -86,6 +87,7 @@
 }
 
 .link {
+  composes: tap from global;
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);

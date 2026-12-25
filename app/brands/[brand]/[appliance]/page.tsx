@@ -16,6 +16,7 @@ import { brandApplianceRecord } from "@/lib/brand-records";
 import { SAMPLE, MIN_SAMPLE, paceDisplay } from "@/lib/shares";
 import { ShareBars } from "@/components/content/ShareBars";
 import { SYMPTOMS } from "@/lib/symptoms";
+import { photoForBrand } from "@/lib/photos";
 import { pageMeta } from "@/lib/seo";
 import { brandServiceJsonLd, breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
 import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
@@ -118,11 +119,11 @@ export default async function BrandAppliancePage({ params }: Params) {
             </div>
             <div className={styles.metaItem}>
               <dt className={styles.metaLabel}>Parts</dt>
-              <dd className={styles.metaValue}>OEM only</dd>
+              <dd className={styles.metaValue}>Original (OEM)</dd>
             </div>
             <div className={styles.metaItem}>
               <dt className={styles.metaLabel}>What it costs</dt>
-              <dd className={styles.metaValue}>Free if covered</dd>
+              <dd className={styles.metaValue}>Usually free if {brand.name} covers it</dd>
             </div>
           </dl>
         </div>
@@ -198,7 +199,7 @@ export default async function BrandAppliancePage({ params }: Params) {
             {otherBrands.length > 0 && (
               <>
                 <p className={styles.termsLabel}>
-                  Not {withArticle(brand)}? Other {plural}{" "}we&apos;re authorized for
+                  Besides {brand.name}, we&apos;re authorized for these {plural}
                 </p>
                 <ul className={styles.brandList}>
                   {otherBrands.map((b) => (
@@ -215,7 +216,7 @@ export default async function BrandAppliancePage({ params }: Params) {
         </div>
       </section>
 
-      <CTA photo="kitchen" item={appliance.slug} />
+      <CTA photo={photoForBrand(brand.slug, appliance.slug)} item={appliance.slug} />
     </>
   );
 }

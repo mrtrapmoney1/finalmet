@@ -10,7 +10,7 @@
   grid-template-columns: 1fr;
   gap: var(--sp-12);
   align-items: center;
-  padding-block: clamp(var(--sp-16), 8vw, var(--sp-32));
+  padding-block: clamp(var(--sp-8), 8vw, var(--sp-32));
 }
 
 .heroCopy {
@@ -235,6 +235,7 @@
 .brand {
   display: inline-flex;
   align-items: center;
+  min-height: var(--tap-min);
   gap: var(--sp-2);
   font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
@@ -247,6 +248,17 @@
   transition: border-color var(--action-duration) var(--action-ease),
     color var(--action-duration) var(--action-ease),
     transform var(--dur-fast) var(--ease-out-expo);
+}
+
+.brand:has(.cardLink) {
+  padding: 0;
+}
+
+.brand .cardLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding-inline: var(--sp-4);
 }
 
 .brand::before {
@@ -294,11 +306,12 @@
 .moreFoot {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-4) var(--sp-8);
+  gap: var(--sp-6) var(--sp-8);
   margin-top: var(--sp-8);
 }
 
 .moreFootLink {
+  composes: tap from global;
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);

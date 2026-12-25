@@ -5,6 +5,7 @@ import { APPLIANCE_TYPES, BRANDS, brandAppliancePairs } from "@/lib/brands";
 import { RETAILERS } from "@/lib/retailers";
 import { SERVICE_AREA_PAGES } from "@/lib/service-area";
 import { TV_BRANDS } from "@/lib/tv-brands";
+import { POSTS } from "@/lib/blog";
 
 // Generates /sitemap.xml: indexable canonical pages only. The noindex legal
 // pages (privacy, terms) are left out on purpose.
@@ -17,12 +18,16 @@ const STATIC_PATHS = [
   "",
   "/fix",
   "/is-this-normal",
+  "/blog",
   "/about",
   "/services",
   "/home-warranty",
   "/service-area",
   "/brands",
   "/bought-at",
+  "/partners",
+  "/parts",
+  "/dealers",
   "/faq",
   "/glossary",
   "/contact",
@@ -40,6 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...brandAppliancePairs().map(({ brand, appliance }) => `/brands/${brand.slug}/${appliance.slug}`),
     ...SERVICE_AREA_PAGES.map((a) => `/service-area/${a.slug}`),
     ...RETAILERS.map((r) => `/bought-at/${r.slug}`),
+    ...POSTS.map((p) => `/blog/${p.slug}`),
   ];
   return paths.map((path) => ({ url: `${BUSINESS.url}${path}` }));
 }

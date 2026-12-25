@@ -145,6 +145,10 @@
   --color-border:        var(--c-gray-200);
   --color-border-strong: var(--c-gray-300);
   --color-border-input:  var(--c-gray-500);   /* field edges need >=3:1 (WCAG 1.4.11) */
+  /* The repair helper is slightly see-through. Mixed from theme tokens, so dark
+     follows by itself. Going lower takes the panel's red links under 4.5:1. */
+  --color-helper-button: color-mix(in srgb, var(--color-text) 78%, transparent);
+  --color-helper-panel:  color-mix(in srgb, var(--color-bg) 88%, transparent);
   --color-focus:         var(--c-red-500);
   --color-success:       var(--c-green-600);
   --color-warning:       var(--c-amber-400);

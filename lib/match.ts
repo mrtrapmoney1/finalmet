@@ -21,15 +21,24 @@ const STOP = new Set([
 export function normalize(input: string): string {
   return input
     .toLowerCase()
+    .replace(/['’]/g, "")
     .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\bice makers?\b/g, "icemaker")
     .replace(/\s+/g, " ")
     .trim();
 }
 
-/** "won't", "isn't", "no" and "not" are one signal; normalize() has already
- *  split the apostrophe off, so the forms to catch are "won", "isn" and so on. */
+/** "won't", "isn't", "no" and "not" are one signal. normalize() has already
+ *  dropped the apostrophe, which plenty of people leave out anyway. */
 const NEGATION = new Set([
-  "not", "no", "won", "wont", "isn", "isnt", "doesn", "doesnt", "don", "dont", "can", "cant", "cannot", "never",
+  "not", "no", "wont", "isnt", "doesnt", "dont", "didnt", "wasnt", "arent", "hasnt", "wouldnt", "cant", "cannot",
+  "never", "aint",
+]);
+
+/** Words that say something is wrong without saying what. */
+const VAGUE = new Set([
+  "work", "broken", "broke", "break", "problem", "issue", "trouble", "repair", "fix", "need", "help", "bad", "act",
+  "weird", "funny", "stuff", "thing", "wrong", "please", "old", "new",
 ]);
 
 /** Light stemming, so "heating", "heats" and "heat" are the same word. */
@@ -49,6 +58,22 @@ export function tokenize(input: string): string[] {
     .map(stem);
 }
 
+/** Words a phrase can lose without changing what it says. "on" and "off" stay. */
+const FILLER = new Set(["a", "an", "the", "my", "our", "is", "are", "it", "its", "was", "will", "has", "have", "and", "just", "keeps"]);
+const SAME_NAME: Readonly<Record<string, string>> = {
+  refrigerator: "fridge", television: "tv", drier: "dryer", kept: "keep",
+};
+
+/** One spelling per phrase, so "fridge won't cool" and "refrigerator isn't cooling" are the same words. */
+export function canon(input: string): string {
+  return normalize(input)
+    .replace(/\bwashing machine\b/g, "washer")
+    .split(" ")
+    .filter((w) => w && !FILLER.has(w))
+    .map((w) => stem(SAME_NAME[w] ?? w))
+    .join(" ");
+}
+
 /**
  * The machine a query names. Naming one is the strongest signal there is:
  * "dryer not heating" must never answer with a microwave, however many other
@@ -63,10 +88,16 @@ const MACHINE_WORDS: Readonly<Record<string, readonly string[]>> = {
   range: ["range", "oven", "stove", "cooktop", "burner"],
   tv: ["tv", "television", "telly"],
   microwave: ["microwave"],
-  receiver: ["receiver", "amp", "amplifier", "stereo"],
-  amp: ["receiver", "amp", "amplifier", "stereo"],
+  receiver: ["receiver", "amp", "amplifier", "stereo", "speaker", "soundbar"],
+  amp: ["receiver", "amp", "amplifier", "stereo", "speaker"],
   turntable: ["turntable", "phono"],
   phono: ["turntable", "phono", "receiver", "stereo"],
+  // Used by the repair helper's situations (lib/situations.ts).
+  audio: [
+    "receiver", "amp", "amplifier", "stereo", "turntable", "phono", "speaker", "soundbar", "subwoofer",
+    "cassette", "tuner", "radio", "cd", "vcr", "dvd", "boombox",
+  ],
+  icewater: ["icemaker", "fridge", "refrigerator", "freezer"],
 };
 
 const ALL_MACHINE_WORDS: readonly string[] = [...new Set(Object.values(MACHINE_WORDS).flat())];
@@ -81,8 +112,23 @@ function machinesNamed(q: string): ReadonlySet<string> {
     if (word.length < 6) return [];
     return ALL_MACHINE_WORDS.filter((m) => m.length >= 6 && editDistance(word, m, 2) <= 2).slice(0, 1);
   });
-  // "ice maker" is two words, and its page is about the ice maker, not the fridge.
-  return new Set(/\bice ?maker/.test(q) ? [...named, "icemaker"] : named);
+  // Names that are two words, or that people split in two.
+  const split = SPLIT_NAMES.filter(([pattern]) => pattern.test(q)).map(([, word]) => word);
+  return new Set([...named, ...split]);
+}
+
+const SPLIT_NAMES: readonly (readonly [RegExp, string])[] = [
+  [/\brecord ?player/, "turntable"],
+  [/\bsound ?bar/, "soundbar"],
+  [/\btape ?(deck|player)/, "cassette"],
+  [/\breel (to )?reel/, "cassette"],
+  [/\b(hi ?fi|home theat(er|re)|surround sound)\b/, "receiver"],
+];
+
+/** The first machine a query names, as a key of MACHINE_WORDS, or null. */
+export function machineIn(query: string): string | null {
+  const named = machinesNamed(normalize(query));
+  return Object.keys(MACHINE_WORDS).find((key) => MACHINE_WORDS[key]!.some((w) => named.has(w))) ?? null;
 }
 
 /**
@@ -133,6 +179,10 @@ export interface Candidate<T> {
 export interface Scored<T> {
   item: T;
   score: number;
+  /** The query holds one of the item's phrases, or the other way round. */
+  phrase: boolean;
+  /** Words matched that say what is wrong, beyond the machine's name and "not working". */
+  hits: number;
 }
 
 /**
@@ -150,7 +200,7 @@ export interface PreparedCandidate<T> {
 export function prepare<T>(candidates: readonly Candidate<T>[]): PreparedCandidate<T>[] {
   return candidates.map(({ item, phrases, shared = [], machine }) => ({
     item,
-    phrases: phrases.map(normalize).filter(Boolean),
+    phrases: phrases.map(canon).filter(Boolean),
     tokens: new Set(phrases.flatMap(tokenize)),
     sharedTokens: new Set(shared.flatMap(tokenize)),
     machineWords: (machine && MACHINE_WORDS[machine]) || [],
@@ -167,6 +217,9 @@ const near = (word: string, words: ReadonlySet<string>) => {
   return budget > 0 && [...words].some((w) => editDistance(word, w, budget) <= budget);
 };
 
+const NO_MATCH = { score: 0, phrase: false, hits: 0 } as const;
+const MACHINE_STEMS: ReadonlySet<string> = new Set(ALL_MACHINE_WORDS.map(stem));
+
 /**
  * Score one candidate against a query. Tiers, highest first:
  *   1000  the query IS one of the item's own phrases
@@ -180,10 +233,10 @@ function scorePrepared<T>(
   queryTokens: readonly string[],
   named: ReadonlySet<string>,
   c: PreparedCandidate<T>,
-): number {
-  if (!queryTokens.some((t) => t !== "not")) return 0;
+): Omit<Scored<T>, "item"> {
+  if (!queryTokens.some((t) => t !== "not")) return NO_MATCH;
   const aboutNamed = c.machineWords.some((m) => named.has(m));
-  if (named.size > 0 && c.machineWords.length > 0 && !aboutNamed) return 0;
+  if (named.size > 0 && c.machineWords.length > 0 && !aboutNamed) return NO_MATCH;
 
   const isMachine = (t: string) => aboutNamed && c.machineWords.some((m) => stem(m) === t);
   const own = queryTokens.filter((t) => c.tokens.has(t) || isMachine(t));
@@ -195,14 +248,15 @@ function scorePrepared<T>(
     c.phrases.some((p) => containsPhrase(p, q) || (p.includes(" ") && containsPhrase(q, p)));
   const tier = c.phrases.includes(q) ? SCORE.exact : contains ? SCORE.contains : 0;
 
-  return (
+  const score =
     tier +
     own.length * SCORE.token +
     typos.length * SCORE.typo +
     sharedHits.length * SCORE.shared +
     (aboutNamed ? SCORE.machine : 0) +
-    Math.round(((own.length + typos.length) / queryTokens.length) * SCORE.coverage)
-  );
+    Math.round(((own.length + typos.length) / queryTokens.length) * SCORE.coverage);
+  const hits = [...own, ...typos].filter((t) => t !== "not" && !VAGUE.has(t) && !MACHINE_STEMS.has(t)).length;
+  return { score, phrase: tier > 0, hits };
 }
 
 /** Below this, a hit is a stray shared token rather than a real match. */
@@ -214,12 +268,12 @@ export function rank<T>(
   candidates: readonly PreparedCandidate<T>[],
   limit = 6,
 ): Scored<T>[] {
-  const q = normalize(query);
+  const q = canon(query);
   if (!q) return [];
   const queryTokens = tokenize(query);
-  const named = machinesNamed(q);
+  const named = machinesNamed(normalize(query));
   return candidates
-    .map((c) => ({ item: c.item, score: scorePrepared(q, queryTokens, named, c) }))
+    .map((c) => ({ item: c.item, ...scorePrepared(q, queryTokens, named, c) }))
     .filter((r) => r.score >= MIN_SCORE)
     .sort((a, b) => b.score - a.score)
     .slice(0, limit);

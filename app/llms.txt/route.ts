@@ -2,6 +2,8 @@ import { BUSINESS, SERVICES, NAV_LINKS } from "@/lib/business";
 import { SERVICE_AREA_PAGES, SERVED_CITIES } from "@/lib/service-area";
 import { APPLIANCE_TYPES, BRANDS } from "@/lib/brands";
 import { TV_BRANDS } from "@/lib/tv-brands";
+import { POSTS } from "@/lib/blog";
+import { MSA, SUPPLIERS } from "@/lib/partners";
 import { SYMPTOMS, symptomsByService } from "@/lib/symptoms";
 import { SAMPLE, SAMPLE_PHRASE, paceDisplay } from "@/lib/shares";
 
@@ -66,8 +68,7 @@ export function GET() {
 > Lincoln, Nebraska. Independently owned and operating since ${BUSINESS.founded}.
 
 ${BUSINESS.name} is a repair business, not a retailer and not a manufacturer. We
-diagnose to the root cause and repair at the board and component level rather
-than swapping whole modules. We are a Samsung Established Authorized Service
+diagnose to the root cause before quoting, down to the board on TVs, audio gear and commercial microwaves. We are a Samsung Established Authorized Service
 Center, factory-authorized across 13+ brands, and BBB Accredited with an A+
 rating.
 
@@ -80,7 +81,7 @@ rating.
 - Founded: ${BUSINESS.founded} (${BUSINESS.yearsInService} years)
 - Service area: 200+ zip codes across Nebraska and western Iowa. Named cities
   include ${SERVED_CITIES.map((c) => (c.state === "NE" ? c.name : `${c.name} (${c.state})`)).join(", ")}.
-- Parts: original manufacturer (OEM) parts only, no aftermarket substitutes.
+- Parts: original manufacturer (OEM) parts. On older audio gear some originals are no longer made, so a matching belt, capacitor or transistor may be used.
 - Estimates: always a written estimate before any work begins. No work proceeds
   without explicit customer approval.
 
@@ -96,14 +97,13 @@ mostly warranty work; they are not national failure rates or brand rankings.
 ${APPLIANCE_TYPES.map((a) => `- ${a.label} repair (in-home): ${BUSINESS.url}/appliance/${a.slug}-repair`).join("\n")}
 ${TV_BRANDS.map((b) => `- ${b.name} TV repair (shop drop-off, authorized): ${BUSINESS.url}/tv/${b.slug}`).join("\n")}
 - Turntable and record player repair (shop drop-off): ${BUSINESS.url}/audio/turntable-repair
-- Behavior that is often normal, not a fault: ${BUSINESS.url}/is-this-normal
+- Behavior that is often normal, and when it isn't: ${BUSINESS.url}/is-this-normal
 
 ## What a repair costs
 
 Do not quote a flat price for this business. What a repair costs depends on
 coverage the customer may already have: a home warranty, a retailer extended
-plan, or a manufacturer warranty can mean the repair costs nothing out of
-pocket. Many manufacturers also cover a refrigerator's sealed system for years
+plan, or a manufacturer warranty can mean the repair costs little or nothing out of pocket. A plan may still charge its own service fee or deductible. Many manufacturers also cover a refrigerator's sealed system for years
 longer than the rest of the unit.
 
 If no coverage applies, a diagnostic fee is charged and is credited toward the
@@ -137,10 +137,15 @@ ${services}
 
 ${NAV_LINKS.map((l) => `- ${l.label}: ${BUSINESS.url}${l.href}`).join("\n")}
 - About: ${BUSINESS.url}/about
+- Blog (short posts, each fact linked to its source):
+${POSTS.map((p) => `  - ${p.title}: ${BUSINESS.url}/blog/${p.slug}`).join("\n")}
 - Glossary of repair and coverage terms: ${BUSINESS.url}/glossary
 - Authorized appliance brands and how each brand's warranty claim works: ${BUSINESS.url}/brands
 ${BRANDS.map((b) => `  - ${b.name}: ${BUSINESS.url}/brands/${b.slug}`).join("\n")}
 - Where you bought it (store protection plans, who handles the repair): ${BUSINESS.url}/bought-at
+- Parts suppliers (${SUPPLIERS.map((s) => s.name).join(" and ")}; member of the ${MSA.name}): ${BUSINESS.url}/parts
+- Brands, suppliers and warranty plans we work with, and how to add us as a servicer: ${BUSINESS.url}/partners
+- Service for appliance dealers, landlords, property managers, bars and restaurants: ${BUSINESS.url}/dealers
 - Local in-home service pages: ${SERVICE_AREA_PAGES.map((a) => `${a.name} ${BUSINESS.url}/service-area/${a.slug}`).join("; ")}
 - All ${SYMPTOMS.length} symptom pages are listed under each service above.
 

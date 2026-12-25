@@ -156,7 +156,7 @@ export function Triage({
         id={inputId}
         type="text"
         className={styles.input}
-        placeholder="e.g. washer won't spin, sound but no picture"
+        placeholder="e.g. washer won't spin"
         value={query}
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={onKeyDown}
@@ -293,8 +293,7 @@ function Answer({
         <div className={styles.fact}>
           <dt className={styles.factLabel}>What it costs</dt>
           <dd className={styles.factValue}>
-            Depends on coverage. Free if a warranty applies; otherwise a
-            diagnostic fee, credited toward the repair.
+            Depends on coverage. Usually free if a warranty applies; otherwise a diagnostic fee, credited toward the repair.
           </dd>
         </div>
         {wait && (

@@ -57,7 +57,7 @@ export interface Retailer {
   checked: string;
 }
 
-const CHECKED = "2026-10-10";
+const CHECKED = "2026-12-24";
 
 export const RETAILERS: Retailer[] = [
   {
@@ -72,14 +72,17 @@ export const RETAILERS: Retailer[] = [
       "A Home Depot plan sits behind the manufacturer's warranty, so the date on your Merchandise & Service Summary decides who you call.",
     steps: [
       "Still inside the manufacturer's warranty? SquareTrade sends those problems back to the manufacturer, and for the brands we're authorized for, the manufacturer can send the repair to us.",
-      "Once that warranty ends, file the claim with SquareTrade online or at 833-763-0688.",
+      "File with SquareTrade once that warranty ends, or right away for something it doesn't cover, such as a power surge or spoiled food. Do it online or at 833-763-0688.",
       "For a major appliance, SquareTrade asks for the Order Number from your Merchandise & Service Summary rather than the item receipt, so find that first.",
     ],
     contacts: [
       { label: "Home Depot plan claims (SquareTrade)", href: "https://www.squaretrade.com/thd/" },
       { label: "833-763-0688", href: "tel:+18337630688" },
     ],
-    sources: ["https://www.squaretrade.com/thd/"],
+    sources: [
+      "https://www.squaretrade.com/thd/",
+      "https://www.homedepot.com/hdus/en_US/DTCCOMNEW/fetch/Global_Assets/PDFs/HDPP-MA-ENGLISH-BROCHURE-FINAL-071723.pdf",
+    ],
     checked: CHECKED,
   },
   {
@@ -89,17 +92,23 @@ export const RETAILERS: Retailer[] = [
     provider: "Allstate",
     partner: true,
     summary:
-      "The appliance protection plans sold on Costco.com are Allstate plans. Costco's support pages send members to Allstate for claims.",
+      "Costco extends the manufacturer's warranty on major appliances to two years. The protection plans it sells on top of that are Allstate plans.",
     claimLede:
-      "Costco buyers can get more manufacturer coverage than shoppers elsewhere, so check the brand's Costco terms before you touch the plan.",
+      "Costco members get a second year that shoppers elsewhere don't, so don't pay for a repair, or use a plan, before you check it.",
     steps: [
-      "Look up the brand's Costco warranty first. Electrolux, for example, adds a year to the one-year part of its Frigidaire limited warranty for Costco buyers.",
-      "Bought an Allstate plan at checkout? File the claim with Allstate; Costco's product support pages walk members through it.",
-      "Your Costco receipt or online order history is the proof of purchase for both the brand warranty and the plan, so keep it handy.",
+      "First year: start with the manufacturer. For the brands we're authorized for, it can send the warranty repair to us.",
+      "Second year: call Costco Technical and Warranty Services at 1-866-861-0450 before you use a plan or pay anyone. Costco lists what counts as a major appliance on its site.",
+      "After that, or for something the warranty doesn't cover: if you bought an Allstate plan, file the claim with Allstate.",
+      "Keep your receipt and have the model and serial number ready.",
     ],
-    contacts: [{ label: "Costco protection plan help", href: "https://productsupport.costco.com/customer/article/allstateprotectionplanfaqs" }],
+    contacts: [
+      { label: "Costco Technical and Warranty Services", href: "https://techsupport.costco.com/app/answers/detail/a_id/1001266" },
+      { label: "1-866-861-0450", href: "tel:+18668610450" },
+      { label: "Costco protection plan help", href: "https://productsupport.costco.com/customer/article/allstateprotectionplanfaqs" },
+    ],
     sources: [
       "https://productsupport.costco.com/customer/article/allstateprotectionplanfaqs",
+      "https://customerservice.costco.com/app/answers/answer_view/a_id/1213",
       "https://www.frigidaire.com/en/costco-warranty-policy",
     ],
     checked: CHECKED,
@@ -116,7 +125,7 @@ export const RETAILERS: Retailer[] = [
     steps: [
       "During the manufacturer's warranty (usually 90 days to a year, per Allstate), a covered problem is referred to the manufacturer. For the brands we're authorized for, that repair can come to us.",
       "After that, file online on Allstate's NFM claim page. Your receipt is required, and Allstate asks you to have the appliance with you.",
-      "If a refrigerator or freezer failure spoils food, most NFM major-appliance plans include a spoiled-food benefit. Mention it when you file.",
+      "If a refrigerator or freezer failure spoils food, most NFM major-appliance plans include a spoiled-food benefit. You claim it through Redeem Benefits in your Allstate account.",
       "Most of those plans also include a laundry-service benefit if a washer or dryer can't be fixed within 14 days of the first on-site visit.",
     ],
     contacts: [{ label: "NFM plan claims (Allstate)", href: "https://www.squaretrade.com/nfm" }],
@@ -138,9 +147,9 @@ export const RETAILERS: Retailer[] = [
     claimLede:
       "Menards plans have a few deadlines worth knowing, starting with the day you bought the appliance.",
     steps: [
-      "No plan yet? Allstate gives you 90 days from the appliance's purchase date to add one.",
+      "No plan yet? Allstate gives you 90 days from the appliance's purchase date to add one, at a Menards store.",
       "While the manufacturer's warranty runs, Allstate refers covered problems to the manufacturer. For the brands we're authorized for, the manufacturer can send that repair to us.",
-      "After that, file online on Allstate's Menards claim page with your receipt. Allstate may ask for the serial number.",
+      "After that, or if the manufacturer won't cover something the plan does, file online on Allstate's Menards claim page with your receipt. Allstate may ask for the serial number.",
       "For in-home service, Allstate wants you at the appliance for troubleshooting during the claim, so file from home.",
     ],
     contacts: [{ label: "Menards plan claims (Allstate)", href: "https://www.squaretrade.com/menards/" }],
@@ -158,8 +167,8 @@ export const RETAILERS: Retailer[] = [
       "With a Lowe's plan, who fixes it depends on whether the manufacturer's warranty has run out.",
     steps: [
       "Inside the manufacturer's warranty, the manufacturer handles it. For the brands we're authorized for, it can send that warranty repair to us.",
-      "After that, file the plan claim at claims.lowesprotect.com using the phone number or email on the plan; the administrator picks the shop.",
-      "No plan, or a problem the plan won't cover? You can call us directly and pay out of pocket.",
+      "After that, or right away for a power surge or spoiled food, file the plan claim at claims.lowesprotect.com using the phone number or email on the plan. Keep proof of any food you lost. The administrator picks the shop.",
+      "Have a plan? Wait for the administrator's decision before anyone works on the appliance: a repair it didn't authorize can put the plan at risk. No plan? Call us directly.",
     ],
     contacts: [{ label: "Lowe's plan claims", href: "https://www.lowes.com/l/help/lowes-protection-plan" }],
     record: {
@@ -170,7 +179,7 @@ export const RETAILERS: Retailer[] = [
       ],
       line: "In our 2025 sample, Lowe's was the store our tickets named most often, and refrigerators and washers lead its list.",
     },
-    sources: ["https://www.lowes.com/l/help/lowes-protection-plan"],
+    sources: ["https://www.lowes.com/l/help/lowes-protection-plan", "https://www.lowes.com/pdf/Lowes_Protection_Plan_Details_Major_Appliances.pdf"],
     checked: CHECKED,
   },
   {
@@ -183,30 +192,37 @@ export const RETAILERS: Retailer[] = [
     claimLede:
       "Best Buy sells both appliances and TVs, and either one can fall under the brand's warranty before Geek Squad Protection kicks in.",
     steps: [
-      "In the first year, problems the manufacturer covers go to the manufacturer. That includes Samsung and LG appliances and TVs, which we're authorized for.",
-      "After that, start the Geek Squad Protection claim with Best Buy or Geek Squad; the administrator chooses the repair company.",
-      "Paying for it yourself? Call us directly. TVs come to our Lincoln shop; appliances are fixed in your home.",
+      "While the brand's warranty lasts, problems it covers go to the brand. That includes Samsung and LG appliances and TVs, which we're authorized for.",
+      "After that, or right away for listed problems the warranty leaves out, such as a power surge, start the claim with Best Buy or Geek Squad. The administrator chooses the repair company. Spoiled-food claims have a deadline, so file soon.",
+      "No plan, or a claim that was turned down? Call us directly. TVs come to our Lincoln shop; appliances are fixed in your home.",
     ],
     contacts: [{ label: "Geek Squad Protection help", href: "https://www.bestbuy.com/GSPFAQ" }],
-    sources: ["https://www.bestbuy.com/GSPFAQ"],
+    sources: ["https://www.bestbuy.com/GSPFAQ", "https://storage.bestbuy.com/geeksquad/terms/gs_protection_plan/gsp_current_english.pdf"],
     checked: CHECKED,
   },
   {
     slug: "ferguson",
-    name: "Ferguson",
+    name: "Ferguson Home",
+    planName: "True Blue Protection Plan",
     partner: false,
     summary:
-      "Ferguson's Bath, Kitchen & Lighting Gallery in Omaha sells premium appliances. Warranty repair on them goes through the appliance's manufacturer.",
+      "Ferguson Home sells appliances from a showroom in Omaha. If yours breaks, the brand's warranty comes first, then the True Blue plan if you bought one.",
     claimLede:
-      "Ferguson doesn't sit between you and the repair: for a showroom appliance, the claim goes straight to the brand.",
+      "True Blue starts when the manufacturer's warranty ends, so find that end date first. It tells you who to call.",
     steps: [
-      "Find the brand, model and serial number, and your Ferguson invoice for the purchase date.",
-      "Start the warranty claim with the manufacturer. For the brands we're authorized for, the manufacturer can send that work to us.",
-      "Out of warranty, or a brand we aren't authorized for? We repair it with OEM parts. Call us directly.",
+      "Still under the manufacturer's warranty? Start the claim with the brand. For the brands we're authorized for, it can send that work to us.",
+      "Warranty over, and you have True Blue? Call 844-868-5817 for service. The plan's power-surge coverage also starts only when the manufacturer's warranty ends.",
+      "Ask what else the plan pays for. Ferguson Home lists food loss for refrigerators. If the manufacturer's warranty and True Blue together total five years, it also lists a laundry credit (washer or dryer) or a dine-out credit (range, wall oven or cooktop) when the appliance isn't repaired or replaced within 14 business days of a complete claim.",
+      "Our advice: let the plan approve the repair before anyone works on the appliance, or it may not be covered. No plan, and the warranty is over? Call us directly.",
     ],
-    contacts: [{ label: "Ferguson Omaha showroom", href: "https://www.fergusonhome.com/showroom/branch/omaha-ne-showroom-2715" }],
-    note: "We see a lot of appliances bought through Ferguson, especially high-end kitchen and laundry pieces.",
-    sources: ["https://www.fergusonhome.com/showroom/branch/omaha-ne-showroom-2715"],
+    contacts: [
+      { label: "True Blue plan details", href: "https://www.fergusonhome.com/true-blue" },
+      { label: "844-868-5817", href: "tel:+18448685817" },
+    ],
+    sources: [
+      "https://www.fergusonhome.com/true-blue",
+      "https://www.fergusonhome.com/showroom/branch/omaha-ne-showroom-2715",
+    ],
     checked: CHECKED,
   },
 ];

@@ -43,20 +43,20 @@ const WHERE: Record<ServiceSlug, { headline: string; delivery: DeliveryModel }> 
 /** What it costs to find out, then who says yes. Two lines each, never more. */
 const COST: Record<PayerSlug, readonly [string, string]> = {
   unsure: [
-    "If you're covered, the diagnostic is typically free. If not, the fee counts toward your repair.",
+    "If you're covered, the diagnostic is typically free, though some plans charge their own service fee. If not, you pay our diagnostic fee, and it counts toward the repair if you go ahead.",
     "No repair starts without your approval.",
   ],
   me: [
-    "The diagnostic fee counts toward your repair.",
+    "You pay a diagnostic fee, and it counts toward the repair if you go ahead.",
     "You approve a written estimate first, and the repair carries a 30-day parts-and-labor warranty.",
   ],
   maker: [
-    "The diagnostic is typically free under warranty.",
-    "Have your model number and proof of purchase ready.",
+    "The diagnostic is typically free when the brand covers the problem. Ask what you'd owe if it doesn't.",
+    "Start with the brand, and have your model number and proof of purchase ready.",
   ],
   plan: [
-    "The diagnostic is typically free under your plan.",
-    "Open a claim with your plan first, then ask whether you can request us.",
+    "Our diagnostic is typically free under your plan. The plan may charge its own service fee or deductible.",
+    "Open a claim with your plan first and wait for its approval. Then ask whether you can request us.",
   ],
 };
 

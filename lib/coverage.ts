@@ -53,8 +53,8 @@ export const COVERAGE_ROUTES: readonly CoverageRoute[] = [
   {
     id: "plan",
     title: "Protection plan",
-    sign: "You added it at checkout, for this one machine.",
-    firstMove: "Start with the plan company. It usually takes over when the manufacturer warranty ends.",
+    sign: "You added it at checkout or soon after, for this one machine.",
+    firstMove: "Start with the plan company. Most breakdowns fall to it once the manufacturer warranty ends. Some plans cover a power surge or spoiled food from day one.",
     companies: [
       {
         name: "Allstate (SquareTrade)",
@@ -63,12 +63,12 @@ export const COVERAGE_ROUTES: readonly CoverageRoute[] = [
       },
       {
         name: "Asurion",
-        via: "Amazon and others",
+        via: "Some Amazon plans, and others",
         claim: { label: "Asurion claims", href: "https://www.asurion.com/claims/" },
       },
       {
         name: "Centricity",
-        via: "Independent stores",
+        via: "Some store plans. Check your contract",
         claim: { label: "Centricity claims", href: "https://customer.centricity.com/" },
       },
     ],
@@ -77,8 +77,8 @@ export const COVERAGE_ROUTES: readonly CoverageRoute[] = [
     id: "home-warranty",
     title: "Home warranty",
     sign: "One contract for many things in the house, often from a home sale.",
-    firstMove: "Start with the company on your contract. It covers by appliance, not by brand.",
-    companies: [{ name: "Armis Home Service Contracts", via: "The claim number is on your contract" }],
+    firstMove: "Start with the company on your contract, and get its approval before any repair starts. It covers by appliance, not by brand.",
+    companies: [{ name: "Armis Home Service Contracts", via: "Home warranty contracts", claim: { label: "Armis claims", href: "https://armishome.com/report-claim/" } }],
   },
 ];
 

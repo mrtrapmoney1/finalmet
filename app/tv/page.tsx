@@ -6,7 +6,7 @@ export const metadata = pageMeta({
   // snippet now names the symptoms and brands people search with.
   title: "TV Repair in Lincoln, NE: Samsung, LG, Sony & More",
   description:
-    "TV won't turn on, no picture, or lines on the screen? Board-level repair at our Lincoln shop, authorized for Samsung, LG, Sony, Vizio and TCL. Walk-in drop-off.",
+    "TV won't turn on, no picture, or lines on the screen? Diagnosis and repair at our Lincoln shop, authorized for Samsung, LG, Sony, Vizio and TCL. Walk-in drop-off.",
   path: "/tv",
 });
 

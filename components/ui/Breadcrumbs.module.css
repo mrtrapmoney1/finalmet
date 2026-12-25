@@ -28,6 +28,7 @@
 }
 
 .link {
+  composes: tap from global;
   color: var(--color-text-muted);
   padding-block: var(--sp-1);   /* >=24px tap target */
   transition: color var(--action-duration) var(--action-ease);

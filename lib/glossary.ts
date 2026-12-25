@@ -139,7 +139,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     short:
       "A written parts-and-labor price given to you before any repair work starts.",
     body:
-      "Nothing proceeds without your approval, so the cost is settled before the work rather than discovered after it.",
+      "Nothing proceeds without your approval, so you know the price before the repair starts. If we find something else along the way, we ask you first.",
     category: "process",
     seeAlso: ["root-cause-diagnosis", "diagnostic-fee"],
   },
@@ -180,7 +180,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     short:
       "The charge for diagnosing the fault, applied toward the repair if you choose to proceed.",
     body:
-      "What you pay depends on your coverage. It's typically free when a warranty applies; otherwise it's credited toward the repair if you proceed, so it comes off the total.",
+      "What you pay depends on your coverage. It's typically free when a warranty applies, though a plan may charge its own service fee. Otherwise it's credited toward the repair if you proceed, so it comes off the total. If you decide not to repair, it normally still applies, though we can make accommodations in certain circumstances.",
     link: { href: "/faq#what-does-a-diagnostic-cost", label: "See the exact drop-off and in-home figures" },
     category: "pricing",
     seeAlso: ["root-cause-diagnosis", "out-of-pocket", "written-estimate"],
@@ -192,7 +192,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     short:
       "You are paying for the repair directly, with no warranty or plan covering it.",
     body:
-      "Plenty of repairs run this way. The process is identical (root-cause diagnosis, written estimate, original manufacturer parts), and out-of-pocket repairs carry a 30-day parts-and-labor repair warranty. On the written estimate, expect the OEM part itself, not labor, to usually be the larger share of the total.",
+      "Plenty of repairs run this way. The process is the same: diagnosis, then a written estimate, then your decision. Out-of-pocket repairs carry a 30-day parts-and-labor repair warranty. On the written estimate, expect the OEM part itself, not labor, to usually be the larger share of the total.",
     category: "pricing",
     seeAlso: ["repair-warranty", "diagnostic-fee"],
   },
@@ -205,7 +205,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     short:
       "A plan you buy that may cover repairs on appliances already in your home.",
     body:
-      "Whether a given repair is covered, and how much of it, is decided by your provider under the terms of your plan, not by us. Open a claim with them first, and ask whether you can request Metro TV & Appliances.",
+      "Whether a given repair is covered, and how much of it, is decided by your provider under the terms of your plan, not by us. Open a claim with them first and wait for approval before any repair starts. Then ask whether you can request Metro TV & Appliances.",
     category: "coverage",
     seeAlso: ["extended-plan", "manufacturer-warranty", "repair-warranty"],
   },
@@ -246,7 +246,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     short:
       "The closed refrigeration circuit in a fridge or freezer: compressor, condenser, evaporator and the lines joining them.",
     body:
-      "Worth naming when you call your manufacturer. Many brands cover the sealed system for far longer than the rest of the unit, often several years past the general warranty, so a cooling failure that looks out of warranty may not be. Terms vary by brand and model, so ask them directly rather than assuming either way.",
+      "Worth naming when you call your manufacturer. Many brands cover the sealed system for far longer than the rest of the unit, often several years past the general warranty, so a cooling failure that looks out of warranty may not be. Some cover only the parts by then, not the labor, so ask about both. Terms vary by brand and model.",
     category: "coverage",
     seeAlso: ["manufacturer-warranty", "goodwill-coverage"],
     services: ["appliance"],
@@ -287,7 +287,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     short:
       "Parts made by the company that built your unit, not aftermarket substitutes.",
     body:
-      "OEM stands for Original Equipment Manufacturer. Aftermarket parts are built by third parties to approximate the original, and can differ in tolerance and lifespan. We repair with OEM parts only.",
+      "OEM stands for Original Equipment Manufacturer. Aftermarket parts are built by other companies to fit in their place, and quality varies. We repair with OEM parts. Older audio gear is the exception, because some originals are no longer made.",
     category: "parts",
     seeAlso: ["factory-authorized", "repair-warranty"],
   },
@@ -296,9 +296,9 @@ export const GLOSSARY: GlossaryTerm[] = [
     term: "Board-level repair",
     aka: ["component-level repair", "fixing the board", "chip-level repair"],
     short:
-      "Repairing the failed component on a circuit board rather than replacing the whole board.",
+      "Testing, and where possible repairing, the failed component on a circuit board instead of replacing the whole board.",
     body:
-      "Replacing a whole assembly is faster but costs far more, and on older equipment the board may no longer be made at all. Working at the component level is what keeps some repairs possible.",
+      "It matters most on older equipment, where the board may no longer be made. On newer TVs the better repair is often a new board, backlight or panel, so testing comes first.",
     category: "parts",
     seeAlso: ["drop-off", "root-cause-diagnosis"],
     services: ["tv", "audio", "commercial"],
@@ -321,7 +321,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     slug: "t-con",
     term: "T-Con board",
     aka: ["timing control board", "TCON"],
-    short: "The board that drives the panel's pixels, the timing controller.",
+    short: "The board that drives the panel's pixels: the timing controller.",
     body:
       "T-Con faults usually show as picture problems on a set that powers on normally: lines, distortion, or a half-blank screen.",
     category: "tv",
@@ -341,7 +341,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     slug: "a-board",
     term: "Main A-board",
     aka: ["mainboard", "motherboard", "main board"],
-    short: "The TV's primary board, inputs, processing and smart functions.",
+    short: "The TV's primary board: inputs, processing and smart functions.",
     body:
       "Handles HDMI and other inputs, video processing and the set's software, so its faults range from a dead input to a set stuck on boot.",
     category: "tv",
@@ -414,7 +414,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     short:
       "The thin panel shielding the opening where microwave energy enters the cavity.",
     body:
-      "It is a wear part. Once it chars or burns through it can arc, so it is a routine replacement in a kitchen running all day.",
+      "It is a wear part. Once it chars or burns through it can arc, so it is a routine replacement in a kitchen running all day. If yours is charred or burned through, unplug the oven and don't run it until the cover is replaced.",
     category: "commercial",
     services: ["commercial"],
   },
@@ -482,7 +482,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     aka: ["cartridge alignment", "stylus alignment"],
     short: "The stylus's side-to-side tilt in the groove.",
     body:
-      "Off azimuth pushes the stereo image off-centre and lets the two channels bleed into each other.",
+      "Off azimuth pushes the stereo image off-center and lets the two channels bleed into each other.",
     category: "audio",
     seeAlso: ["vta"],
     services: ["audio"],

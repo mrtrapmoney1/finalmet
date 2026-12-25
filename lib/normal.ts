@@ -25,9 +25,9 @@ export const NORMAL: NormalQ[] = [
     appliance: "Washer",
     question: "Is it normal for my washer to use less water or run a longer cycle than my old machine?",
     answer:
-      "Often, yes. Newer washers use sensors to add only as much water as a load needs and run a longer, gentler spin for a better rinse, so a load can look like it used less water and take longer than an old top loader did. If it still fills, agitates, and finishes on its own, it is usually working as designed rather than being broken.",
+      "Often, yes. Newer washers use sensors to add only as much water as a load needs, and many wash more gently for longer, so a load can look like it used less water and take longer than an old top loader did. If it still fills, agitates, and finishes on its own, it is usually working as designed rather than being broken.",
     tryThis:
-      "Check which cycle and soil level you selected, since heavier settings use more water and time, and confirm your home's water supply valves are fully open.",
+      "Check which cycle and soil level you selected, since heavier settings use more water and time, and check that both water valves behind the washer are fully open.",
     notNormalIf:
       "the tub barely fills at all, filling never finishes, or the machine stops partway through the cycle and needs to be restarted.",
     seen: "a few times",
@@ -41,18 +41,18 @@ export const NORMAL: NormalQ[] = [
     tryThis:
       "Try a smaller or more evenly arranged load to see if the noise lessens, and make sure the machine sits level and firmly on the floor.",
     notNormalIf:
-      "the noise continues through the whole spin, gets worse over time, or sounds like grinding metal rather than a brief thump.",
+      "the washer is new or was just moved (unplug it and check for shipping bolts before you run it again), or the noise continues through the whole spin, gets worse over time, or sounds like grinding metal rather than a brief thump.",
     seen: "a few times",
     symptom: "washer-noisy",
   },
   {
     slug: "washer-leaking-standpipe",
     appliance: "Washer",
-    question: "Is it normal for water to show up on the floor around my washer?",
+    question: "Is water on the floor around my washer always a washer problem?",
     answer:
-      "It can be, and it is not always the washer's fault. In our records this has traced back to the home's drain standpipe being partially clogged and overflowing during the drain part of the cycle, rather than anything wrong inside the machine.",
+      "No, but it always needs a look. In our records it has sometimes traced to a slow household drain that overflowed while the washer was emptying, not to anything wrong inside the machine.",
     tryThis:
-      "Check that the drain hose is not kinked and that the standpipe or drain it empties into is clear, and have a plumber look at slow household drains.",
+      "If water is near an outlet or cord, stay out of it and switch the power off at the breaker first. Then mop up. Next time it drains, watch the drain pipe. If the pipe overflows, that's a job for a plumber.",
     notNormalIf:
       "water is coming from under the machine itself, from a hose connection, or from the door or dispenser drawer during the cycle.",
     seen: "a few times",
@@ -63,25 +63,25 @@ export const NORMAL: NormalQ[] = [
   {
     slug: "dryer-vent-restricted-drying",
     appliance: "Dryer",
-    question: "Is it normal for my dryer to take more than one cycle to dry a load?",
+    question: "Is it normal for my dryer to take more than one cycle to dry a normal load?",
     answer:
-      "Often, yes, and the most common reason in our records is not the dryer itself but a partially blocked exhaust vent, a kinked vent hose, or a low heat or eco setting left on from a previous load. Once airflow is restored or the setting is adjusted, drying time usually goes back to normal.",
+      "It's common, but don't ignore it. It can be as simple as a low-heat or eco setting left on. It can also mean the vent is blocked, and a blocked vent is a fire risk, not just a slow dryer.",
     tryThis:
-      "Clean the lint filter before every load, check that the exhaust vent hood outside opens and closes freely, and check your heat level or eco setting against the size of the load.",
+      "Check the heat setting, and clean the lint screen before or after every load. Then look at the vent hood outside while the dryer runs. If the air is weak, have the vent cleaned before you keep using it.",
     notNormalIf:
-      "the dryer runs a full cycle with no heat at all, shuts off on its own, or you smell burning.",
+      "the vent airflow is weak, the dryer or the laundry room gets unusually hot, there's no heat at all, or it shuts off on its own. If you smell burning, stop and unplug it.",
     seen: "often",
     symptom: "dryer-not-heating",
   },
   {
     slug: "dryer-new-install-power",
     appliance: "Dryer",
-    question: "Is it normal for a newly installed dryer to not start or only buzz?",
+    question: "Why would a newly installed dryer not start, or only buzz?",
     answer:
-      "It can be, and in our records this has come down to the home's outlet or power cord rather than the dryer. Electric dryers need a properly matched 240 volt cord and outlet, and a mismatched or older-style plug will keep the dryer from starting correctly.",
+      "That isn't normal, but it may not be the dryer. Most electric dryers need a 240-volt outlet and a cord that matches it. A wrong cord, a loose connection or a weak outlet can stop it from starting, and can overheat.",
     tryThis:
-      "Confirm the dryer's power cord matches your outlet type and that an electrician or installer has verified the outlet is supplying the correct voltage.",
-    notNormalIf: "the outlet and cord are both confirmed correct and the dryer still won't start.",
+      "Leave it unplugged and call the installer, or an electrician. Never use a plug adapter, and don't change the cord or the outlet yourself.",
+    notNormalIf: "an electrician or installer has confirmed the outlet and cord are right and the dryer still won't start. Then it's a repair.",
     seen: "a few times",
     symptom: "dryer-wont-start",
   },
@@ -94,9 +94,9 @@ export const NORMAL: NormalQ[] = [
     answer:
       "Often, yes. A thermometer sitting near the door, up front, or surrounded by open air reads warmer than the average temperature inside, because that spot swings the most every time the door opens. In our records, fridges that measured warm on a customer's own thermometer were usually within a normal range once measured correctly.",
     tryThis:
-      "Take the reading from the middle of the fridge, away from the door and vents, ideally with a glass of water instead of open air, and let it settle for a few hours.",
+      "Take the reading from the middle of the fridge, away from the door and vents, ideally with a glass of water instead of open air, and leave it there overnight. If the first reading is above 40°F, keep perishable food in a cooler with ice or another fridge until you know.",
     notNormalIf:
-      "food is visibly spoiling, the fridge side stays above 40°F for more than two hours (the food-safety line), or the fridge feels warm throughout rather than just near the door.",
+      "the fridge side stays above 40°F, or feels warm throughout and not just near the door. Throw out perishable food that has been above 40°F for two hours or more, even if it looks and smells fine.",
     seen: "a few times",
     symptom: "fridge-not-cooling",
   },
@@ -121,7 +121,7 @@ export const NORMAL: NormalQ[] = [
     tryThis:
       "Note when the noise happens (right after the door closes, during ice or water dispensing, or at random times), since that can point to which normal part is making it.",
     notNormalIf:
-      "the noise is a loud grinding, squealing, or banging that repeats constantly, or gets noticeably louder over time.",
+      "the noise is a loud grinding, squealing, or banging that repeats constantly, gets louder over time, or comes with food getting warm.",
     seen: "often",
     symptom: "fridge-noisy",
   },
@@ -146,7 +146,7 @@ export const NORMAL: NormalQ[] = [
       "Often, yes. New appliances ship with a clear protective film over the display or control panel, and it can look like a bubble, scratch, or defect in the finish until it is peeled off. The same thing shows up on new dishwashers' control panels.",
     tryThis: "Look closely at the edge of the marked area for a peel tab or film edge before assuming it is damage.",
     notNormalIf:
-      "the surface underneath is actually scratched, cracked, or discolored once the film is fully removed.",
+      "the surface underneath is actually scratched, cracked, or discolored once the film is fully removed. Tell the store right away if so.",
     seen: "a few times",
   },
 
@@ -154,12 +154,12 @@ export const NORMAL: NormalQ[] = [
   {
     slug: "dishwasher-gfci-nuisance-trip",
     appliance: "Dishwasher",
-    question: "Is it normal for my dishwasher to trip a GFCI outlet or breaker?",
+    question: "Is it normal for my dishwasher to trip a GFCI outlet or a breaker?",
     answer:
-      "It can be. GFCI outlets and breakers are sensitive to small amounts of current leakage, and a dishwasher on a GFCI protected circuit can trip it even when the dishwasher itself is fine, especially right after it is first installed.",
-    tryThis: "Reset the GFCI outlet or breaker and see if the dishwasher can run a full cycle without tripping it again.",
+      "No. A GFCI or breaker trips to protect you. The cause may be the dishwasher, the wiring or the outlet, but something needs a look.",
+    tryThis: "Reset it once. If it trips again, leave it off and call. Don't move the dishwasher to an outlet without GFCI protection to make it stop.",
     notNormalIf:
-      "it trips every single time you run it, also trips on a non GFCI circuit, or you notice any burning smell.",
+      "it trips a second time, or you notice a burning smell, heat or scorch marks at the outlet. Stop using it.",
     seen: "a few times",
     symptom: "dishwasher-wont-start",
   },
@@ -170,7 +170,7 @@ export const NORMAL: NormalQ[] = [
     answer:
       "Often, yes, if you are not using rinse aid. Rinse aid breaks the surface tension of water so it sheets off dishes instead of beading up, and without it, plastic items especially can come out visibly wet even when the heating element is working fine.",
     tryThis: "Fill the rinse aid dispenser and run a full cycle before judging drying performance again.",
-    notNormalIf: "dishes still come out wet with rinse aid topped off and the heating element confirmed working.",
+    notNormalIf: "dishes still come out wet with the rinse aid full and the heated-dry setting on, if yours has one.",
     seen: "a few times",
   },
   {
@@ -180,7 +180,7 @@ export const NORMAL: NormalQ[] = [
     answer:
       "It can be, and the cause is often the drain hose path rather than the dishwasher itself. A hose that loses its high loop, gets kinked, or runs through several tight bends on its way to the disposal can slow or block draining even when the pump is fine.",
     tryThis:
-      "Check that the drain hose keeps a high loop before it reaches the disposal or drain, and clear any debris from the drain filter and garbage disposal.",
+      "Check that the drain hose keeps a high loop before it reaches the disposal or drain. Switch the dishwasher off at the breaker, then lift out its filter and rinse it. Run the disposal with cold water to clear it. Never put your hand in a disposal.",
     notNormalIf: "the drain path is clear and properly looped and the dishwasher still won't drain.",
     seen: "a few times",
     symptom: "dishwasher-not-draining",
@@ -200,11 +200,11 @@ export const NORMAL: NormalQ[] = [
   {
     slug: "dishwasher-water-around-base",
     appliance: "Dishwasher",
-    question: "Is it normal for a little water to show up around the base of my dishwasher?",
+    question: "Is a little water around the base of my dishwasher always a broken part?",
     answer:
-      "It can be. A door vent cover that was removed for cleaning and not fully reseated, or a dishwasher that isn't sitting level, can both let a small amount of water escape without anything inside the dishwasher being broken.",
-    tryThis: "Make sure the door vent cover is fully seated and check that the dishwasher is level front to back and side to side.",
-    notNormalIf: "water is pooling under the dishwasher every cycle, or you can see it coming from a hose or fitting.",
+      "No, but don't leave it. A dishwasher that isn't level, or food stuck where the door meets its seal, can let water out with nothing broken inside. Even a small leak can damage the floor and cabinets.",
+    tryThis: "If water is near an outlet or cord, stay out of it and switch the power off at the breaker first. Wipe the door seal and the edge of the door, and check that the dishwasher is level front to back and side to side. Then watch one cycle.",
+    notNormalIf: "water comes back after that, or you can see it coming from a hose or fitting. Close the water valve under the sink and call.",
     seen: "a few times",
     symptom: "dishwasher-leaking",
   },
@@ -217,9 +217,9 @@ export const NORMAL: NormalQ[] = [
     answer:
       "Yes, this is common on a new range or oven. Manufacturing oils and coatings need to burn off the first several times it heats up, which can create a noticeable smell or light smoke along with some discoloration on the racks or oven floor.",
     tryThis:
-      "Run the oven empty at a moderate temperature with the kitchen vented (open a window, run the range hood) until the smell clears, which is usually within the first few uses.",
+      "First check that all the packing material, tape and plastic is out of the oven. Then follow the first-use steps in your manual, with a window open and the range hood on. Keep pet birds out of the room: some oven fumes can harm them.",
     notNormalIf:
-      "the smell persists well past the first several uses, smells like gas rather than burn in, or comes with visible flame or heavy smoke.",
+      "the smell is still there after the first several uses, or there's heavy smoke or flame. If you smell gas, leave and call 911 or the gas company from outside.",
     seen: "a few times",
   },
   {
@@ -239,9 +239,9 @@ export const NORMAL: NormalQ[] = [
     appliance: "Range & oven",
     question: "Is it normal for my cooktop to seem slow to boil water or for a burner to cycle on and off?",
     answer:
-      "It can be. Boil time ratings assume a flat-bottomed pan with a lid, so an uneven or curved pan bottom will boil noticeably slower. Induction and some radiant burners also cycle power on and off by design to hold a chosen heat level, especially with a pan smaller than the burner.",
+      "It can be. A warped or rounded pan bottom, or a pan without a lid, boils more slowly. Induction and some radiant burners also cycle power on and off by design to hold a chosen heat level, especially with a pan smaller than the burner.",
     tryThis: "Use a flat, full sized pan with a lid, and match the pan size to the burner size, especially on an induction cooktop.",
-    notNormalIf: "a burner does not heat at all, or shuts off completely rather than cycling.",
+    notNormalIf: "a burner doesn't heat at all, or won't turn down or off. If it won't turn off, switch the range off at the breaker.",
     seen: "a few times",
   },
 
@@ -251,10 +251,10 @@ export const NORMAL: NormalQ[] = [
     appliance: "Microwave",
     question: "Is it normal for my microwave to feel hot to the touch, or for the fan not to run the whole time?",
     answer:
-      "It can be. The magnetron and surrounding housing normally warm up during use, sometimes enough to feel warm or hot on the outside, and the cooling fan on many models only runs during part of the cycle rather than the entire time.",
+      "It can be. The magnetron and surrounding housing normally warm up during use, sometimes enough to feel warm or hot on the outside, and on some models the cooling fan runs for only part of the time. Your manual says how yours works.",
     tryThis:
-      "Confirm the microwave is still heating food fully and that any built in vent fan on an over the range model is not blocked.",
-    notNormalIf: "you see sparking, smell burning, or the microwave stops heating food properly.",
+      "Check that nothing blocks the vents, and that there's space around the microwave.",
+    notNormalIf: "you see sparking, smell burning, it runs with the door open, or it stops heating food. If any of the first three happen, unplug it and don't use it.",
     seen: "a few times",
     symptom: "microwave-not-heating",
   },

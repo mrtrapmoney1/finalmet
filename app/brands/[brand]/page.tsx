@@ -13,6 +13,7 @@ import {
   symptomsFor,
 } from "@/lib/brands";
 import { SYMPTOMS } from "@/lib/symptoms";
+import { photoForBrand } from "@/lib/photos";
 import { pageMeta } from "@/lib/seo";
 import { brandServiceJsonLd, breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
 import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
@@ -29,6 +30,9 @@ export function generateStaticParams() {
   return BRANDS.map((b) => ({ brand: b.slug }));
 }
 
+/** "Samsung appliance", but "GE Appliances", which already says it. */
+const withAppliance = (name: string) => (/appliances$/i.test(name) ? name : `${name} appliance`);
+
 export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -36,7 +40,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!brand) return {};
   const kinds = joinList(brand.appliances.map((a) => applianceBySlug(a)!.plural));
   return pageMeta({
-    title: `${brand.name} appliance repair in Lincoln & Omaha`,
+    title: `${withAppliance(brand.name)} repair in Lincoln & Omaha`,
     description: `Authorized in-home ${brand.name} repair for ${kinds} across 200+ Nebraska and western Iowa zip codes, plus how ${withArticle(brand)} warranty claim works.`,
     path: `/brands/${brand.slug}`,
   });
@@ -73,7 +77,7 @@ export default async function BrandPage({ params }: Params) {
           <Breadcrumbs trail={trail} />
           <p className={`eyebrow ${styles.heroEyebrow}`}>{`${brand.name} authorized servicer`}</p>
           <h1 className={`${styles.title} display`}>
-            {brand.name} appliance repair<span className="dot">.</span>
+            {withAppliance(brand.name)} repair<span className="dot">.</span>
           </h1>
           <p className={styles.body}>
             {brand.credential ? `${brand.credential} ` : ""}
@@ -108,10 +112,10 @@ export default async function BrandPage({ params }: Params) {
         <section className={`section ${styles.related}`} aria-labelledby="kinds-heading">
           <div className="container">
             <h2 id="kinds-heading" className={`${styles.h2} display reveal`}>
-              Which {brand.name} appliance<span className="dot">?</span>
+              Which {brand.name} machine<span className="dot">?</span>
             </h2>
             <p className={`${styles.lede} reveal`}>
-              Each page ranks the parts we replace most on that {brand.name} appliance, from a sample
+              Each page ranks the parts we replace most on that {brand.name} machine, from a sample
               of our 2025 repairs. The mix follows the warranty work we&apos;re sent, not how often a
               brand fails.
             </p>
@@ -189,7 +193,7 @@ export default async function BrandPage({ params }: Params) {
         </div>
       </section>
 
-      <CTA photo="kitchen" />
+      <CTA photo={photoForBrand(brand.slug)} />
     </>
   );
 }

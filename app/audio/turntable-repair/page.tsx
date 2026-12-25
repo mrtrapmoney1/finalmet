@@ -119,7 +119,7 @@ export default function TurntableRepairPage() {
             <div className={styles.metaItem}>
               <dt className={styles.metaLabel}>What it costs</dt>
               <dd className={styles.metaValue}>
-                <Link href="/faq#what-does-a-diagnostic-cost" className={styles.cardLink}>
+                <Link href="/faq#what-does-a-diagnostic-cost" className={`${styles.cardLink} tap`}>
                   Depends on coverage
                 </Link>
               </dd>
@@ -228,7 +228,7 @@ export default function TurntableRepairPage() {
       <CTA
         heading="Record player acting up?"
         body="Call the shop and tell us the make and what it's doing. Walk-in drop-off, no appointment."
-        photo="bookshelf-speakers"
+        photo="turntable"
         item="audio"
       />
     </>

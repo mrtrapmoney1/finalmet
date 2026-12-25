@@ -199,6 +199,7 @@
 }
 
 .more {
+  composes: tap from global;
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
@@ -236,7 +237,6 @@
 .indexList {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-2);
   border-top: 1px solid var(--color-border);
   padding-top: var(--sp-4);
 }
@@ -247,6 +247,9 @@
 }
 
 .indexLink {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-min);
   color: var(--color-text-muted);
   transition: color var(--action-duration) var(--action-ease);
 }

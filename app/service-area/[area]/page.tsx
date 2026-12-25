@@ -15,6 +15,7 @@ import { TownZips } from "@/components/content/TownZips";
 import { ZipChecker } from "@/components/ZipChecker";
 import { groupByTown } from "@/lib/zip-towns";
 import { ShareBars } from "@/components/content/ShareBars";
+import { photoForArea } from "@/lib/photos";
 import { pageMeta } from "@/lib/seo";
 import { localServiceJsonLd, breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
 import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
@@ -185,8 +186,8 @@ export default async function AreaPage({ params }: Params) {
               {area.rate === "extended" &&
                 `${area.name} is outside the Lincoln/Omaha metro, so visits here typically fall under the extended-area diagnostic fee; we confirm the tier when you book. `}
               {!area.rate && `We confirm the ${area.name} diagnostic fee tier, Lincoln/Omaha or extended area, when you book. `}
-              Under a warranty or plan, the diagnostic fee is typically covered; otherwise it counts
-              toward the repair.{" "}
+              Under a warranty or plan, the diagnostic fee is typically covered, though a plan may charge
+              its own service fee. Otherwise it counts toward the repair if you go ahead.{" "}
               <Link href="/faq#what-does-a-diagnostic-cost" className={styles.cardLink}>
                 The exact figures
               </Link>
@@ -254,7 +255,7 @@ export default async function AreaPage({ params }: Params) {
         </div>
       </section>
 
-      <CTA photo="kitchen" />
+      <CTA photo={photoForArea(area.slug)} />
     </>
   );
 }

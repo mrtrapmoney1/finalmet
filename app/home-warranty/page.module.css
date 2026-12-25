@@ -6,7 +6,7 @@
 
 .heroInner {
   max-width: 48rem;
-  padding-block: clamp(var(--sp-16), 8vw, var(--sp-32));
+  padding-block: clamp(var(--sp-8), 8vw, var(--sp-32));
 }
 
 .heroEyebrow {
@@ -190,6 +190,7 @@
 }
 
 .askLink {
+  composes: tap from global;
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
@@ -229,6 +230,7 @@
 }
 
 .splitLink {
+  composes: tap from global;
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);

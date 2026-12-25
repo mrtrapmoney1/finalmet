@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { BUSINESS } from "@/lib/business";
 import { pageMeta } from "@/lib/seo";
+import { breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
+import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import {
   ZIP_REGIONS,
   SERVED_COUNTIES,
@@ -22,12 +24,20 @@ export const metadata = pageMeta({
   path: "/service-area",
 });
 
+const trail: Crumb[] = [
+  { name: "Home", path: "" },
+  { name: "Service area", path: "/service-area" },
+];
+
+const townCount = (n: number) => `${n} ${n === 1 ? "town" : "towns"}`;
+
 export default function ServiceAreaPage() {
   return (
     <>
+      <script {...jsonLdScript(breadcrumbJsonLd(trail))} />
       <section className={styles.head}>
         <div className={`container ${styles.headInner}`}>
-          <p className={`eyebrow ${styles.eyebrow}`}>Service Area</p>
+          <Breadcrumbs trail={trail} />
           <h1 className={`${styles.title} display`}>
             Do we come to you<span className="dot">?</span>
           </h1>
@@ -72,7 +82,7 @@ export default function ServiceAreaPage() {
                     {region.name} <span className={styles.regionState}>{region.state}</span>
                   </span>
                   <span className={styles.regionMeta}>
-                    <span className={styles.regionCount}>{groupByTown(region.zips).length} towns</span>
+                    <span className={styles.regionCount}>{townCount(groupByTown(region.zips).length)}</span>
                     <span className={styles.regionIndicator} aria-hidden="true" />
                   </span>
                 </summary>

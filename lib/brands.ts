@@ -92,7 +92,7 @@ export interface Brand {
   };
 }
 
-const CHECKED = "2026-10-10";
+const CHECKED = "2026-12-24";
 
 export const BRANDS: Brand[] = [
   {
@@ -132,10 +132,10 @@ export const BRANDS: Brand[] = [
       steps: [
         "Keep the dated receipt or delivery ticket. LG's warranty terms ask for it as proof of the purchase date.",
         "Start a warranty repair online on LG's repair page: pick the product, then the symptom.",
-        "LG confirms the request and reviews available service dates with you.",
+        "Enter your address, then choose a date and time.",
       ],
       contacts: [{ label: "LG warranty repair request", href: "https://www.lg.com/us/support/repair-service/schedule-repair" }],
-      sources: ["https://www.lg.com/us/support/repair-service/schedule-repair"],
+      sources: ["https://www.lg.com/us/support/repair-service/schedule-repair", "https://www.lg.com/us/PDF/warranty/ha/WM/WM_1.pdf"],
       checked: CHECKED,
     },
   },
@@ -151,13 +151,13 @@ export const BRANDS: Brand[] = [
       steps: [
         "Have the model and serial number and your proof of purchase. GE accepts a sales receipt, or a builder's letter for an appliance that came with a new home.",
         "Schedule online at bodewell.com or by phone at 833-4BODEWELL.",
-        "Describe the problem when you book so the right parts can come on the first visit.",
+        "Describe the problem when you book. The more the technician knows, the better.",
       ],
       contacts: [
         { label: "Schedule GE Appliances service", href: "https://www.geappliances.com/ge/service-and-support/service.htm" },
         { label: "833-4BODEWELL", href: "tel:+18334263393" },
       ],
-      sources: ["https://www.geappliances.com/ge/service-and-support/service.htm", "https://www.cafeappliances.com/support/schedule-service"],
+      sources: ["https://www.geappliances.com/ge/service-and-support/service.htm", "https://products.geappliances.com/appliance/gea-support-search-content?contentId=34492"],
       checked: CHECKED,
     },
   },
@@ -171,11 +171,11 @@ export const BRANDS: Brand[] = [
         "Frigidaire and Electrolux warranty repairs are booked through Electrolux's owner service site, which checks your coverage while you book.",
       steps: [
         "Keep your receipt or payment record. Electrolux says the one-year limited warranty on most Frigidaire appliances starts on the delivery date.",
-        "Log in to Electrolux's service site, choose your registered appliance and book. Check the protection-plan box if you have one through Electrolux.",
-        "Bought it at Costco? Electrolux's Costco policy adds a year to the one-year part of the limited warranty.",
+        "Book on Electrolux's service site. It's quicker if your appliance is already registered there. Check the protection-plan box if you have one through Electrolux.",
+        "Bought it at Costco? Costco extends the manufacturer's warranty on major appliances to two years, so call Costco in the second year before you pay.",
       ],
       contacts: [{ label: "Book Frigidaire or Electrolux service", href: "https://owner.electrolux.com/repairs/information" }],
-      sources: ["https://owner.electrolux.com/repairs/information", "https://www.frigidaire.com/en/costco-warranty-policy"],
+      sources: ["https://owner.electrolux.com/repairs/information", "https://customerservice.costco.com/app/answers/answer_view/a_id/1213", "https://www.frigidaire.com/en/costco-warranty-policy"],
       checked: CHECKED,
     },
   },
@@ -232,14 +232,14 @@ export const BRANDS: Brand[] = [
       steps: [
         "Read the troubleshooting section of your manual first. Midea asks owners to do that before contacting them.",
         "Have your proof of purchase, the model and serial number, and a short description of the problem.",
-        "Contact Midea customer service at 1-866-646-4332, by email, or through Midea's US support page.",
+        "Contact Midea customer service at 1-866-646-4332, by email, or through Midea's US support page. Ask what you'd pay: some Midea warranties leave out labor or the diagnostic.",
       ],
       contacts: [
         { label: "Midea US support", href: "https://www.midea.com/us/support" },
         { label: "1-866-646-4332", href: "tel:+18666464332" },
       ],
       sources: [
-        "https://www.midea.com/content/dam/midea-aem/us/refrigerators/full-size-refrigerators/midea-29-3-cu--ft--standard-depth-dual-ice-3-door-french-door-/warranty-guide.pdf",
+        "https://www.midea.com/content/dam/midea-aem/us/refrigerators/french-door/mrf29d6ast/Midea-Refrigerator-2-Year-Warranty-Guide.pdf",
       ],
       checked: CHECKED,
     },
@@ -253,7 +253,7 @@ export const BRANDS: Brand[] = [
       summary:
         "Fisher & Paykel's US terms describe a two-year manufacturer's warranty on its appliances. Claims go through its customer care team.",
       steps: [
-        "Have the model and serial number and your purchase date.",
+        "Have the model and serial number and proof of your purchase date.",
         "Call Fisher & Paykel customer care at 1-888-936-7872 or email the US customer care team.",
         "Or book a technician from the help and support page on Fisher & Paykel's US site.",
       ],
@@ -272,11 +272,11 @@ export const BRANDS: Brand[] = [
     appliances: ["washer", "dryer", "refrigerator", "dishwasher", "range"],
     warranty: {
       summary:
-        "Kenmore's warranty statements say coverage needs proof of the original sale from an authorized Kenmore retailer. Terms vary by appliance.",
+        "Kenmore's warranty statements ask for proof of the original sale. Terms vary by appliance.",
       steps: [
         "Find your proof of the original sale. Kenmore's warranty statements require it for coverage.",
         "Have the model and serial number ready.",
-        "Call the number on Kenmore's warranty page, 1-844-553-6667, to get the coverage it states for your appliance.",
+        "For a washer, dryer, refrigerator, dishwasher or range, call 1-844-553-6667. Kenmore lists other numbers for freezers, microwaves and compact refrigerators.",
       ],
       contacts: [
         { label: "Kenmore warranty statements", href: "https://www.kenmore.com/warranty-information/" },

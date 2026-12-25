@@ -54,6 +54,7 @@
 }
 
 .bbb {
+  composes: tap from global;
   font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
   color: var(--color-text);
@@ -75,12 +76,12 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--sp-1);
 }
 
 .link {
-  display: inline-block;
-  padding-block: var(--sp-2);   /* ensures >=24px tap target (WCAG 2.5.8) */
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
   font-size: var(--fs-sm);
   color: var(--color-text-muted);
   transition: color var(--action-duration) var(--action-ease);
@@ -96,6 +97,7 @@
 }
 
 .phone {
+  composes: tap from global;
   display: block;
   font-size: var(--fs-xl);
   font-weight: var(--fw-bold);
@@ -140,6 +142,7 @@
 }
 
 .directions {
+  composes: tap from global;
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
@@ -170,6 +173,7 @@
 }
 
 .legalLink {
+  composes: tap from global;
   display: inline-block;
   padding-block: var(--sp-1);   /* >=24px tap target */
 }

@@ -133,7 +133,7 @@ export const SERVICES: Service[] = [
   {
     slug: "tv",
     title: "TV Repair",
-    tagline: "Board-level repair. Drop off at our Lincoln shop.",
+    tagline: "Tested on the bench. Drop off at our Lincoln shop.",
     description:
       "PSU, T-Con, LED driver and A-board work for homes and for the bars, restaurants and gyms that run screens all day.",
     brands: [
@@ -202,6 +202,7 @@ export const NAV_LINKS = [
   { label: "Home Warranty", href: "/home-warranty" },
   { label: "Service Area", href: "/service-area" },
   { label: "FAQ", href: "/faq" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
@@ -223,7 +224,7 @@ export const TRUST_BADGES = [
   },
   { label: "Since 1947", href: "/about" },
   { label: "200+ Zip Codes", href: "/service-area" },
-  { label: "OEM Parts Only", href: "/faq#do-you-use-original-manufacturer-parts" },
+  { label: "OEM Parts", href: "/faq#do-you-use-original-manufacturer-parts" },
 ] as const;
 
 // Headline figures used across the site.

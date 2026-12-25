@@ -20,7 +20,9 @@
 //  - `dateModified`. We have no honest per-page source for it. Build time is
 //    a lie (every page would claim to change on every deploy) and an absent
 //    field beats a false one.
+import type { BlogPost } from "./blog";
 import { BUSINESS, type Service } from "./business";
+import { img } from "./images";
 
 /** Reference to the single LocalBusiness node emitted by app/layout.tsx. */
 export function businessRef() {
@@ -190,6 +192,30 @@ export function faqJsonLd(items: { q: string; a: string }[]) {
       name: item.q,
       acceptedAnswer: { "@type": "Answer", text: item.a },
     })),
+  };
+}
+
+/**
+ * One blog post. The shop is both author and publisher: posts carry no
+ * writer's name.
+ */
+export function articleJsonLd(
+  post: Pick<BlogPost, "slug" | "title" | "dek" | "photo">,
+  /** The true publish date (`FIRST_PUBLISHED`), or null before launch. */
+  published: string | null,
+) {
+  const url = `${BUSINESS.url}/blog/${post.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.dek,
+    image: `${BUSINESS.url}${img(post.photo).src}`,
+    url,
+    mainEntityOfPage: url,
+    ...(published && { datePublished: published }),
+    author: businessRef(),
+    publisher: businessRef(),
   };
 }
 

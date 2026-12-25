@@ -81,11 +81,8 @@ export default function ContactPage() {
                 Broken after hours?
               </p>
               <p className={styles.afterHoursBody}>
-                We open weekdays at {displayTime(BUSINESS.openingHours.opens)}. In the meantime: if an appliance is
-                leaking, shut off its water supply valve and unplug it. If
-                something smells hot or burnt, unplug it and leave it off. Don&apos;t
-                run a failing unit &quot;one more cycle&quot; to test it: that
-                usually turns a small repair into a larger one.
+                We open weekdays at {displayTime(BUSINESS.openingHours.opens)}. In the meantime: if an appliance is leaking and there&apos;s water near the plug, switch it off at the breaker first, then close its water valve. If something smells hot or burnt, unplug it if you can do that safely, and leave it off. If you see smoke or flames, or a carbon monoxide alarm sounds, get out and call 911. If you smell gas, leave the house first, then call 911 or the gas company. Don&apos;t
+                run a failing unit &quot;one more cycle&quot; to test it: that can turn a small repair into a larger one.
               </p>
               <p className={styles.afterHoursBody}>
                 Email us whenever you like, or call when we open, and we&apos;ll

@@ -178,6 +178,25 @@ html:not(.js) .js-only {
   display: none;
 }
 
+/* A finger needs about 44px. This grows the part you can tap, not what you see.
+   For links that stand alone; in a row or list, keep enough gap that neighbours
+   don't overlap. CSS Modules use it with `composes: tap from global`. */
+@media (pointer: coarse) {
+  .tap {
+    position: relative;
+  }
+
+  .tap::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, var(--tap-min));
+    height: max(100%, var(--tap-min));
+    transform: translate(-50%, -50%);
+  }
+}
+
 /* Skip link for keyboard users */
 .skip-link {
   position: absolute;

@@ -6,13 +6,14 @@ import { breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
 import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { FromTheBlog } from "@/components/content/FromTheBlog";
 import { CTA } from "@/components/sections/CTA";
 import styles from "@/components/content/GuidePage.module.css";
 
 export const metadata = pageMeta({
   title: "Bought it at a big store? Who handles the repair",
   description:
-    "Home Depot, Costco, Nebraska Furniture Mart, Menards, Lowe's, Best Buy or Ferguson: who to call when an appliance breaks, manufacturer warranty first, then the store's protection plan.",
+    "Home Depot, Costco, Nebraska Furniture Mart, Menards, Lowe's, Best Buy or Ferguson Home: who to call when an appliance breaks, manufacturer warranty first, then the store's protection plan.",
   path: "/bought-at",
 });
 
@@ -103,11 +104,12 @@ export default function BoughtAtPage() {
               Home warranty claims
               <Icon name="arrow" size={16} />
             </Link>
+            <FromTheBlog path="/bought-at" />
           </div>
         </div>
       </section>
 
-      <CTA photo="kitchen" />
+      <CTA photo="kitchen-set" />
     </>
   );
 }

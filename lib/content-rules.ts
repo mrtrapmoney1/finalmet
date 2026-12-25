@@ -23,7 +23,10 @@ import { MIN_SAMPLE } from "@/lib/shares";
 import { TV_BRANDS } from "@/lib/tv-brands";
 import { COVERAGE_ROUTES, COVERAGE_SOURCES, COVERAGE_DISCLAIMER } from "@/lib/coverage";
 import { helperData } from "@/lib/helper-data";
-import { COVERAGE_OPTIONS, dangerIn, NEXT_TIME, OUT_OF_POCKET, say, START } from "@/lib/helper-flow";
+import { SITUATIONS } from "@/lib/situations";
+import { POSTS, linksIn } from "@/lib/blog";
+import { MSA, SUPPLIERS, SUPPLIER_DISCLAIMER } from "@/lib/partners";
+import { COVERAGE_OPTIONS, DANGER, dangerIn, NEXT_TIME, OUT_OF_POCKET, say, START } from "@/lib/helper-flow";
 import { HELPER_CASES } from "@/lib/helper-cases";
 import { findForbidden } from "@/lib/forbidden.mjs";
 
@@ -47,7 +50,8 @@ const PUBLISHED_CONTENT = {
   BUSINESS, SERVICES, STATS, TRUST_BADGES, SYMPTOMS, FIELD_NOTES, GLOSSARY, NORMAL,
   BRANDS, RETAILERS, SERVICE_AREA_PAGES, BRAND_APPLIANCE_RECORDS,
   COVERAGE_ROUTES, COVERAGE_SOURCES, COVERAGE_DISCLAIMER,
-  COVERAGE_OPTIONS, NEXT_TIME, OUT_OF_POCKET,
+  COVERAGE_OPTIONS, NEXT_TIME, OUT_OF_POCKET, SITUATIONS, DANGER, POSTS,
+  SUPPLIERS, MSA, SUPPLIER_DISCLAIMER,
 };
 
 /** Returns every violation, so one build run reports them all. */
@@ -100,9 +104,36 @@ export function findContentViolations(): string[] {
   }
   for (const p of helper.problems) {
     if (p.item !== null && !helper.items.some((i) => i.slug === p.item)) problems.push(`helper: "${p.slug}" has unknown item`);
-    if (p.item === null && p.slug !== "appliance-error-code") problems.push(`helper: "${p.slug}" has no item`);
+    if (p.item === null && !p.slug.startsWith("appliance-")) problems.push(`helper: "${p.slug}" has no item`);
+  }
+  const helperSlugs = helper.problems.map((p) => p.slug);
+  for (const slug of new Set(helperSlugs.filter((s, i) => helperSlugs.indexOf(s) !== i))) problems.push(`helper: "${slug}" is used twice`);
+  for (const s of SITUATIONS) {
+    // Either there is something safe to check, or the answer is all there is. Never both "switch it off" and "try this".
+    if (s.off && s.checks?.length) problems.push(`situation "${s.slug}" says to switch it off, then gives checks`);
+    if (s.link && !s.link.href.startsWith("https://")) problems.push(`situation "${s.slug}" needs an https link`);
+    const copy = [s.answer, s.stop, ...(s.checks ?? []), ...s.look].join(" ");
+    if (TALLY.test(copy) || /\bour (records|notes|sample)\b|\d%/i.test(copy)) problems.push(`situation "${s.slug}" claims a finding from our records`);
   }
   if (/"(n|repaired|pace|share)":/.test(JSON.stringify(helper))) problems.push("helper data carries internal counts or shares");
+
+  // Blog posts: each one is sourced in the text, tied into the site, and free
+  // of figures from our tickets (those live on the guides, with their caveats).
+  const postSlugs = POSTS.map((p) => p.slug);
+  if (new Set(postSlugs).size !== postSlugs.length) problems.push("two blog posts share a slug");
+  for (const post of POSTS) {
+    const links = linksIn(post);
+    const text = JSON.stringify(post);
+    if (links.filter((l) => l.href.startsWith("/")).length < 2) problems.push(`post "${post.slug}" needs at least two links into the site`);
+    if (!links.some((l) => l.href.startsWith("https://"))) problems.push(`post "${post.slug}" cites no outside source`);
+    for (const l of links) {
+      if (!/^(\/|https:\/\/)/.test(l.href)) problems.push(`post "${post.slug}" has a bad link "${l.href}"`);
+      if (/^(here|click here|this|read more|link)$/i.test(l.text)) problems.push(`post "${post.slug}" links the word "${l.text}"; link words that name the page`);
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(post.checked)) problems.push(`post "${post.slug}" has no valid checked date`);
+    if (/\bour (records|sample)\b/i.test(text) || TALLY.test(text)) problems.push(`post "${post.slug}" quotes figures from our records`);
+    if (text.includes("\u2014")) problems.push(`post "${post.slug}" has an em-dash`);
+  }
 
   for (const q of NORMAL) {
     if (q.symptom && !symptomSlugs.has(q.symptom)) problems.push(`normal "${q.slug}" links unknown symptom "${q.symptom}"`);

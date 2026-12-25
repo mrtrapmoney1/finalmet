@@ -4,15 +4,18 @@ import { pageMeta } from "@/lib/seo";
 import { faqJsonLd, breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
+import { FromTheBlog } from "@/components/content/FromTheBlog";
 import { CTA } from "@/components/sections/CTA";
 import { CoverageMap } from "@/components/sections/CoverageMap";
 import { cssVars } from "@/lib/css-vars";
+import guide from "@/components/content/GuidePage.module.css";
 import styles from "./page.module.css";
 
 export const metadata = pageMeta({
   title: "Home Warranty Appliance Repair, Lincoln NE",
   description:
-    "Your appliance, TV, audio or microwave repair may already be covered. See which warranty or plan goes with your brand, and where to start the claim.",
+    "Your appliance, TV, audio or microwave repair may already be covered. See which kinds of coverage may apply, and where to start the claim.",
   path: "/home-warranty",
 });
 
@@ -25,7 +28,7 @@ const STEPS = [
   {
     n: "02",
     title: "Call your warranty or plan",
-    body: "Open the claim first, then ask whether you can request Metro TV & Appliances. Some plans choose the repair company themselves.",
+    body: "Open the claim and wait for approval before any repair starts, or the plan may not pay. Then ask whether you can request Metro TV & Appliances. Some plans choose the repair company themselves.",
   },
   {
     n: "03",
@@ -42,7 +45,7 @@ const PREP = [
   {
     icon: "chip" as const,
     label: "Model number",
-    body: "Usually on a tag inside the door frame, behind a drawer, or on the back panel. This is the one they'll ask for first.",
+    body: "Usually on a tag inside the door frame, behind a drawer, or on the back panel. Have this one ready first.",
   },
   {
     icon: "doc" as const,
@@ -68,7 +71,7 @@ const PREP = [
    reliably notify us. That last one isn't stated anywhere else on the site. */
 const ASK = [
   {
-    q: "“Is this a sealed-system failure?”",
+    q: "“Is the sealed system still covered on this model, and does that include labor?”",
     a: "Worth asking on any fridge or freezer that isn't cooling. Many brands cover the sealed system, the compressor and refrigeration circuit, for years longer than the rest of the unit, so a failure that looks out of warranty sometimes isn't.",
     href: "/glossary#sealed-system",
     label: "What a sealed system is",
@@ -81,7 +84,7 @@ const ASK = [
   },
   {
     q: "“Who dispatches the technician, and can I request Metro TV?”",
-    a: "This is the one that stalls repairs. On some extended plans the provider ships parts straight to you and waits for you to arrange the install, and we may not be told a claim exists at all. If your plan works that way, call us once your claim is open and we'll pick it up from there.",
+    a: "This is the one that stalls repairs. On some extended plans the provider ships parts straight to you and waits for you to arrange the install, and we may not be told a claim exists at all. If your plan works that way, call us once your claim is approved and we'll pick it up from there.",
     href: null,
     label: null,
   },
@@ -94,12 +97,17 @@ const FAQ = [
   },
   {
     q: "Will it cover the whole repair?",
-    a: "That depends on your plan's terms, deductible and limits, which are set by your provider, not by us. We always give you a written estimate up front so nothing about cost is a surprise.",
+    a: "That depends on your plan's terms, deductible and limits, which are set by your provider, not by us. Ask them what you'd owe. For anything you pay us directly, you see a written estimate before the repair starts.",
   },
   {
     q: "What if I'm not covered?",
-    a: "No problem. We repair plenty of equipment without coverage, with original manufacturer parts and a written estimate before any work begins.",
+    a: "You can still ask us for the repair. You pay a diagnostic fee, which counts toward the repair if you go ahead, and you see a written estimate before any repair begins.",
   },
+];
+
+const trail: Crumb[] = [
+  { name: "Home", path: "" },
+  { name: "Home warranty", path: "/home-warranty" },
 ];
 
 export default function HomeWarrantyPage() {
@@ -110,23 +118,21 @@ export default function HomeWarrantyPage() {
       <script
         {...jsonLdScript(
           faqJsonLd(FAQ),
-          breadcrumbJsonLd([
-            { name: "Home", path: "" },
-            { name: "Home Warranty", path: "/home-warranty" },
-          ]),
+          breadcrumbJsonLd(trail),
         )}
       />
       <section className={styles.hero}>
         <div className={`container ${styles.heroInner}`}>
-          <p className={`eyebrow ${styles.heroEyebrow}`}>You may already be covered</p>
+          <Breadcrumbs trail={trail} />
           <h1 className={`${styles.heroTitle} display`}>
             Your repair may already be covered<span className="dot">.</span>
           </h1>
           <p className={styles.heroSub}>
             A dead dishwasher at home. A wall of dark TVs at the bar. A receiver gone
-            silent. A kitchen without its microwave. Different gear, same good news: a
-            warranty, plan, or manufacturer coverage may already pay for the fix.
-            Before you pay out of pocket, it&apos;s worth a look.
+            silent. A kitchen without its microwave. A warranty,
+            plan, or manufacturer coverage may already pay for some or all of the fix, so
+            look before you pay. Using it for business? Some warranties cover household
+            use only, so read the terms first.
           </p>
           <div className={styles.heroActions}>
             <Button href="#first-steps" variant="accent" size="lg">
@@ -139,7 +145,7 @@ export default function HomeWarrantyPage() {
             </Button>
           </div>
           <p className={styles.heroMeta}>
-            Factory-authorized, OEM parts only, Nebraska since {BUSINESS.founded}
+            Factory-authorized, original parts, Nebraska since {BUSINESS.founded}
           </p>
         </div>
       </section>
@@ -209,8 +215,8 @@ export default function HomeWarrantyPage() {
           <div className={`${styles.ask} reveal`}>
             <h3 className={styles.prepTitle}>Three questions worth asking</h3>
             <p className={styles.prepLede}>
-              Coverage is the provider&apos;s call, not ours. These are the
-              questions that most often change their answer.
+              Coverage is the provider&apos;s call, not ours. These
+              questions can change the answer.
             </p>
             <ul className={styles.askList}>
               {ASK.map((item) => (
@@ -231,11 +237,11 @@ export default function HomeWarrantyPage() {
           <div className={`${styles.split} reveal`}>
             <p className={styles.splitText}>
               <strong>Covered?</strong>{" "}
-              Ask whether you can request Metro TV &amp; Appliances, then call us with the
-              claim number to schedule.
+              Once the claim is approved, ask whether you can request Metro TV &amp; Appliances,
+              then call us with the claim number to schedule.
             </p>
             <p className={styles.splitText}>
-              <strong>Paying out of pocket?</strong> See what a repair runs.{" "}
+              <strong>Paying out of pocket?</strong> See what the diagnostic costs.{" "}
               {/* /cod was cut in Phase 4; its exact pricing lives on the FAQ's
                   diagnostic-cost answer, which FaqHashOpener expands on arrival. */}
               <Link href="/faq#what-does-a-diagnostic-cost" className={styles.splitLink}>
@@ -271,6 +277,9 @@ export default function HomeWarrantyPage() {
                 <p className={styles.faqA}>{item.a}</p>
               </details>
             ))}
+          </div>
+          <div className={guide.moreFoot}>
+            <FromTheBlog path="/home-warranty" />
           </div>
         </div>
       </section>

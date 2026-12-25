@@ -7,11 +7,12 @@ import { launcherLabel } from "@/lib/helper-label";
 import { track } from "@/lib/track";
 import { Icon } from "@/components/ui/Icon";
 import type { HelperContact } from "./HelperPanel";
+import { loadHelperPanel, warmHelper } from "./load-helper";
 import { OPEN_HELPER } from "./open-helper";
 import styles from "./Helper.module.css";
 
 // Nobody pays for the panel until they ask for it.
-const HelperPanel = dynamic(() => import("./HelperPanel").then((m) => m.HelperPanel), { ssr: false });
+const HelperPanel = dynamic(() => loadHelperPanel().then((m) => m.HelperPanel), { ssr: false });
 
 /** /contact already asks these questions; the legal pages aren't about a repair. */
 const QUIET_PAGES = ["/contact", "/privacy-policy", "/terms"];
@@ -30,6 +31,7 @@ export function Helper({ contact }: { contact: HelperContact }) {
   const opener = useRef<HTMLElement | null>(null);
 
   const show = useCallback((from: string) => {
+    warmHelper();
     opener.current = document.activeElement as HTMLElement | null;
     setAsked(true);
     setOpen(true);
@@ -62,12 +64,13 @@ export function Helper({ contact }: { contact: HelperContact }) {
         ref={launcher}
         type="button"
         className={`js-only ${styles.launcher}`}
+        onPointerDown={warmHelper}
         onClick={() => show("corner")}
         hidden={open || QUIET_PAGES.includes(path)}
         aria-haspopup="dialog"
       >
         <Icon name="wrench" size={20} />
-        {launcherLabel(path)}
+        <span className={styles.launcherLabel}>{launcherLabel(path)}</span>
       </button>
       {asked && <HelperPanel key={fresh} open={open} path={path} contact={contact} onClose={close} />}
     </>

@@ -1,4 +1,5 @@
-.wrap {
+.wrap:global(.section) {
+  padding-top: clamp(var(--sp-8), 9vw, var(--sp-32));
   background: var(--gradient-feature);
 }
 
@@ -157,6 +158,9 @@
 }
 
 .faqA a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
   color: var(--color-accent-text);
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -183,6 +187,7 @@
 }
 
 .asideGlossaryLink {
+  composes: tap from global;
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);

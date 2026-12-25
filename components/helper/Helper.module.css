@@ -13,7 +13,8 @@
   padding: var(--sp-2) var(--sp-5);
   border: 1px solid var(--color-bg);
   border-radius: var(--radius-full);
-  background: var(--color-text);
+  background: var(--color-helper-button);
+  backdrop-filter: blur(8px);
   color: var(--color-bg);
   font: inherit;
   font-weight: var(--fw-semibold);
@@ -68,7 +69,8 @@
   overflow: hidden;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--card-radius);
-  background: var(--color-bg);
+  background: var(--color-helper-panel);
+  backdrop-filter: blur(20px);
   color: var(--color-text);
   box-shadow: 0 24px 64px rgba(10, 13, 18, 0.22);
 }
@@ -209,6 +211,17 @@
 
 .choice:active {
   transform: translateY(1px);
+}
+
+.more summary {
+  min-height: var(--tap-min);
+  align-content: center;
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+
+.more .choices {
+  padding-top: var(--sp-2);
 }
 
 .say {
@@ -429,6 +442,35 @@
 
 /* Phones: a sheet from the bottom edge, with the page still visible above it. */
 @media (max-width: 599px) {
+  /* The button is the round part and never changes size, so its middle always
+     answers a tap. The label draws the whole pill behind it, so the see-through
+     color is only ever laid down once. No blur here: it costs a phone too much. */
+  .launcher {
+    justify-content: center;
+    width: var(--tap-min);
+    min-height: var(--tap-min);
+    padding: 0;
+    border-color: transparent;
+    background: none;
+    backdrop-filter: none;
+    font-size: var(--fs-sm);
+    box-shadow: none;
+    filter: drop-shadow(0 6px 12px rgba(10, 13, 18, 0.18));
+  }
+
+  .launcherLabel {
+    position: absolute;
+    inset: -1px -1px -1px auto;
+    z-index: -1;
+    display: flex;
+    align-items: center;
+    padding-inline: var(--sp-4) var(--tap-min);
+    border: 1px solid var(--color-bg);
+    border-radius: var(--radius-full);
+    background: var(--color-helper-button);
+    white-space: nowrap;
+  }
+
   .panel {
     inset: auto 0 0 0;
     width: 100%;
@@ -447,5 +489,30 @@
   .inPage,
   .panel {
     display: none;
+  }
+}
+
+/* At the top of a page the call button sits where the words would be. Show the
+   wrench alone there, and the words once the visitor scrolls. They are clipped,
+   not removed: a screen reader still has them, and nothing on the page moves. A
+   browser without scroll timelines shows them all the time. */
+@media (max-width: 599px) {
+  @supports (animation-timeline: scroll()) {
+    .launcherLabel {
+      animation: launcherWords linear both;
+      animation-timing-function: steps(1, end);
+      animation-timeline: scroll(root);
+      animation-range: 0 12rem;
+    }
+  }
+}
+
+@keyframes launcherWords {
+  from {
+    clip-path: inset(0 0 0 calc(100% - var(--tap-min)) round var(--radius-full));
+  }
+
+  to {
+    clip-path: none;
   }
 }

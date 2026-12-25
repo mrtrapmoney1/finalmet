@@ -88,6 +88,10 @@ export default function BrandsPage() {
               Which warranty goes with your brand
               <Icon name="arrow" size={16} />
             </Link>
+            <Link href="/parts" className={styles.moreFootLink}>
+              Where our parts come from
+              <Icon name="arrow" size={16} />
+            </Link>
           </div>
         </div>
       </section>

@@ -7,6 +7,7 @@ import type { ShopHours } from "@/lib/shop-hours";
 import { track } from "@/lib/track";
 import { Icon } from "@/components/ui/Icon";
 import { CurrentStep } from "./HelperSteps";
+import { loadHelperData } from "./load-helper";
 import styles from "./Helper.module.css";
 
 export interface HelperContact extends ShopHours {
@@ -24,25 +25,27 @@ interface HelperPanelProps {
   onClose: (returnFocus: boolean) => void;
 }
 
-const DATA_URL = "/helper-data";
 /** Same width as the phone styles in Helper.module.css. */
 const PHONE = "(max-width: 599px)";
 
-/** The repair notes, fetched once. */
 function useHelperData() {
   const [data, setData] = useState<HelperData | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
-    const abort = new AbortController();
-    fetch(DATA_URL, { signal: abort.signal })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`helper data: ${r.status}`))))
-      .then((d: HelperData) => setData(d))
-      .catch((error: unknown) => {
-        if (abort.signal.aborted) return;
+    let gone = false;
+    loadHelperData().then(
+      (d) => {
+        if (!gone) setData(d);
+      },
+      (error: unknown) => {
+        if (gone) return;
         console.error(error);
         setFailed(true);
-      });
-    return () => abort.abort();
+      },
+    );
+    return () => {
+      gone = true;
+    };
   }, []);
   return { data, failed };
 }
@@ -122,7 +125,7 @@ export function HelperPanel({ open, path, contact, onClose }: HelperPanelProps) 
         <div className={styles.head}>
           <div>
             <h2 id="helper-title" className={styles.title}>Repair helper</h2>
-            <p className={styles.sub}>Automatic answers from our repair notes</p>
+            <p className={styles.sub}>Automatic answers, written by our shop</p>
           </div>
           <button type="button" className={styles.close} onClick={() => onClose(true)} aria-label="Close repair helper">
             <Icon name="close" size={22} />

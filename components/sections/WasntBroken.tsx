@@ -12,8 +12,8 @@ import styles from "./WasntBroken.module.css";
 const PICKS = [
   { slug: "dishwasher-not-draining", phrase: "knockout plug" },
   { slug: "washer-noisy", phrase: "Shipping bolts" },
-  { slug: "dryer-not-heating", phrase: "240-volt outlet" },
-  { slug: "receiver-no-power", phrase: "protect mode" },
+  { slug: "dryer-not-heating", phrase: "inside the wall" },
+  { slug: "fridge-noisy", phrase: "another apartment" },
 ] as const;
 
 const FINDINGS = PICKS.map(({ slug, phrase }) => {

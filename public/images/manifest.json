@@ -131,5 +131,75 @@
     "height": 1000,
     "alt": "A vintage stereo receiver with a tuning dial and volume knobs.",
     "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAoAA4BaJQBYdiHoXWdZAAD+vJOxE2cUa2runM/rg9BNSGQ86CUUIekXPj72TiRtUFmc1isqOM9oOAAAAA=="
+  },
+  "parts-warehouse": {
+    "src": "/images/parts-warehouse.jpg",
+    "width": 1920,
+    "height": 1277,
+    "alt": "Tall warehouse shelves stacked with wrapped cartons.",
+    "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABQAgCdASoQAAsAA4BaJZQCsAYvXuV7BmiNyAAA/uzo1aFIgR+KlO/vz+8/UIbgX7zo0DCvf/R2WjERsG6n91QcBkcXHsMwKDcdPKaSLsu9ybEJ0M13OZE/RD6x3AAA"
+  },
+  "parts-drawers": {
+    "src": "/images/parts-drawers.jpg",
+    "width": 1920,
+    "height": 1514,
+    "alt": "Rows of small labelled drawers holding electronic components.",
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoQAA0AA4BaJZQCdAdwBIiimL4AAP7mBCdXpHSU4SU8iLSf7FqMU2/jioReyz0Klor4j+S9bi0gAJ+rLVoW8yRr7EKCEhtWYAA="
+  },
+  "refrigerator": {
+    "src": "/images/refrigerator.jpg",
+    "width": 1920,
+    "height": 1280,
+    "alt": "A white French-door refrigerator with brass handles in a bright kitchen.",
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoQAAsAA4BaJZQC7AEIZPA4IAD+84Py5YnzA8Mf4TgTA6Bw3LrZhcZgOLN3kFItfWV+SH9ht2tASBAA"
+  },
+  "laundry-pair": {
+    "src": "/images/laundry-pair.jpg",
+    "width": 1920,
+    "height": 1280,
+    "alt": "A dark gray front-load washer and dryer side by side in a laundry closet.",
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAsAA4BaJZwAAu16vyBmxQAA97afwWOH8Tb/L9XZVCgS9Q6zbNFBNC+z9NyIKyKB5YN5egotxsgA"
+  },
+  "kitchen-set": {
+    "src": "/images/kitchen-set.jpg",
+    "width": 1920,
+    "height": 1280,
+    "alt": "A kitchen with a four-door refrigerator, range, over-the-range microwave and dishwasher.",
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAsAA4BaJYwAAxdGnBTxhjAA/uF8BubT6mLPHHhOJgsJ7kJUD0pMmYZ1M7WTP4RLO/95StSDWu3D7k99sQAA"
+  },
+  "range": {
+    "src": "/images/range.jpg",
+    "width": 1920,
+    "height": 1280,
+    "alt": "A white slide-in range with brass knobs set into a marble-look counter.",
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAQCdASoQAAsAA4BaJQBdgCL4jdduAAD+8GVZ/KQM/GuFYXZQpHF7VOk06Cvn+A8Ic7g10k8cjTou1jiuRwJPrNYmUijkbCMAAA=="
+  },
+  "apartment-kitchen": {
+    "src": "/images/apartment-kitchen.jpg",
+    "width": 1920,
+    "height": 1280,
+    "alt": "An apartment kitchen with a stainless refrigerator, range, microwave and dishwasher.",
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAsAA4BaJZwAAxSfePvHEAD11xkoR7st6lvGz6npdVnvi+1c9QulufF0mdp2uotiPMT7VGwSn5++zDyrlW6wAAA="
+  },
+  "sports-bar": {
+    "src": "/images/sports-bar.jpg",
+    "width": 1920,
+    "height": 984,
+    "alt": "A row of television screens above the counter of a sports bar.",
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQAAgAA4BaJYwCdAYsZLLEt2qAAP7xGOklBfdcZh3e1VBcHb4H/uBObbU9KDj+Y95EzuKWg3NO6oTiOoZQh7mNWrDKGP+3TNVxlMf2ENKGsXyAAAA="
+  },
+  "turntable": {
+    "src": "/images/turntable.jpg",
+    "width": 1920,
+    "height": 1172,
+    "alt": "A turntable's tonearm resting on a spinning record.",
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAoAA4BaJZgCdAD5h+Gln+HoAP7q7RcQ6x2JHkK1vL/9a7Da3v2rWVszVeBC6Od+z8+cbS+TYrEZAy9jXefKx4jnVpdtwKwLRfkbAAA="
+  },
+  "apartments": {
+    "src": "/images/apartments.jpg",
+    "width": 1920,
+    "height": 1440,
+    "alt": "A brick apartment building with balconies, seen from the street.",
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAwAA4BaJYwC7AEXfuUH01gYAP7zzhoBP+kSVXjy6N6hNiq4+2Qa9mF1r49OE10VNzLoRZfz7EZX4pniqMNHs8n4bny/8M2gAA=="
   }
 }

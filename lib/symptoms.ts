@@ -76,7 +76,7 @@ export const SYMPTOMS: Symptom[] = [
   {
     slug: "dryer-wont-start",
     label: "Dryer won't start",
-    aka: ["dryer is dead", "no power", "nothing happens", "won't turn on", "dryer won't turn on", "door won't latch"],
+    aka: ["dryer is dead", "no power", "nothing happens", "won't turn on", "dryer won't turn on"],
     service: "appliance",
     checks: "We check supply voltage at the motor terminals and read the control board before quoting parts.",
     glossary: ["motor-terminal-test", "control-board"],
@@ -92,7 +92,7 @@ export const SYMPTOMS: Symptom[] = [
   {
     slug: "fridge-not-cooling",
     label: "Refrigerator isn't cooling",
-    aka: ["warm fridge", "food spoiling", "freezer works but fridge doesn't", "not cold", "fridge not cold enough", "fridge running warm"],
+    aka: ["fridge is warm", "fridge not cooling", "freezer not freezing", "food spoiling", "freezer works but fridge doesn't", "not cold", "fridge not cold enough", "fridge running warm"],
     service: "appliance",
     checks: "Fault-code diagnostics and a control-board read come first. Sealed-system faults are often still under a manufacturer warranty, so check that before paying out of pocket.",
     // `sealed-system` is named in the checks string above, and its aka list
@@ -103,7 +103,7 @@ export const SYMPTOMS: Symptom[] = [
   {
     slug: "fridge-leaking",
     label: "Refrigerator leaking water",
-    aka: ["water on the floor", "puddle under the fridge", "ice building up", "dripping", "leaking from the bottom", "water pooling"],
+    aka: ["fridge leaking", "water on the floor", "puddle under the fridge", "ice building up", "dripping", "leaking from the bottom", "water pooling"],
     service: "appliance",
     checks: "We diagnose to the root cause rather than swapping parts, starting with the defrost and drain circuits.",
     glossary: ["root-cause-diagnosis", "fault-code"],
@@ -135,7 +135,7 @@ export const SYMPTOMS: Symptom[] = [
   {
     slug: "dishwasher-wont-start",
     label: "Dishwasher won't start",
-    aka: ["no power", "won't turn on", "door won't latch", "button not responding", "dishwasher is dead", "dishwasher won't run"],
+    aka: ["no power", "won't turn on", "button not responding", "dishwasher is dead", "dishwasher won't run"],
     service: "appliance",
     checks: "We start with fault-code diagnostics, then a control-board read.",
     glossary: ["fault-code", "control-board"],
@@ -143,7 +143,7 @@ export const SYMPTOMS: Symptom[] = [
   {
     slug: "range-not-heating",
     label: "Range or oven won't heat",
-    aka: ["burner not working", "oven won't heat", "element dead", "stove not heating", "burner won't light", "clicking but no flame", "igniter won't spark", "oven won't get hot"],
+    aka: ["burner not working", "burner won't turn on", "oven won't heat", "range not heating", "element dead", "stove not heating", "burner won't light", "clicking but no flame", "igniter won't spark", "oven won't get hot"],
     service: "appliance",
     checks: "Element and control circuits are verified by fault code and terminal voltage.",
     glossary: ["fault-code", "motor-terminal-test"],
@@ -180,6 +180,7 @@ export const SYMPTOMS: Symptom[] = [
     label: "Ice maker isn't making ice",
     aka: [
       "not making ice",
+      "ice maker not working",
       "ice maker stopped working",
       "ice maker broken",
       "no ice",
@@ -207,7 +208,7 @@ export const SYMPTOMS: Symptom[] = [
       "water pooling under dishwasher",
     ],
     service: "appliance",
-    checks: "We diagnose to the root cause rather than swapping parts, starting with the door seal, sump and water inlet valve.",
+    checks: "We start with the door seal, sump and water inlet valve.",
     glossary: ["root-cause-diagnosis", "fault-code"],
   },
 
@@ -217,7 +218,7 @@ export const SYMPTOMS: Symptom[] = [
     label: "TV won't turn on",
     aka: ["no power", "tv is dead", "standby light only", "clicks but nothing", "red light blinking", "tv won't power up", "black screen no light at all"],
     service: "tv",
-    checks: "Usually the power supply. We test the PSU at board level rather than replacing the panel.",
+    checks: "Usually the power supply or the main board. We test both before quoting.",
     glossary: ["psu", "board-level-repair", "a-board"],
   },
   {
@@ -225,15 +226,15 @@ export const SYMPTOMS: Symptom[] = [
     label: "Sound but no picture",
     aka: ["black screen", "dark screen", "screen stays black", "i can hear it but can't see it", "backlight out", "picture won't come on", "audio works but no video"],
     service: "tv",
-    checks: "Typically the LED driver or backlight circuit. Both are board-level repairs here.",
+    checks: "Typically the LED backlight or the circuit that drives it. We test both, and the panel, before quoting.",
     glossary: ["led-driver", "board-level-repair"],
   },
   {
     slug: "tv-no-sound",
     label: "Picture but no sound",
-    aka: ["no sound", "picture fine no audio", "audio not working", "mute stuck", "tv is silent", "sound cutting out"],
+    aka: ["no sound", "tv has no sound", "picture fine no audio", "audio not working", "mute stuck", "tv is silent", "sound cutting out"],
     service: "tv",
-    checks: "Audio circuits live on the main board. We test and repair at board level rather than replacing the panel.",
+    checks: "Audio circuits live on the main board, so we test there first.",
     glossary: ["a-board", "board-level-repair"],
   },
   {
@@ -263,7 +264,7 @@ export const SYMPTOMS: Symptom[] = [
   {
     slug: "tv-color-distorted",
     label: "Colors look wrong or distorted",
-    aka: ["color distortion", "wrong colors", "tint is off", "discolored screen", "purple tint", "green tint", "washed out colors"],
+    aka: ["color distortion", "wrong colors", "tint is off", "discolored screen", "purple tint", "green tint", "washed out colors", "screen is blue", "pink screen"],
     service: "tv",
     checks: "We check the backlight, the panel and the T-Con and main boards to find which one is at fault before quoting.",
     glossary: ["t-con", "a-board", "board-level-repair"],
@@ -271,7 +272,7 @@ export const SYMPTOMS: Symptom[] = [
   {
     slug: "tv-keeps-restarting",
     label: "TV keeps restarting",
-    aka: ["power cycling", "reboot loop", "turns itself off", "keeps shutting down", "tv turns off by itself", "restarts on its own"],
+    aka: ["power cycling", "reboot loop", "turns itself off", "keeps shutting down", "tv turns off by itself", "restarts on its own", "tv keeps shutting off", "tv turns off and on"],
     service: "tv",
     checks: "We check the power supply and main A-board for the fault rather than guessing at a replacement.",
     glossary: ["psu", "a-board", "root-cause-diagnosis"],
@@ -299,7 +300,7 @@ export const SYMPTOMS: Symptom[] = [
     label: "Sparking inside the microwave",
     aka: ["arcing", "sparks", "burning smell", "popping inside", "flashing inside the microwave"],
     service: "commercial",
-    checks: "Very often the mica waveguide cover. We inspect that and the HV circuit. Stop using it until it has been looked at.",
+    checks: "Often the magnetron, the antenna or the waveguide cover. We inspect those and the high-voltage circuit. Stop using it until it has been looked at.",
     glossary: ["mica-cover", "hv-circuit"],
   },
   {
@@ -331,15 +332,15 @@ export const SYMPTOMS: Symptom[] = [
   {
     slug: "receiver-one-channel",
     label: "One channel is dead",
-    aka: ["left channel out", "right channel out", "one speaker not working", "sound only on one side"],
+    aka: ["left channel out", "right channel out", "one speaker not working", "left speaker not working", "right speaker not working", "sound only on one side"],
     service: "audio",
-    checks: "Usually traced to the output stage. We repair at BJT/transistor level rather than replacing a board.",
+    checks: "We test the output stage, solder joints and controls on that channel, down to the transistor.",
     glossary: ["bjt", "board-level-repair"],
   },
   {
     slug: "receiver-intermittent-sound",
     label: "Sound cuts in and out",
-    aka: ["intermittent sound", "cutting out", "crackles then goes silent", "sound comes and goes", "audio drops out"],
+    aka: ["intermittent sound", "cutting out", "sound fades out", "crackles then goes silent", "sound comes and goes", "audio drops out"],
     service: "audio",
     checks: "Often a cold solder joint or a failing capacitor. We test by ESR and repair at transistor level.",
     glossary: ["esr", "bjt"],
@@ -347,7 +348,7 @@ export const SYMPTOMS: Symptom[] = [
   {
     slug: "phono-hum",
     label: "Hum or noise from the phono stage",
-    aka: ["buzzing", "hum", "ground loop", "noisy turntable", "static"],
+    aka: ["buzzing", "hum", "turntable hum", "ground loop", "noisy turntable", "static"],
     service: "audio",
     checks: "We service RIAA phono preamps directly and test capacitors by ESR.",
     glossary: ["riaa", "esr"],
