@@ -3,24 +3,26 @@
 // Called by tools/check-output.mjs after each build. Outside links are checked
 // on demand with tools/check_links.py, because they need the network.
 import { readFileSync } from "node:fs";
-import { relative, sep } from "node:path";
 
 /** Routes that exist but aren't prerendered as a page. */
 const OTHER_ROUTES = new Set(["/review", "/api/geo"]);
 
 const decode = (s) => s.replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"');
 
-const routeOf = (root, path) => {
-  const rel = relative(root, path).split(sep).join("/").replace(/\.(html|body)$/, "");
+const routeOf = (name) => {
+  const rel = name.replace(/\.(html|body)$/, "");
   return rel === "index" ? "/" : `/${rel}`;
 };
 
-/** @returns {string[]} one line per broken internal link */
-export function brokenLinks(root, paths) {
+/**
+ * @param {{name: string, path: string}[]} built from tools/built-files.mjs
+ * @returns {string[]} one line per broken internal link
+ */
+export function brokenLinks(built) {
   const ids = new Map();
   const links = [];
-  for (const path of paths) {
-    const route = routeOf(root, path);
+  for (const { name, path } of built) {
+    const route = routeOf(name);
     if (path.endsWith(".html")) {
       const html = readFileSync(path, "utf8").replace(/<script[\s\S]*?<\/script>/gi, " ");
       ids.set(route, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => decode(m[1]))));

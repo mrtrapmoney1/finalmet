@@ -4,7 +4,6 @@
 // REPORTED holds every address Search Console has ever listed. When it lists a new one, add it
 // here and fix its cause. An address never leaves this list: Google keeps asking for old ones.
 import { readFileSync } from "node:fs";
-import { relative, sep } from "node:path";
 
 const REPORTED = [
   // Not found (404), first detected 2026-10-05
@@ -37,10 +36,10 @@ const decode = (s) =>
 const trimSlash = (p) => (p === "/" ? p : p.replace(/\/$/, ""));
 
 /** Pages as Google meets them: address, robots, canonical, title, description, H1 count. */
-function readPages(root, paths) {
+function readPages(built) {
   const pages = new Map();
-  for (const path of paths.filter((p) => p.endsWith(".html"))) {
-    const rel = relative(root, path).split(sep).join("/").replace(/\.html$/, "");
+  for (const { name, path } of built.filter((f) => f.name.endsWith(".html"))) {
+    const rel = name.replace(/\.html$/, "");
     const route = rel === "index" ? "/" : `/${rel}`;
     if (SYSTEM_PAGES.has(route)) continue;
     const html = readFileSync(path, "utf8");
@@ -72,12 +71,13 @@ function pageProblems(route, page, inSitemap) {
 }
 
 /**
+ * @param {{name: string, path: string}[]} built from tools/built-files.mjs
  * @param {{source: string, destination: string, regex: string, has?: unknown, internal?: boolean}[]} redirects
  * @returns {string[]} one line per problem
  */
-export function googleErrors(root, paths, redirects) {
-  const pages = readPages(root, paths);
-  const sitemapFile = paths.find((p) => /sitemap\.xml\.body$/.test(p));
+export function googleErrors(built, redirects) {
+  const pages = readPages(built);
+  const sitemapFile = built.find((f) => f.name === "sitemap.xml.body")?.path;
   if (!sitemapFile || pages.size === 0) return ["google-errors: no sitemap or no pages found, so nothing was checked"];
   const listed = [...readFileSync(sitemapFile, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) =>
     trimSlash(new URL(m[1]).pathname),

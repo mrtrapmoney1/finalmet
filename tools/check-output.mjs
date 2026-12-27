@@ -6,22 +6,14 @@
 // that a redirect in next.config.ts hides, and on anything Google Search Console would list as
 // an indexing error (tools/google-errors.mjs).
 // Runs as part of `npm run build`.
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { findForbidden } from "../lib/forbidden.mjs";
+import { builtFiles } from "./built-files.mjs";
 import { brokenLinks } from "./link-check.mjs";
 import { googleErrors } from "./google-errors.mjs";
 
-const ROOT = join(process.cwd(), ".next", "server", "app");
-const SCANNED = /\.(html|body|rsc|txt)$/;
-
-function* files(dir) {
-  for (const name of readdirSync(dir)) {
-    const path = join(dir, name);
-    if (statSync(path).isDirectory()) yield* files(path);
-    else if (SCANNED.test(name)) yield path;
-  }
-}
+const NEXT = join(process.cwd(), ".next");
 
 const textOf = (raw) =>
   raw
@@ -50,30 +42,32 @@ const plain = (s) =>
     .replace(/\s+/g, " ");
 
 const problems = [];
-const paths = [...files(ROOT)];
-for (const path of paths) {
+const built = builtFiles(join(NEXT, "server"));
+if (built.length === 0) problems.push("no built files found, so nothing was checked");
+for (const { name, path } of built) {
   const raw = readFileSync(path, "utf8");
-  const text = path.endsWith(".html") ? textOf(raw) : raw;
-  for (const hit of findForbidden(text)) problems.push(`${relative(ROOT, path)}: forbidden name "${hit}"`);
+  const text = name.endsWith(".html") ? textOf(raw) : raw;
+  for (const hit of findForbidden(text)) problems.push(`${name}: forbidden name "${hit}"`);
   // Both passes: raw for meta tags and payloads, tag-stripped for sentences split by markup.
   const views = [plain(raw), plain(text)];
   for (const rule of RECORD_REMARKS) {
     const hit = views.map((v) => v.match(rule)).find(Boolean);
-    if (hit) problems.push(`${relative(ROOT, path)}: record count or small-data remark "${hit[0]}"`);
+    if (hit) problems.push(`${name}: record count or small-data remark "${hit[0]}"`);
   }
 }
 
-problems.push(...brokenLinks(ROOT, paths));
+problems.push(...brokenLinks(built));
 
 // A redirect wins over a page at the same address, so the page would never be seen.
-const { redirects } = JSON.parse(readFileSync(join(process.cwd(), ".next", "routes-manifest.json"), "utf8"));
+const { redirects } = JSON.parse(readFileSync(join(NEXT, "routes-manifest.json"), "utf8"));
+const names = new Set(built.map((f) => f.name));
 for (const { source, destination } of redirects) {
-  if (existsSync(join(ROOT, `${source}.html`))) problems.push(`${source}: hidden by the redirect to ${destination}`);
+  if (names.has(`${source.slice(1)}.html`)) problems.push(`${source}: hidden by the redirect to ${destination}`);
 }
-problems.push(...googleErrors(ROOT, paths, redirects));
+problems.push(...googleErrors(built, redirects));
 
 if (problems.length) {
   console.error(`check-output: ${problems.length} problem(s):\n  ${problems.join("\n  ")}`);
   process.exit(1);
 }
-console.log(`check-output: ${paths.length} built files clean, every internal link lands, no Google indexing errors.`);
+console.log(`check-output: ${built.length} built files clean, every internal link lands, no Google indexing errors.`);
