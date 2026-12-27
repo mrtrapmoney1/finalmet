@@ -10,7 +10,7 @@ import styles from "./page.module.css";
 export const metadata = pageMeta({
   title: "Is this normal? Appliance behavior that often isn't a fault",
   description:
-    "Long spin cycles, dishes that don't dry, a fridge that reads warm. What people call a repair shop about that often turns out to be normal, and how to tell when it isn't.",
+    "Long wash cycles, dishes that don't dry, a fridge that reads warm: what is often normal, and the signs that mean an appliance needs a repair.",
   path: "/is-this-normal",
 });
 
@@ -58,8 +58,8 @@ export default function IsThisNormalPage() {
             Is this normal<span className="dot">?</span>
           </h1>
           <p className={styles.lede}>
-            A lot of repair calls end with nothing broken. These are the ones we
-            see again and again, and how to tell when it really is a problem.
+            Some repair calls end with nothing broken. Here is how to tell what&apos;s
+            normal from what needs a repair.
           </p>
           <nav aria-label="Jump to appliance" className={styles.jump}>
             {appliances.map((a) => (

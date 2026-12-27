@@ -60,7 +60,7 @@ export default function ServiceAreaPage() {
           <Figure
             name="kitchen"
             ratio={21 / 9}
-            sizes="100vw"
+            sizes="(min-width: 768px) 45rem, 100vw"
             caption="In-home appliance service across Nebraska & western Iowa"
             className={styles.headPhoto}
           />

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { useInView } from "@/components/motion/useInView";
 import { usePrefersReducedMotion } from "@/components/motion/usePrefersReducedMotion";
 import styles from "./Brands.module.css";
 
@@ -9,21 +10,23 @@ import styles from "./Brands.module.css";
  * on hover/focus, and can be grabbed and scrubbed by pointer. The brand list is
  * rendered once for assistive tech (the looped copy is aria-hidden). Under reduced
  * motion the auto-scroll is disabled and it becomes a normal horizontally
- * scrollable row, so the content is always reachable without motion.
+ * scrollable row, so the content is always reachable without motion. It moves only
+ * while it is on screen: off screen, a new layout on every frame slowed the first tap.
  */
 export function BrandsTicker({ brands }: { brands: string[] }) {
-  const scroller = useRef<HTMLDivElement>(null);
+  const [scroller, inView] = useInView<HTMLDivElement>({ threshold: 0, rootMargin: "0px", repeat: true });
   const reduced = usePrefersReducedMotion();
   // The visitor's own choice (WCAG 2.2.2). Hover and focus only pause it briefly.
   const [stopped, setStopped] = useState(false);
 
   useEffect(() => {
-    if (reduced || stopped) return;
+    if (reduced || stopped || !inView) return;
     const el = scroller.current;
     if (!el) return;
 
     let raf = 0;
-    let paused = false;
+    // Tabbing here can bring it on screen, so focus may already be inside.
+    let paused = el.matches(":hover, :focus-within");
     let dragging = false;
     let startX = 0;
     let startScroll = 0;
@@ -84,7 +87,7 @@ export function BrandsTicker({ brands }: { brands: string[] }) {
       el.removeEventListener("pointerup", onUp);
       el.removeEventListener("pointercancel", onUp);
     };
-  }, [reduced, stopped]);
+  }, [reduced, stopped, inView, scroller]);
 
   return (
     <>

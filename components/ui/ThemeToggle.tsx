@@ -51,14 +51,9 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       onClick={toggle}
       className={`${styles.toggle} ${className}`}
       aria-label={isDark ? "Switch to light mode" : "Switch to night mode"}
-      aria-pressed={isDark}
       title={isDark ? "Light mode" : "Night mode"}
     >
-      <span className={styles.track} aria-hidden="true">
-        <span className={styles.thumb}>
-          <Icon name={isDark ? "moon" : "sun"} size={15} />
-        </span>
-      </span>
+      <Icon name={isDark ? "sun" : "moon"} size={20} />
     </button>
   );
 }

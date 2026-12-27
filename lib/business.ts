@@ -137,7 +137,7 @@ export const SERVICES: Service[] = [
     title: "TV Repair",
     tagline: "Tested on the bench. Drop off at our Lincoln shop.",
     description:
-      "PSU, T-Con, LED driver and A-board work for homes and for the bars, restaurants and gyms that run screens all day.",
+      "TVs that won't turn on, have sound but no picture, or show lines or dark areas. We test the power supply, the boards and the backlight, for homes, bars, restaurants and gyms.",
     brands: [
       "Samsung", "LG", "Sony", "Vizio", "TCL", "Hisense", "Insignia", "Toshiba",
       "Philips", "Sharp", "Panasonic",
@@ -160,7 +160,7 @@ export const SERVICES: Service[] = [
     title: "Commercial Microwave Repair",
     tagline: "Four authorized brands. Built for busy kitchens.",
     description:
-      "HV circuit, mode stirrer motor, mica cover panel and membrane switch work for the commercial microwaves restaurants depend on.",
+      "Commercial microwaves that won't turn on, won't heat, spark, or have a keypad that won't respond. We repair the high-voltage circuit, stirrer motor, waveguide cover and keypad.",
     brands: ["Menumaster", "Amana Commercial", "Sharp", "Panasonic"],
     delivery: "drop-off",
     pickup: true,
@@ -179,9 +179,9 @@ export const SERVICES: Service[] = [
   {
     slug: "audio",
     title: "Audio Equipment Repair",
-    tagline: "Our deepest specialty. Analog warmth meets digital precision.",
+    tagline: "Our deepest specialty. Drop off at our Lincoln shop.",
     description:
-      "BJTs, RIAA phono preamps, ESR checks, VTA and azimuth alignment. Demand is high; typical turnaround runs 1–3 months.",
+      "Receivers, amplifiers and turntables with no power, a dead channel, hum or distortion, repaired down to the transistor. Demand is high; typical turnaround runs 1–3 months.",
     brands: ["Yamaha", "Onkyo", "Denon", "Marantz", "Pioneer"],
     delivery: "drop-off",
     audience: "Audio enthusiasts & collectors",

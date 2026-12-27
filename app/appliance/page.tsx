@@ -2,9 +2,9 @@ import { ServiceDetail } from "@/components/ServiceDetail";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Appliance Repair, Lincoln, NE",
+  title: "Appliance Repair in Lincoln & Omaha, NE",
   description:
-    "Factory-authorized in-home appliance repair across 200+ Nebraska & Iowa zip codes: washers, dryers, refrigerators, dishwashers and ranges, with original parts.",
+    "Refrigerator, washer, dryer, dishwasher or range broken? Factory-authorized repair at your home in Lincoln, Omaha and 200+ zip codes, with original parts.",
   path: "/appliance",
 });
 

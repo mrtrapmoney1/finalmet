@@ -7,12 +7,13 @@
 }
 
 .trigger {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: var(--sp-2);
 }
 
 .chevron {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -20,6 +21,15 @@
   height: 1.25rem;
   border-radius: var(--radius-sm);
   color: var(--color-text-subtle);
+}
+
+/* A finger-sized area round the small arrow: on a tablet held sideways it is
+   the only way to open the menu by touch. */
+.chevron::after {
+  content: "";
+  position: absolute;
+  inset-block: calc(-1 * var(--sp-3));
+  inset-inline: calc(-1 * var(--sp-2)) calc(-1 * var(--sp-3));
 }
 
 .chevron:hover {

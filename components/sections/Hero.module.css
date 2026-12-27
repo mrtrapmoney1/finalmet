@@ -72,15 +72,23 @@
   margin-bottom: var(--sp-10);
 }
 
-/* HeroLocal: sits inside the Triage's bottom margin, with its line height
-   always reserved so filling it in after the geo fetch can't shift the layout. */
+/* HeroLocal: sits inside the Triage's bottom margin, with its height always
+   reserved so filling it in after the geo fetch can't shift the layout. The
+   sentence takes two lines on a phone and in a narrow left column. */
 .local {
+  --local-lines: 2;
   margin-top: calc(-1 * var(--sp-6));
-  min-height: calc(var(--fs-base) * var(--lh-base));
+  min-height: calc(var(--local-lines) * var(--fs-base) * var(--lh-base));
   font-size: var(--fs-base);
   line-height: var(--lh-base);
   font-weight: var(--fw-bold);
   color: var(--color-text);
+}
+
+@media (min-width: 640px) and (max-width: 959px), (min-width: 1180px) {
+  .local {
+    --local-lines: 1;
+  }
 }
 
 .localLink {

@@ -1,0 +1,16 @@
+.spaced {
+  margin-block: var(--sp-6);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-12);
+}
+
+.compact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  margin-top: var(--sp-10);
+}

@@ -6,7 +6,8 @@ import { SYMPTOMS } from "@/lib/symptoms";
 import { fieldNoteFor } from "@/lib/field-notes";
 import { APPLIANCE_TYPES, BRANDS, appliancePagesFor, symptomsFor, joinList, type ApplianceType } from "@/lib/brands";
 import { SERVICE_AREA_PAGES } from "@/lib/service-area";
-import { SAMPLE, shareDisplay } from "@/lib/shares";
+import { IN_HOME_MIX } from "@/lib/in-home-mix";
+import { SOURCE_PHRASE } from "@/lib/shares";
 import { photoForAppliance } from "@/lib/photos";
 import { pageMeta } from "@/lib/seo";
 import { brandServiceJsonLd, breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
@@ -15,6 +16,8 @@ import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { CTA } from "@/components/sections/CTA";
+import { ProductRecords } from "@/components/content/ProductRecords";
+import { productRecords, tierOf, type ProductKey } from "@/lib/product-records";
 import { ShareBars } from "@/components/content/ShareBars";
 import styles from "@/components/content/GuidePage.module.css";
 
@@ -26,6 +29,16 @@ import styles from "@/components/content/GuidePage.module.css";
 export const dynamicParams = false;
 
 const SUFFIX = "-repair";
+/** Products without a page of their own that belong on an appliance page. */
+const ALSO: Partial<Record<ApplianceType["slug"], ProductKey[]>> = { range: ["wall-oven", "cooktop"], refrigerator: ["freezer"] };
+/** Search descriptions, one per machine: what it's doing, in the words people use. */
+const DESCRIPTION: Record<ApplianceType["slug"], string> = {
+  washer: "In-home washer repair in Lincoln, Omaha and 200+ zip codes. Won't spin, won't drain, leaking or banging: common causes, and what to check before you book.",
+  dryer: "In-home dryer repair in Lincoln, Omaha and 200+ zip codes. No heat, won't start, squealing or thumping: common causes, and what to check before you book.",
+  refrigerator: "In-home refrigerator repair in Lincoln, Omaha and 200+ zip codes. Not cooling, leaking, noisy or no ice: common causes, and what to check before you book.",
+  dishwasher: "In-home dishwasher repair in Lincoln, Omaha and 200+ zip codes. Won't drain, won't start, leaking or not cleaning: common causes, and what to check first.",
+  range: "In-home range and oven repair in Lincoln, Omaha and 200+ zip codes. Burner or oven won't heat: common causes, and what to check before you book.",
+};
 /** Ranges are searched as "oven repair" as often as "range repair". */
 const NAME: Partial<Record<ApplianceType["slug"], string>> = { range: "Range & Oven" };
 const nameOf = (a: ApplianceType) => NAME[a.slug] ?? a.label;
@@ -40,13 +53,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ type: string }> }): Promise<Metadata> {
   const appliance = bySlug((await params).type);
   if (!appliance) return {};
-  const guides = symptomsFor(appliance, SYMPTOMS).filter((s) => s.slug !== "appliance-error-code");
   return pageMeta({
     title: `${nameOf(appliance)} Repair in Lincoln & Omaha, NE`,
-    description: `In-home repair for ${appliance.plural} across Lincoln, Omaha and 200+ zip codes. ${guides
-      .slice(0, 3)
-      .map((s) => s.label)
-      .join(", ")}: what it usually is, and what to check first.`,
+    description: DESCRIPTION[appliance.slug],
     path: `/appliance/${appliance.slug}${SUFFIX}`,
   });
 }
@@ -71,10 +80,10 @@ export default async function ApplianceTypePage({ params }: { params: Promise<{ 
     name: b.name,
     href: appliancePagesFor(b).includes(appliance.slug) ? `/brands/${b.slug}/${appliance.slug}` : `/brands/${b.slug}`,
   }));
-  const areaRows = SERVICE_AREA_PAGES.flatMap((a) => {
-    const row = a.record.byAppliance.find((r) => r.appliance === appliance.slug);
-    return row ? [{ label: a.name, shown: shareDisplay(row.share, a.record.visits) }] : [];
-  });
+  const share = IN_HOME_MIX.byAppliance.find((r) => r.appliance === appliance.slug);
+  const also = productRecords((r) => !r.brand && (ALSO[appliance.slug]?.includes(r.product) ?? false));
+  /** Products with parts worth listing get a section. A bare name is one line under the problems. */
+  const alsoListed = also.some((r) => tierOf(r) !== 3);
 
   const path = `/appliance/${appliance.slug}${SUFFIX}`;
   const trail: Crumb[] = [
@@ -103,10 +112,8 @@ export default async function ApplianceTypePage({ params }: { params: Promise<{ 
             {name} repair<span className="dot">.</span>
           </h1>
           <p className={styles.tldr}>
-            We come to you: in-home repair for {appliance.plural} from our {BUSINESS.city} shop
-            across Lincoln, Omaha and 200+ zip codes in Nebraska and western Iowa. The{" "}
-            {lower} problems below come with what our {SAMPLE.year} repair records usually
-            traced them to, and what to check before booking.
+            We come to you: in-home repair for {appliance.plural} across Lincoln, Omaha and 200+ zip codes in Nebraska
+            and western Iowa. Find what your {item} is doing below, with common causes and what to check before you book.
           </p>
           <div className={styles.actions}>
             <Button href={BUSINESS.phoneHref} variant="accent" size="lg">
@@ -151,7 +158,7 @@ export default async function ApplianceTypePage({ params }: { params: Promise<{ 
                   <span>
                     <strong>{p.label}</strong>
                     <br />
-                    <span className={styles.cardNote}>Usually: {p.causes.join(" · ")}</span>
+                    <span className={styles.cardNote}>Common causes: {p.causes.join(" · ")}</span>
                   </span>
                   <span className={styles.relatedArrow} aria-hidden="true">
                     <Icon name="arrow" size={18} />
@@ -167,8 +174,11 @@ export default async function ApplianceTypePage({ params }: { params: Promise<{ 
             </Link>
             .
           </p>
+          {!alsoListed && <ProductRecords records={also} compact />}
         </div>
       </section>
+
+      {alsoListed && <ProductRecords records={also} />}
 
       {notBroken.length > 0 && (
         <section className={`section ${styles.checksSection}`} aria-labelledby="fine-heading">
@@ -212,21 +222,39 @@ export default async function ApplianceTypePage({ params }: { params: Promise<{ 
                 <Icon name="arrow" size={16} />
               </Link>
               <FromTheBlog path={`/appliance/${appliance.slug}-repair`} />
+              {(appliance.slug === "washer" || appliance.slug === "dryer") && (
+                <Link href="/appliance/washer-dryer-combo-repair" className={styles.moreFootLink}>
+                  Washer-dryer combo repair
+                  <Icon name="arrow" size={16} />
+                </Link>
+              )}
             </div>
           </div>
-          {areaRows.length > 0 && (
-            <div className={`${styles.card} reveal`}>
-              <p className={styles.cardLabel}>
-                {sentence} share of our in-home visits, {SAMPLE.year}
-              </p>
-              <ShareBars sample={SAMPLE.tickets} rows={areaRows} />
-              <p className={styles.cardNote}>
-                <Link href="/service-area" className={`${styles.cardLink} tap`}>
-                  Check your zip code
-                </Link>
-              </p>
-            </div>
-          )}
+          <div className={`${styles.card} reveal`}>
+            {share && (
+              <>
+                <p className={styles.cardLabel}>Share of our in-home calls</p>
+                <ShareBars
+                  sample={IN_HOME_MIX.visits}
+                  rows={[{ label: appliance.plural.charAt(0).toUpperCase() + appliance.plural.slice(1), share: share.share }]}
+                />
+                <p className={styles.cardNote}>
+                  {`In-home calls for ${appliance.plural}, all areas together. Rounded, from ${SOURCE_PHRASE}.`}
+                </p>
+                <hr className={styles.cardDivider} />
+              </>
+            )}
+            <p className={styles.cardLabel}>Where we come to you</p>
+            <ul className={styles.brandLinks}>
+              {SERVICE_AREA_PAGES.map((a) => (
+                <li key={a.slug}>
+                  <Link href={`/service-area/${a.slug}`} className={styles.cardLink}>
+                    {a.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

@@ -4,10 +4,8 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 /**
- * Drives the site's motion layer:
- *  - reveals elements marked `.reveal` as they scroll into view
- *    (content is already visible without JS; this only enhances)
- *  - updates the top reading-progress bar
+ * Drives the site's motion layer: reveals elements marked `.reveal` as they
+ * scroll into view (content is already visible without JS; this only enhances).
  *
  * Re-runs its element scan on route changes so client-navigated pages
  * still animate. Respects prefers-reduced-motion (the CSS forces the
@@ -55,34 +53,6 @@ export function MotionRoot() {
     });
     return () => observer.disconnect();
   }, [pathname]);
-
-  useEffect(() => {
-    const bar = document.getElementById("reading-progress");
-    if (!bar) return;
-
-    let ticking = false;
-    const update = () => {
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - doc.clientHeight;
-      const fraction = max > 0 ? doc.scrollTop / max : 0;
-      bar.style.setProperty("--progress", `${fraction}`);
-      ticking = false;
-    };
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
 
   return null;
 }

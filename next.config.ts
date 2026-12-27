@@ -45,6 +45,7 @@ const LEGACY_REDIRECTS = [
   { source: "/warranty", destination: "/home-warranty" },
   { source: "/troubleshooting/:path*", destination: "/fix" },
   { source: "/products/:path*", destination: "/appliance" },
+  { source: "/appliance-repair-bellevue", destination: "/service-area/omaha" },
   { source: "/appliance-repair-:city", destination: "/service-area" },
 ];
 

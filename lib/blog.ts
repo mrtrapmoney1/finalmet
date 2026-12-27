@@ -30,13 +30,15 @@ export interface BlogPost {
   blocks: BlogBlock[];
   /** Date the outside sources were last read (YYYY-MM-DD). */
   checked: string;
+  /** The day it went live (YYYY-MM-DD). Leave it out only on the launch-day posts. */
+  published?: string;
 }
 
-/**
- * The day the first posts went live, as YYYY-MM-DD. Set it on launch day and not
- * before: Google shows it as the publish date, so it has to be true.
- */
-export const FIRST_PUBLISHED: string | null = "2026-12-24";
+/** The day the first posts went live. A later post sets its own `published`. */
+export const FIRST_PUBLISHED = "2026-12-24";
+
+/** The publish date Google and the reader see, so it has to be true. */
+export const publishedOn = (post: BlogPost): string => post.published ?? FIRST_PUBLISHED;
 
 const CHECKED = "2026-12-24";
 
@@ -65,6 +67,27 @@ export const POSTS: readonly BlogPost[] = [
     ],
   },
   {
+    slug: "all-in-one-washer-dryer-questions",
+    title: "Buying an all-in-one washer-dryer? Ask these first",
+    dek: "One machine that washes and dries saves space and a step. Check the vent, the filters and the backup plan before you buy.",
+    photo: "washer",
+    item: "washer",
+    checked: "2026-12-26",
+    published: "2026-12-27",
+    blocks: [
+      { p: "An all-in-one, or combo, washes and dries in the same drum, so nobody has to move the load. ENERGY STAR says these units can [wash and dry one load in 1.5 to 2 hours](https://www.energystar.gov/products/holiday/laundry). Big loads can take far longer: Samsung lists [4.5 to 5.5 hours of drying](https://www.samsung.com/us/support/troubleshoot/TSG10006774/) for the heaviest loads in its ventless Bespoke combo." },
+      { h: "Does it need a vent?" },
+      { p: "Many don't. A heat pump dryer [reuses its air instead of blowing it outside](https://www.energystar.gov/products/clothes_dryers/heat-pump-dryer), but the water it takes out still has to drain somewhere. Other combos are vented, and Samsung tells owners of its vented model to [clean a blocked vent](https://www.samsung.com/us/support/troubleshoot/TSG10006774/). Read the installation guide for the exact model." },
+      { h: "Will the clothes feel dry?" },
+      { p: "They may not at first. GE says its combo dries at low heat in a sealed drum, so clothes [can feel a little damp until you shake them out](https://products.geappliances.com/appliance/gea-support-search-content?contentId=000063781)." },
+      { h: "How often will you clean the filter?" },
+      { p: "It depends on the machine. Samsung says to clean the lint filter on its Bespoke combo [after each dry cycle](https://www.samsung.com/us/support/answer/ANS10003206/). GE says [at least every fifth dry cycle](https://products.geappliances.com/appliance/gea-support-search-content?contentId=000063794) for its UltraFast Combo." },
+      { h: "What happens when it breaks?" },
+      { p: "With two machines, a dead dryer still leaves you a washer. With one, a single fault can stop both jobs. Before you buy, read how long the warranty covers parts and labor, and ask who does the repairs near you. If it has a heat pump, ask how long its sealed refrigerant parts are covered." },
+      { p: "Already own one that's acting up? Start with the safe checks for [combo and stacked laundry](/appliance/washer-dryer-combo-repair), then see [who might pay for the repair](/blog/who-pays-for-an-appliance-repair)." },
+    ],
+  },
+  {
     slug: "dryer-takes-two-cycles",
     title: "Dryer needs two cycles? Check the vent first",
     dek: "Damp clothes after a full cycle can mean a blocked vent, and a blocked vent is a fire risk.",
@@ -80,7 +103,7 @@ export const POSTS: readonly BlogPost[] = [
         list: [
           "Clean the lint screen before or after every load.",
           "Go outside while the dryer runs. The vent flap should open, and the air should be strong and warm.",
-          "Turn the dryer off, then look behind it for a crushed or loose duct. Before you move an electric dryer, unplug it or switch it off at the breaker. Leave a gas dryer where it is, because moving it can damage the gas line.",
+          "If the dryer is stacked on the washer, or they're one tall unit, skip this check: it can tip. Otherwise, turn the dryer off and look behind it for a crushed or loose duct. Before you move an electric dryer, unplug it or switch it off at the breaker. Leave a gas dryer where it is, because moving it can damage the gas line.",
           "Look at the duct. The commission recommends [rigid or semi-rigid metal](https://www.cpsc.gov/s3fs-public/5022.pdf). Plastic and foil trap lint and kink more easily.",
         ],
       },
@@ -124,11 +147,11 @@ export const POSTS: readonly BlogPost[] = [
     blocks: [
       { p: "Some washer calls turn out to need no parts at all. These are the checks worth making first." },
       { h: "New or just moved" },
-      { p: "Front-loaders ship with bolts that hold the drum still. Left in, they make the washer shake and bang. Samsung's test is to [open the door and push on the drum](https://www.samsung.com/us/support/troubleshoot/TSG10007111/). It should give a little. If it feels solid, the bolts are still in. LG also lists [shipping bolts left in place](https://www.lg.com/us/support/help-library/lg-washer-troubleshooting-vibration-issues--1366656981583). Unplug the washer, take the bolts out as the manual shows, and keep them for the next move." },
+      { p: "Front-loaders ship with bolts that hold the drum still. Left in, they make the washer shake and bang. Samsung's test is to [open the door and push on the drum](https://www.samsung.com/us/support/troubleshoot/TSG10007111/). It should give a little. If it feels solid, the bolts are still in. LG also lists [shipping bolts left in place](https://www.lg.com/us/support/help-library/lg-washer-troubleshooting-vibration-issues--1366656981583). If a dryer is stacked on top, leave this to a technician. Otherwise, unplug the washer, take the bolts out as the manual shows, and keep them for the next move." },
       { h: "Shaking or banging" },
       { p: "All four feet should sit firmly on the floor. One bulky item, or a drum packed too full, can throw off the spin. If it still bangs with a normal load, read our guide to a [noisy washer](/fix/washer-noisy)." },
       { h: "Won't start or won't fill" },
-      { p: "If there is water near the outlet or the cord, stay out of it and switch the power off at the breaker. If you would have to stand in water to reach the breaker, call your electric company instead." },
+      { p: "If there is water near the outlet or the cord, stay out of it. If you would have to stand in water to reach the breaker, call your electric company. If not, switch the power off there." },
       {
         list: [
           "Close the door or lid until it latches.",
@@ -177,7 +200,7 @@ export const POSTS: readonly BlogPost[] = [
       { h: "If it isn't worth fixing" },
       { p: "The City of Lincoln says a number of [recyclers, nonprofits and stores take televisions](https://www.lincoln.ne.gov/City/Departments/LTU/Utilities/Solid-Waste-Management/FAQ), and that most charge a fee. Its [recycling search](https://www.lincoln.ne.gov/recycle) lists places under Television. Call before you go. Nebraska doesn't require households to recycle electronics, but the state [encourages recycling them](https://dwee.nebraska.gov/sites/default/files/publications/09-004%20Waste%20Computers%20Ewaste%202021.pdf)." },
       { h: "No crack?" },
-      { p: "Then don't write it off yet. [Sound with no picture](/fix/tv-sound-no-picture) can be a picture setting. When it needs a part, it's usually the backlight or power supply. [Lines on the screen](/fix/tv-lines-on-screen) usually mean the panel, so ask for the price first. [TV repair](/tv) is done at our Lincoln shop, never in the home." },
+      { p: "Then don't write it off yet. [Sound with no picture](/fix/tv-sound-no-picture) can be a picture setting. When it needs a part, common causes are the backlight or power supply, the panel and the main board. [Lines on the screen](/fix/tv-lines-on-screen) often point to the panel, so ask for the price first. [TV repair](/tv) is done at our Lincoln shop, never in the home." },
     ],
   },
   {

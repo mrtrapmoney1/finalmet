@@ -86,13 +86,14 @@ export interface Brand {
     steps: string[];
     contacts: WarrantyContact[];
     /** Manufacturer pages the steps were taken from. */
-    sources: string[];
+    /** The pages the steps were taken from, named for the reader. */
+    sources: WarrantyContact[];
     /** ISO date the sources were last read. */
     checked: string;
   };
 }
 
-const CHECKED = "2026-12-24";
+const CHECKED = "2026-12-26";
 
 export const BRANDS: Brand[] = [
   {
@@ -115,7 +116,10 @@ export const BRANDS: Brand[] = [
         { label: "Samsung repair request", href: "https://www.samsung.com/us/support/service/" },
         { label: "1-800-SAMSUNG", href: "tel:+18007267864" },
       ],
-      sources: ["https://www.samsung.com/us/support/service/", "https://www.samsung.com/us/support/warranty/"],
+      sources: [
+        { label: "Samsung service page", href: "https://www.samsung.com/us/support/service/" },
+        { label: "Samsung warranty page", href: "https://www.samsung.com/us/support/warranty/" },
+      ],
       checked: CHECKED,
     },
   },
@@ -135,7 +139,10 @@ export const BRANDS: Brand[] = [
         "Enter your address, then choose a date and time.",
       ],
       contacts: [{ label: "LG warranty repair request", href: "https://www.lg.com/us/support/repair-service/schedule-repair" }],
-      sources: ["https://www.lg.com/us/support/repair-service/schedule-repair", "https://www.lg.com/us/PDF/warranty/ha/WM/WM_1.pdf"],
+      sources: [
+        { label: "LG repair requests", href: "https://www.lg.com/us/support/repair-service/schedule-repair" },
+        { label: "LG washer warranty (PDF)", href: "https://www.lg.com/us/PDF/warranty/ha/WM/WM_1.pdf" },
+      ],
       checked: CHECKED,
     },
   },
@@ -147,17 +154,22 @@ export const BRANDS: Brand[] = [
     appliances: ["washer", "dryer", "refrigerator", "dishwasher", "range"],
     warranty: {
       summary:
-        "GE Appliances books its service through its own service brand, Bodewell. Café, Profile and Hotpoint are GE Appliances brands and are scheduled the same way.",
+        "GE Appliances books its service through its own service brand, Bodewell. Café, Profile and Hotpoint are GE Appliances brands.",
       steps: [
-        "Have the model and serial number and your proof of purchase. GE accepts a sales receipt, or a builder's letter for an appliance that came with a new home.",
+        "Have the model and serial number and your proof of purchase. GE accepts a sales invoice. For an appliance that came with a new home, it accepts a builder's letter or other proof of occupancy.",
         "Schedule online at bodewell.com or by phone at 833-4BODEWELL.",
-        "Describe the problem when you book. The more the technician knows, the better.",
+        "Own a Café or Hotpoint appliance? Their support pages send you to Bodewell too.",
       ],
       contacts: [
         { label: "Schedule GE Appliances service", href: "https://www.geappliances.com/ge/service-and-support/service.htm" },
         { label: "833-4BODEWELL", href: "tel:+18334263393" },
       ],
-      sources: ["https://www.geappliances.com/ge/service-and-support/service.htm", "https://products.geappliances.com/appliance/gea-support-search-content?contentId=34492"],
+      sources: [
+        { label: "GE Appliances service page", href: "https://www.geappliances.com/ge/service-and-support/service.htm" },
+        { label: "When a GE Appliances warranty begins", href: "https://products.geappliances.com/appliance/gea-support-search-content?contentId=34492" },
+        { label: "Café service page", href: "https://www.cafeappliances.com/support/schedule-service" },
+        { label: "Hotpoint support", href: "https://www.hotpoint.com/appliance-support/" },
+      ],
       checked: CHECKED,
     },
   },
@@ -171,11 +183,15 @@ export const BRANDS: Brand[] = [
         "Frigidaire and Electrolux warranty repairs are booked through Electrolux's owner service site, which checks your coverage while you book.",
       steps: [
         "Keep your receipt or payment record. Electrolux says the one-year limited warranty on most Frigidaire appliances starts on the delivery date.",
-        "Book on Electrolux's service site. It's quicker if your appliance is already registered there. Check the protection-plan box if you have one through Electrolux.",
+        "Book on Electrolux's service site, which checks your warranty as you book. If you have a protection plan, look for the protection plan box when you start.",
         "Bought it at Costco? Costco extends the manufacturer's warranty on major appliances to two years, so call Costco in the second year before you pay.",
       ],
       contacts: [{ label: "Book Frigidaire or Electrolux service", href: "https://owner.electrolux.com/repairs/information" }],
-      sources: ["https://owner.electrolux.com/repairs/information", "https://customerservice.costco.com/app/answers/answer_view/a_id/1213", "https://www.frigidaire.com/en/costco-warranty-policy"],
+      sources: [
+        { label: "Electrolux service booking", href: "https://owner.electrolux.com/repairs/information" },
+        { label: "Costco's major appliance policy", href: "https://customerservice.costco.com/app/answers/answer_view/a_id/1213" },
+        { label: "Frigidaire warranty at Costco", href: "https://www.frigidaire.com/en/costco-warranty-policy" },
+      ],
       checked: CHECKED,
     },
   },
@@ -196,7 +212,9 @@ export const BRANDS: Brand[] = [
         { label: "Speed Queen support", href: "https://www.speedqueen.com/support/" },
         { label: "800-552-5475", href: "tel:+18005525475" },
       ],
-      sources: ["https://www.speedqueen.com/support/"],
+      sources: [
+        { label: "Speed Queen support", href: "https://www.speedqueen.com/support/" },
+      ],
       checked: CHECKED,
     },
   },
@@ -207,17 +225,19 @@ export const BRANDS: Brand[] = [
     appliances: ["washer", "dryer", "refrigerator"],
     warranty: {
       summary:
-        "Haier's US warranty manuals say warranty work goes to its factory service centers or an authorized technician.",
+        "Haier says its major-appliance warranty covers the parts and labor needed to correct a defect during the warranty period. Haier decides what is covered, so start with Haier.",
       steps: [
         "Have the model and serial number ready before you call.",
+        "Check your model's manual for how long it is covered. Haier's warranty page gives no single length for its major appliances.",
         "Schedule on Haier's US support site or call 1-877-337-3639.",
-        "Check your model's manual for its coverage. Haier's terms differ by product.",
       ],
       contacts: [
         { label: "Haier service", href: "https://www.haierappliances.com/support/support-content/34904" },
         { label: "1-877-337-3639", href: "tel:+18773373639" },
       ],
-      sources: ["https://www.haierappliances.com/support/support-content/34904"],
+      sources: [
+        { label: "Haier warranty coverage", href: "https://www.haierappliances.com/support/support-content/34904" },
+      ],
       checked: CHECKED,
     },
   },
@@ -239,7 +259,8 @@ export const BRANDS: Brand[] = [
         { label: "1-866-646-4332", href: "tel:+18666464332" },
       ],
       sources: [
-        "https://www.midea.com/content/dam/midea-aem/us/refrigerators/french-door/mrf29d6ast/Midea-Refrigerator-2-Year-Warranty-Guide.pdf",
+        { label: "Midea two-year refrigerator warranty (PDF)", href: "https://www.midea.com/content/dam/midea-aem/us/refrigerators/french-door/mrf29d6ast/Midea-Refrigerator-2-Year-Warranty-Guide.pdf" },
+        { label: "Midea dual-ice refrigerator warranty (PDF)", href: "https://www.midea.com/content/dam/midea-aem/us/refrigerators/full-size-refrigerators/midea-29-3-cu--ft--standard-depth-dual-ice-3-door-french-door-/warranty-guide.pdf" },
       ],
       checked: CHECKED,
     },
@@ -261,7 +282,10 @@ export const BRANDS: Brand[] = [
         { label: "Fisher & Paykel warranty", href: "https://www.fisherpaykel.com/us/help-and-support/warranty-information" },
         { label: "1-888-936-7872", href: "tel:+18889367872" },
       ],
-      sources: ["https://www.fisherpaykel.com/us/help-and-support/warranty-information", "https://www.fisherpaykel.com/us/help-and-support"],
+      sources: [
+        { label: "Fisher & Paykel warranty information", href: "https://www.fisherpaykel.com/us/help-and-support/warranty-information" },
+        { label: "Fisher & Paykel help and support", href: "https://www.fisherpaykel.com/us/help-and-support" },
+      ],
       checked: CHECKED,
     },
   },
@@ -276,13 +300,15 @@ export const BRANDS: Brand[] = [
       steps: [
         "Find your proof of the original sale. Kenmore's warranty statements require it for coverage.",
         "Have the model and serial number ready.",
-        "For a washer, dryer, refrigerator, dishwasher or range, call 1-844-553-6667. Kenmore lists other numbers for freezers, microwaves and compact refrigerators.",
+        "For a washer, dryer, refrigerator, dishwasher or range, call 1-844-553-6667 before you move it, and ask whether the claim goes through the store that sold it. Kenmore's statements send owners back to that store. Kenmore lists other numbers for freezers, microwaves and compact refrigerators.",
       ],
       contacts: [
         { label: "Kenmore warranty statements", href: "https://www.kenmore.com/warranty-information/" },
         { label: "1-844-553-6667", href: "tel:+18445536667" },
       ],
-      sources: ["https://www.kenmore.com/warranty-information/"],
+      sources: [
+        { label: "Kenmore warranty statements", href: "https://www.kenmore.com/warranty-information/" },
+      ],
       checked: CHECKED,
     },
   },

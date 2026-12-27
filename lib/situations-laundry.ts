@@ -8,7 +8,7 @@ const WASHER: readonly Situation[] = [
     aka: ["no water coming in", "washer not getting water", "washer won't fill", "won't fill with water", "slow to fill", "takes forever to fill", "no cold water", "no hot water", "water is not hot"],
     answer: "Check the water getting to the washer first. A closed valve or a kinked hose stops it completely.",
     checks: [
-      "Check that both water valves behind the washer are fully open.",
+      "Check that both water valves behind the washer are fully open. If a dryer is stacked on top, don't move the washer to reach them.",
       "Look for a kink in either hose.",
       "Run water at the nearest sink. If it's weak there too, it's the house supply.",
     ],
@@ -18,8 +18,8 @@ const WASHER: readonly Situation[] = [
   {
     slug: "washer-overfills", item: "washer", label: "Washer keeps filling or overflows",
     aka: ["won't stop filling", "overflowing", "fills when it's off", "too much water", "washer overflows", "water keeps running", "fills by itself"],
-    answer: "Look at the floor first. If water is near an outlet or a cord, stay out of it and switch the power off at the breaker. Then close both water valves behind the washer. Unplugging it may not stop the water.",
-    stop: "If you'd have to stand in water to reach the breaker, call your electric company instead.", off: true,
+    answer: "Look at the floor first. If water is near an outlet or a cord, stay out of it. If you'd have to stand in water to reach the breaker, call your electric company. If not, switch the power off there. Then close both water valves behind the washer. If you can't reach them without moving the washer or stepping in water, shut off the water to the house. Unplugging it may not stop the water.",
+    stop: "Leave the water valves closed, and don't run the washer again until it has been looked at.", off: true,
     look: ["Water inlet valve", "Water level sensor", "Control board"],
   },
   {
@@ -41,7 +41,7 @@ const WASHER: readonly Situation[] = [
     checks: [
       "Spread the load out, or take some out, and try a Drain and Spin cycle.",
       "Press the lid or door firmly closed.",
-      "Check the drain hose behind the washer for a kink.",
+      "Check the drain hose behind the washer for a kink, if you can see it without moving a stacked pair.",
       "Write down any code on the display.",
     ],
     stop: "If it stops full of water, or trips the breaker, don't keep restarting it.",
@@ -104,6 +104,23 @@ const WASHER: readonly Situation[] = [
     answer: "A breaker or GFCI that keeps tripping is protecting you. Leave it off and call.",
     stop: "Don't keep resetting it, don't move the plug to another outlet to get around it, and don't use an extension cord.", off: true,
     look: ["Motor and wiring", "Heater, if it has one", "Power cord and outlet"],
+  },
+];
+
+const COMBO: readonly Situation[] = [
+  {
+    slug: "combo-not-drying", item: "washer", label: "Washer-dryer combo isn't drying well",
+    aka: ["washer dryer combo not drying", "combo not drying", "all in one not drying", "combo takes forever to dry", "clothes damp in the combo", "combo dryer not heating"],
+    answer: "Try the easy things first. Clothes from some ventless combos can feel a little damp until you shake them out.",
+    checks: [
+      "Don't overload it. Try drying about half a load.",
+      "Clean the lint filter, if yours has one, and check the manual for how often.",
+      "Check that both water taps are fully open and the drain hose isn't kinked.",
+      "If yours has an outside vent, check that the air at the vent is strong. If it's weak, stop using it until the vent is cleared.",
+    ],
+    stop: "If you smell burning, or water is near an outlet or a cord, don't run it. Stay out of the water, and switch off the breaker only if you can stay dry.",
+    look: ["Drain pump", "Control board", "Heating parts"],
+    link: { label: "LG: long dry times on a combo", href: "https://www.lg.com/us/support/help-library/long-dry-time-washer-dryer-combo-unit--1337785583277" },
   },
 ];
 
@@ -204,4 +221,4 @@ const ANY_APPLIANCE: readonly Situation[] = [
   },
 ];
 
-export const LAUNDRY_SITUATIONS: readonly Situation[] = [...WASHER, ...DRYER, ...ANY_APPLIANCE];
+export const LAUNDRY_SITUATIONS: readonly Situation[] = [...WASHER, ...COMBO, ...DRYER, ...ANY_APPLIANCE];

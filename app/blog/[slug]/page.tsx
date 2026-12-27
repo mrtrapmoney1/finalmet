@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BUSINESS } from "@/lib/business";
-import { FIRST_PUBLISHED, POSTS, linksIn, postBySlug, type BlogBlock, type BlogPost } from "@/lib/blog";
+import { POSTS, linksIn, postBySlug, publishedOn, type BlogBlock, type BlogPost } from "@/lib/blog";
 import { pageMeta } from "@/lib/seo";
 import { articleJsonLd, breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
 import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
@@ -75,7 +75,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
-      <script {...jsonLdScript(articleJsonLd(post, FIRST_PUBLISHED), breadcrumbJsonLd(trail))} />
+      <script {...jsonLdScript(articleJsonLd(post, publishedOn(post)), breadcrumbJsonLd(trail))} />
       <article className={styles.article}>
         <div className={`container ${styles.inner}`}>
           <Breadcrumbs trail={trail} />
@@ -83,8 +83,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <p className={styles.dek}>{post.dek}</p>
           <p className={styles.byline}>
             By <Link href="/about">{BUSINESS.name}</Link>, {BUSINESS.city}.{" "}
-            {FIRST_PUBLISHED && `Published ${longDate(FIRST_PUBLISHED)}. `}
-            Sources read {longDate(post.checked)}.
+            Published {longDate(publishedOn(post))}. Sources read {longDate(post.checked)}.
           </p>
 
           <Figure

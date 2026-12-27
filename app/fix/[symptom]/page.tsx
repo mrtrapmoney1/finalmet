@@ -6,8 +6,9 @@ import { SYMPTOMS, symptomBySlug, symptomsByService, type Symptom } from "@/lib/
 import { APPLIANCE_TYPES } from "@/lib/brands";
 import { glossaryBySlug } from "@/lib/glossary";
 import { FIELD_NOTES, fieldNoteFor } from "@/lib/field-notes";
+import { guideDescription, guideHeading } from "@/lib/guide-text";
 import { termLinker } from "@/lib/autolink";
-import { SAMPLE, SAMPLE_PHRASE, paceDisplay } from "@/lib/shares";
+import { SOURCE_PHRASE } from "@/lib/shares";
 import { pageMeta } from "@/lib/seo";
 import { serviceJsonLd, breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
 import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
@@ -49,13 +50,13 @@ export async function generateMetadata({
   const note = fieldNoteFor(symptom.slug);
   if (note) {
     return pageMeta({
-      title: `${symptom.label}? Causes & checks, Lincoln NE`,
-      description: note.tldr,
+      title: `${guideHeading(symptom)}? Causes & what to check`,
+      description: guideDescription(symptom.slug, note.tldr),
       path: `/fix/${symptom.slug}`,
     });
   }
   return pageMeta({
-    title: symptom.label,
+    title: guideHeading(symptom),
     description: `${symptom.checks} ${
       service.delivery === "in-home"
         ? "In-home service across 200+ zip codes."
@@ -128,7 +129,9 @@ export default async function SymptomPage({
     symptom.slug === "appliance-error-code"
       ? undefined
       : APPLIANCE_TYPES.find((a) => a.symptoms.includes(symptom.slug));
-  const label = symptom.label.charAt(0).toLowerCase() + symptom.label.slice(1);
+  const heading = guideHeading(symptom);
+  // "TV won't turn on" keeps its capitals.
+  const label = /^[A-Z]{2}/.test(heading) ? heading : heading.charAt(0).toLowerCase() + heading.slice(1);
 
   // Terms are linked in reading order: the causes first, then the rest.
   const link = termLinker(symptom.service);
@@ -140,7 +143,7 @@ export default async function SymptomPage({
   const trail: Crumb[] = [
     { name: "Home", path: "" },
     { name: service.title, path: `/${service.slug}` },
-    { name: symptom.label, path: `/fix/${symptom.slug}` },
+    { name: heading, path: `/fix/${symptom.slug}` },
   ];
 
   return (
@@ -160,15 +163,15 @@ export default async function SymptomPage({
         <div className={`container ${styles.heroInner}`}>
           <Breadcrumbs trail={trail} />
           <h1 className={`${styles.title} display`}>
-            {symptom.label}
+            {heading}
             <span className="dot">.</span>
           </h1>
           {note ? (
             <>
               <p className={styles.tldr}>{note.tldr}</p>
               <p className={styles.source}>
-                {note.pace
-                  ? `From a sample of our Lincoln shop’s ${SAMPLE.year} records. We see ${paceDisplay(note.pace)} “${label}” calls a year.`
+                {note.repaired
+                  ? `From ${SOURCE_PHRASE} of “${label}” ${inHome ? "calls" : "repairs at our Lincoln shop"}.`
                   : `Written from our technicians’ notes on “${label}” repairs.`}
               </p>
               <div className={styles.actions}>
@@ -269,12 +272,12 @@ export default async function SymptomPage({
           >
             <div className="container">
               <h2 id="findings-heading" className={`${styles.h2} display reveal`}>
-                What it usually is<span className="dot">.</span>
+                {note.repaired ? "What it usually is" : "Common causes"}<span className="dot">.</span>
               </h2>
               <p className={`${styles.lede} reveal`}>
                 {note.repaired
-                  ? `When “${label}” repairs needed parts in our ${SAMPLE.year} sample, this is what they involved, most common first. One repair often needs more than one part, so the shares add up to more than 100%.`
-                  : `We see “${label}” less often, too few repairs to put numbers on. These are the causes our technicians' notes point to.`}
+                  ? `When “${label}” repairs needed parts, this is what they involved, most common first. One repair can need more than one part, so the percentages can add up to more than 100%.`
+                  : `Common causes of “${label}”, from our technicians' notes.`}
               </p>
 
               <div className={styles.findingsGrid}>
@@ -285,7 +288,7 @@ export default async function SymptomPage({
 
                 {note.notBroken.length > 0 && (
                 <div className={`${styles.notBroken} reveal`}>
-                  <h3 className={styles.h3}>Sometimes it isn&apos;t broken</h3>
+                  <h3 className={styles.h3}>{`When “${label}” isn’t a broken part`}</h3>
                   <p className={styles.notBrokenLede}>
                     {`What our technicians have also found on “${label}” calls, besides a failed part:`}
                   </p>
@@ -301,16 +304,14 @@ export default async function SymptomPage({
                 )}
               </div>
 
-              <p className={styles.method}>
-                About these numbers: they come from {SAMPLE_PHRASE}, mostly
-                warranty and service-plan work across the brands we&apos;re
-                authorized for. Shares count the repairs where we could
-                identify the part replaced, and are rounded; yearly figures are
-                projected from May to December {SAMPLE.year}. They show what we
-                find on machines people call us about. They aren&apos;t a
-                national failure rate or a ranking of brands, and your machine
-                may be different.
-              </p>
+              {note.repaired && (
+                <p className={styles.method}>
+                  About these numbers: they come from {SOURCE_PHRASE}. Percentages are
+                  rounded, and one repair can need several parts. They show what we find
+                  on machines people call us about, not which machines or brands fail
+                  most. Yours may be different.
+                </p>
+              )}
             </div>
           </section>
         </>

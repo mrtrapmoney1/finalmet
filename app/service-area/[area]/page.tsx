@@ -9,12 +9,10 @@ import {
   zipsForArea,
   milesBetween,
 } from "@/lib/service-area";
-import { APPLIANCE_TYPES, BRANDS, joinList, type ApplianceSlug } from "@/lib/brands";
-import { SAMPLE, mixDisplay, paceDisplay } from "@/lib/shares";
+import { APPLIANCE_TYPES, BRANDS, joinList } from "@/lib/brands";
 import { TownZips } from "@/components/content/TownZips";
 import { ZipChecker } from "@/components/ZipChecker";
 import { groupByTown } from "@/lib/zip-towns";
-import { ShareBars } from "@/components/content/ShareBars";
 import { photoForArea } from "@/lib/photos";
 import { pageMeta } from "@/lib/seo";
 import { localServiceJsonLd, breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
@@ -38,11 +36,10 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const area = serviceAreaBySlug((await params).area);
   if (!area) return {};
-  const where = joinList(area.record.towns.slice(0, 4));
   return pageMeta({
     // "Southeast Nebraska, NE" would repeat the state.
     title: `Appliance repair in ${area.name.endsWith("Nebraska") ? area.name : `${area.name}, ${area.state}`}`,
-    description: `In-home appliance repair in ${where}, ${zipsForArea(area).length} zip codes. Projected at ${paceDisplay(area.record.pace)} home visits a year, most often for ${joinList(area.record.byAppliance.slice(0, 2).map((r) => applianceName(r.appliance).toLowerCase()))}. Authorized for Samsung, LG, GE Appliances and more.`,
+    description: area.description,
     path: `/service-area/${area.slug}`,
   });
 }
@@ -52,22 +49,18 @@ const RATE_LABEL = {
   extended: "Extended-area rate",
 } as const;
 
-/** "refrigerator" -> "Refrigerators", for the visit-count rows. */
-function applianceName(slug: ApplianceSlug): string {
-  const plural = APPLIANCE_TYPES.find((a) => a.slug === slug)!.plural;
-  return plural.charAt(0).toUpperCase() + plural.slice(1);
-}
-
 export default async function AreaPage({ params }: Params) {
   const area = serviceAreaBySlug((await params).area);
   if (!area) notFound();
 
   const zips = zipsForArea(area);
   const places = SERVED_CITIES.filter((c) => area.cities.includes(c.name) && c.geo);
+  const townCount = groupByTown(zips).length;
+  /** The page already names its own city in the title. */
+  const alsoIn = area.cities.filter((c) => c !== area.name);
   const isHome = area.slug === "lincoln";
   const miles = places[0]?.geo ? milesBetween(BUSINESS.geo, places[0].geo) : undefined;
   const others = SERVICE_AREA_PAGES.filter((a) => a.slug !== area.slug);
-  const { record } = area;
   const article = /^[AEIOU]/.test(area.name) ? "an" : "a";
   const Article = article === "an" ? "An" : "A";
 
@@ -83,16 +76,16 @@ export default async function AreaPage({ params }: Params) {
       <section className={styles.hero}>
         <div className={`container ${styles.heroInner}`}>
           <Breadcrumbs trail={trail} />
-          <p className={`eyebrow ${styles.heroEyebrow}`}>In-home appliance repair</p>
+          <p className={`eyebrow ${styles.heroEyebrow}`}>In-home service in {area.state === "IA" ? "Iowa" : "Nebraska"}</p>
           <h1 className={`${styles.title} display`}>
             Appliance repair in {area.name}
             <span className="dot">.</span>
           </h1>
           <p className={styles.body}>{area.intro}</p>
-          {area.cities.length > 1 && (
+          {alsoIn.length > 0 && (
             <p className={styles.akaRow}>
               <span className={styles.akaLabel}>Including</span>
-              {area.cities.map((c) => (
+              {alsoIn.map((c) => (
                 <span key={c} className={styles.aka}>
                   {c}
                 </span>
@@ -111,11 +104,7 @@ export default async function AreaPage({ params }: Params) {
           <dl className={styles.meta}>
             <div className={styles.metaItem}>
               <dt className={styles.metaLabel}>Towns</dt>
-              <dd className={styles.metaValue}>{groupByTown(zips).length} covered</dd>
-            </div>
-            <div className={styles.metaItem}>
-              <dt className={styles.metaLabel}>Home visits a year</dt>
-              <dd className={styles.metaValue}>{paceDisplay(record.pace, true)}</dd>
+              <dd className={styles.metaValue}>{townCount} covered</dd>
             </div>
             <div className={styles.metaItem}>
               <dt className={styles.metaLabel}>In-home visit</dt>
@@ -133,46 +122,39 @@ export default async function AreaPage({ params }: Params) {
         </div>
       </section>
 
-      <section className={`section ${styles.findings}`} aria-labelledby="record-heading">
+      <section className={`section ${styles.findings}`} aria-labelledby="towns-heading">
         <div className={`container ${styles.findingsGrid}`}>
           <div>
-            <h2 id="record-heading" className={`${styles.h2} display reveal`}>
-              What {area.name} calls us about
-              <span className="dot">.</span>
+            <h2 id="towns-heading" className={`${styles.h2} display reveal`}>
+              Towns we come to<span className="dot">.</span>
             </h2>
-            <p className={`${styles.lede} reveal`}>{record.mix}</p>
-            <ShareBars
-              sample={record.visits}
-              rows={mixDisplay(
-                record.byAppliance.map((row) => ({ label: applianceName(row.appliance), share: row.share })),
-                record.visits,
-              )}
-            />
-          </div>
-          <div className={`${styles.notBroken} reveal`}>
-            <h3 className={styles.h3}>Towns we visit most around {area.name}</h3>
-            <p className={styles.notBrokenLede}>Most visited first.</p>
-            <ul className={styles.brandList}>
-              {record.towns.map((t) => (
+            <ul className={`${styles.brandList} reveal`}>
+              {area.towns.map((t) => (
                 <li key={t} className={styles.brand}>
                   {t}
                 </li>
               ))}
             </ul>
-            {record.pattern && <p className={styles.method}>{record.pattern}</p>}
+            <p className={styles.method}>
+              These are some of the {townCount} towns we cover. Not on the list?{" "}
+              <a href="#zips" className={styles.cardLink}>
+                Check your zip code
+              </a>
+              .
+            </p>
           </div>
-        </div>
-        <div className="container">
-          <p className={styles.method}>
-            From a sample of our {SAMPLE.year} in-home visits to {area.name}-area zip codes,
-            drop-offs left out. Shares are rounded; visits a year is projected from May to
-            December {SAMPLE.year}. &ldquo;Everything else&rdquo; groups appliances with fewer than 20{" "}
-            {area.name} visits, microwaves, and tickets with no appliance type recorded. For what usually breaks on each appliance, see the{" "}
-            <Link href="/fix" className={styles.cardLink}>
-              repair guides
-            </Link>
-            .
-          </p>
+          <div className={`${styles.notBroken} reveal`}>
+            <h3 className={styles.h3}>What we fix in {area.name}</h3>
+            <ul className={styles.brandList}>
+              {APPLIANCE_TYPES.map((a) => (
+                <li key={a.slug} className={styles.brand}>
+                  <Link href={`/appliance/${a.slug}-repair`} className={styles.cardLink}>
+                    {a.plural.charAt(0).toUpperCase() + a.plural.slice(1)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -214,6 +196,27 @@ export default async function AreaPage({ params }: Params) {
             </ul>
           </div>
           <div className={`${styles.card} reveal`}>
+            <p className={styles.cardLabel}>If you smell gas</p>
+            <p className={styles.cardNote}>
+              Get everyone outside right away. Don&apos;t touch a light switch or use a phone on the way out. From a safe
+              distance, call 911.{" "}
+              {area.gas ? (
+                <>
+                  In {area.gas.place}, also call{" "}
+                  <a href={area.gas.href} className={styles.cardLink}>
+                    {area.gas.company}
+                  </a>{" "}
+                  at{" "}
+                  <a href={`tel:+1${area.gas.phone.replace(/\D/g, "")}`} className={`${styles.cardLink} ${styles.phone}`}>
+                    {area.gas.phone}
+                  </a>
+                  {`. Stay out until ${area.gas.company} or emergency responders say it's safe, then call us about the appliance.`}
+                </>
+              ) : (
+                "Stay out until the gas company or emergency responders say it's safe, then call us about the appliance."
+              )}
+            </p>
+            <hr className={styles.cardDivider} />
             <p className={styles.cardLabel}>A TV, receiver or commercial microwave from {area.name}?</p>
             <p className={styles.cardNote}>
               {isHome
@@ -241,7 +244,7 @@ export default async function AreaPage({ params }: Params) {
           </details>
           {area.counties.length > 0 && (
             <p className={styles.method}>
-              {area.name} counties: {joinList(area.counties)}.
+              {area.name} is in {joinList(area.counties)}.
             </p>
           )}
           <div className={styles.moreFoot}>

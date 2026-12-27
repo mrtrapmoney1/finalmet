@@ -21,9 +21,8 @@ const AI_CRAWLERS = [
   "Applebot-Extended",
 ];
 
-// Generates /robots.txt. Everything is crawlable; the noindex pages
-// (privacy, terms) carry a meta noindex instead of a robots disallow so
-// crawlers can reach them and honor the directive.
+// Generates /robots.txt. Every page is crawlable and indexable; only the 404 page and the
+// helper's data file say noindex.
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [

@@ -27,7 +27,7 @@ export const NORMAL: NormalQ[] = [
     answer:
       "Often, yes. Newer washers use sensors to add only as much water as a load needs, and many wash more gently for longer, so a load can look like it used less water and take longer than an old top loader did. If it still fills, agitates, and finishes on its own, it is usually working as designed rather than being broken.",
     tryThis:
-      "Check which cycle and soil level you selected, since heavier settings use more water and time, and check that both water valves behind the washer are fully open.",
+      "Check which cycle and soil level you selected, since heavier settings use more water and time, and check that both water valves behind the washer are fully open. If a dryer is stacked on top, don't move the washer to reach them.",
     notNormalIf:
       "the tub barely fills at all, filling never finishes, or the machine stops partway through the cycle and needs to be restarted.",
     seen: "a few times",
@@ -41,7 +41,7 @@ export const NORMAL: NormalQ[] = [
     tryThis:
       "Try a smaller or more evenly arranged load to see if the noise lessens, and make sure the machine sits level and firmly on the floor.",
     notNormalIf:
-      "the washer is new or was just moved (unplug it and check for shipping bolts before you run it again), or the noise continues through the whole spin, gets worse over time, or sounds like grinding metal rather than a brief thump.",
+      "the washer is new or was just moved (unplug it and check for shipping bolts before you run it again, or call us if a dryer is stacked on top), or the noise continues through the whole spin, gets worse over time, or sounds like grinding metal rather than a brief thump.",
     seen: "a few times",
     symptom: "washer-noisy",
   },
@@ -52,7 +52,7 @@ export const NORMAL: NormalQ[] = [
     answer:
       "No, but it always needs a look. In our records it has sometimes traced to a slow household drain that overflowed while the washer was emptying, not to anything wrong inside the machine.",
     tryThis:
-      "If water is near an outlet or cord, stay out of it and switch the power off at the breaker first. Then mop up. Next time it drains, watch the drain pipe. If the pipe overflows, that's a job for a plumber.",
+      "If water is near an outlet or cord, stay out of it. If you'd have to stand in water to reach the breaker, call your electric company. If not, switch the power off there. Once the power is off, mop up. Next time it drains, watch the drain pipe. If the pipe overflows, that's a job for a plumber.",
     notNormalIf:
       "water is coming from under the machine itself, from a hose connection, or from the door or dispenser drawer during the cycle.",
     seen: "a few times",
@@ -203,7 +203,7 @@ export const NORMAL: NormalQ[] = [
     question: "Is a little water around the base of my dishwasher always a broken part?",
     answer:
       "No, but don't leave it. A dishwasher that isn't level, or food stuck where the door meets its seal, can let water out with nothing broken inside. Even a small leak can damage the floor and cabinets.",
-    tryThis: "If water is near an outlet or cord, stay out of it and switch the power off at the breaker first. Wipe the door seal and the edge of the door, and check that the dishwasher is level front to back and side to side. Then watch one cycle.",
+    tryThis: "If water is near an outlet or cord, stay out of it. If you'd have to stand in water to reach the breaker, call your electric company. If not, switch the power off there. Once the power is off, dry the floor, wipe the door seal and the edge of the door, and check that the dishwasher is level front to back and side to side. If water got into an outlet or a plug, leave the power off and call an electrician. Otherwise, when everything is dry, switch the power back on and watch one cycle.",
     notNormalIf: "water comes back after that, or you can see it coming from a hose or fitting. Close the water valve under the sink and call.",
     seen: "a few times",
     symptom: "dishwasher-leaking",

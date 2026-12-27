@@ -178,6 +178,17 @@ export function Triage({
         </p>
       )}
 
+      {/* The matcher knows separate machines only, and their advice can be wrong for one drum. */}
+      {/\bcombo\b/i.test(query) && /wash|dry|laundry|spin/i.test(query) && (
+        <p className={styles.miss}>
+          Washer-dryer combo? See{" "}
+          <Link href="/appliance/washer-dryer-combo-repair" className={styles.missLink}>
+            washer-dryer combo repair
+          </Link>{" "}
+          first: it can differ from separate machines.
+        </p>
+      )}
+
       {query.trim() && !open && !brandOnly && (
         <p className={styles.miss}>
           We may still fix it, that one just isn&apos;t listed yet. Call{" "}

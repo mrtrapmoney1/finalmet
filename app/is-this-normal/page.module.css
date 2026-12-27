@@ -4,7 +4,7 @@
 }
 
 .heroInner {
-  max-width: 46rem;
+  composes: head-measure from global;
   padding-block: clamp(var(--sp-8), 6vw, var(--sp-20));
 }
 

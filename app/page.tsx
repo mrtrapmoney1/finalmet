@@ -10,17 +10,19 @@ import { WarrantyTeaser } from "@/components/sections/WarrantyTeaser";
 import { CTA } from "@/components/sections/CTA";
 import { WasntBroken } from "@/components/sections/WasntBroken";
 import { SymptomIndex } from "@/components/SymptomIndex";
-import { FIELD_NOTES } from "@/lib/field-notes";
 import { jsonLdScript, webSiteJsonLd } from "@/lib/schema";
 import { symptomBySlug } from "@/lib/symptoms";
 import styles from "./page.module.css";
 
-/* The guides with the most calls a year behind them (2025 sample). */
-const TOP_GUIDES = Object.entries(FIELD_NOTES)
-  .filter(([, n]) => n.pace)
-  .sort(([, a], [, b]) => (b.pace ?? 0) - (a.pace ?? 0))
-  .slice(0, 5)
-  .map(([slug]) => symptomBySlug(slug))
+/* The most asked guides, busiest first. */
+const TOP_GUIDES = [
+  "ice-maker-not-working",
+  "appliance-error-code",
+  "washer-not-spinning",
+  "washer-noisy",
+  "range-not-heating",
+]
+  .map((slug) => symptomBySlug(slug))
   .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
 export default function HomePage() {

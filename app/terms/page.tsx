@@ -8,7 +8,6 @@ export const metadata: Metadata = {
   description:
     "Terms of use governing the Metro TV & Appliances website: acceptable use, intellectual property, third-party links, disclaimers, and limitations of liability.",
   alternates: { canonical: `${BUSINESS.url}/terms` },
-  robots: { index: false, follow: true },
 };
 
 const UPDATED = "December 25, 2026";

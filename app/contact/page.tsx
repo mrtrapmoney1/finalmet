@@ -1,14 +1,15 @@
 import { BUSINESS, START_REPAIR } from "@/lib/business";
 import { pageMeta } from "@/lib/seo";
+import { URGENT } from "@/lib/urgent";
 import { Icon } from "@/components/ui/Icon";
 import { Figure } from "@/components/ui/Figure";
 import { StartRepair } from "@/components/StartRepair";
 import styles from "./page.module.css";
 
 export const metadata = pageMeta({
-  title: "Contact Our Lincoln Repair Shop",
+  title: "Contact our Lincoln repair shop",
   description:
-    `Call ${BUSINESS.phone} or email Metro TV & Appliances in Lincoln, NE. Walk in with a TV, audio gear or commercial microwave (we can pick up commercial units); call to schedule in-home appliance repair.`,
+    `Call ${BUSINESS.phone} or email Metro TV & Appliances in Lincoln, NE. Appliance repair comes to you. TVs, audio and commercial microwaves come to the shop.`,
   path: "/contact",
 });
 
@@ -34,8 +35,9 @@ export default function ContactPage() {
       <section id="start" className={`section ${styles.start}`}>
         <div className="container">
           <h1 className={`${styles.title} display`}>
-            Two questions. One call<span className="dot">.</span>
+            Contact our Lincoln repair shop<span className="dot">.</span>
           </h1>
+          <p className={styles.lede}>Two questions, then call or email us. Tell us what broke and who is paying, and we&apos;ll say what to do next.</p>
           <StartRepair {...START_REPAIR} />
         </div>
       </section>
@@ -49,7 +51,7 @@ export default function ContactPage() {
               {INFO.map((item) => (
                 <li key={item.label} className={styles.infoItem}>
                   <span className={styles.infoIcon} aria-hidden="true">
-                    <Icon name={item.icon} size={20} />
+                    <Icon name={item.icon} size={24} />
                   </span>
                   <div>
                     <p className={styles.infoLabel}>{item.label}</p>
@@ -72,32 +74,32 @@ export default function ContactPage() {
               </a>
             </div>
 
-            {/* Closed evenings and weekends, which is exactly when an appliance
-                tends to fail. Saying something useful in that window costs a
-                paragraph and beats a visitor bouncing off a "closed" line. */}
-            <aside className={styles.afterHours}>
-              <p className={styles.afterHoursTitle}>
-                <Icon name="clock" size={18} />
-                Broken after hours?
-              </p>
-              <p className={styles.afterHoursBody}>
-                We open weekdays at {displayTime(BUSINESS.openingHours.opens)}. In the meantime: if an appliance is leaking and there&apos;s water near the plug, switch it off at the breaker first, then close its water valve. If something smells hot or burnt, unplug it if you can do that safely, and leave it off. If you see smoke or flames, or a carbon monoxide alarm sounds, get out and call 911. If you smell gas, leave the house first, then call 911 or the gas company. Don&apos;t
-                run a failing unit &quot;one more cycle&quot; to test it: that can turn a small repair into a larger one.
-              </p>
-              <p className={styles.afterHoursBody}>
-                Email us whenever you like, or call when we open, and we&apos;ll
-                pick it up from there.
-              </p>
-            </aside>
+            <Figure
+              name="storefront"
+              ratio={16 / 9}
+              overlay={false}
+              sizes="(min-width: 900px) 44vw, 100vw"
+              caption={`${BUSINESS.street}, ${BUSINESS.city}`}
+            />
           </div>
-          <Figure
-            name="storefront"
-            ratio={16 / 9}
-            overlay={false}
-            sizes="(min-width: 900px) 44vw, 100vw"
-            caption={`${BUSINESS.street}, ${BUSINESS.city}`}
-          />
-
+          {/* Closed evenings and weekends, which is exactly when an appliance tends to fail. */}
+          <section className={styles.afterHours} aria-labelledby="urgent-heading">
+            <h3 id="urgent-heading" className={styles.afterHoursTitle}>
+              If it can&apos;t wait until we open
+            </h3>
+            <dl className={styles.urgent}>
+              {URGENT.map((u) => (
+                <div key={u.sign}>
+                  <dt>{u.sign}</dt>
+                  <dd>{u.action}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className={styles.afterHoursBody}>
+              Once everyone is safe, email us at any hour. We open weekdays at{" "}
+              {displayTime(BUSINESS.openingHours.opens)}.
+            </p>
+          </section>
         </div>
       </section>
     </>

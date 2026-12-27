@@ -95,7 +95,7 @@
 .tabInput[data-situation="warranty"]:checked ~ .tab[data-situation="warranty"],
 .tabInput[data-situation="unsure"]:checked ~ .tab[data-situation="unsure"],
 .tabInput[data-situation="cod"]:checked ~ .tab[data-situation="cod"] {
-  background: var(--gradient-accent);
+  background: var(--color-accent);
   border-color: transparent;
   color: var(--color-on-accent);
 }

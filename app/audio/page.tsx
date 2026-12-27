@@ -7,7 +7,7 @@ export const metadata = pageMeta({
   // positions 12-52; the old "Audio Equipment Repair" title named none of them.
   title: "Stereo, Turntable & Receiver Repair, Lincoln NE",
   description:
-    "Stereo, receiver, amplifier and turntable (record player) repair at our Lincoln shop: RIAA phono preamps, ESR checks, VTA and azimuth alignment. Drop-off.",
+    "No power, a dead channel, hum or distortion? Stereo, receiver, amplifier and turntable (record player) repair at our Lincoln shop. Walk-in drop-off.",
   path: "/audio",
 });
 

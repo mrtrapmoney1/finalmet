@@ -2,7 +2,7 @@ import Link from "next/link";
 import { SERVICES } from "@/lib/business";
 import { symptomsByService } from "@/lib/symptoms";
 import { fieldNoteFor } from "@/lib/field-notes";
-import { SAMPLE, SAMPLE_PHRASE, paceDisplay } from "@/lib/shares";
+import { SOURCE_PHRASE } from "@/lib/shares";
 import { pageMeta } from "@/lib/seo";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
 import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
@@ -12,7 +12,7 @@ import styles from "./page.module.css";
 
 export const metadata = pageMeta({
   title: "Repair guides: what it usually is and what to check",
-  description: `Plain answers for broken appliances, TVs, microwaves and audio gear, drawn from ${SAMPLE_PHRASE} at our Lincoln shop. What it usually is, what to check yourself, and when to stop.`,
+  description: `Plain answers for broken appliances, TVs, microwaves and audio gear, drawn from ${SOURCE_PHRASE} at our Lincoln shop. What it usually is, what to check yourself, and when to stop.`,
   path: "/fix",
 });
 
@@ -38,8 +38,7 @@ export default function RepairGuidesPage() {
           </h1>
           <p className={styles.lede}>
             What it usually is, what to check yourself, and when to stop. Written
-            from {SAMPLE_PHRASE}, at a shop on pace for{" "}
-            {paceDisplay(SAMPLE.annualPace)} repairs a year.
+            from {SOURCE_PHRASE} at our Lincoln shop.
           </p>
           <Link href="/is-this-normal" className={styles.normalLink}>
             Not sure it&apos;s broken? Is this normal?

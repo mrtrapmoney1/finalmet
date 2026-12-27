@@ -11,12 +11,12 @@ import { BUSINESS } from "./business";
  */
 /** Search results cut descriptions at roughly this many characters. */
 const DESCRIPTION_MAX = 160;
+/** Shorter than this, a result looks unfinished. */
+const DESCRIPTION_MIN = 70;
 
 /**
- * Keeps a description inside the snippet length: whole sentences up to the
- * limit, or (when the first sentence alone is too long) a word-boundary cut
- * with an ellipsis. Templated pages pass long field-note TL;DRs; trimming
- * keeps each one's own opening rather than swapping in shared copy.
+ * Keeps a description inside the snippet length, in whole sentences. Never cuts one short: when no
+ * whole sentence fits, the build stops and the page needs a description of its own.
  */
 export function snippet(text: string, max = DESCRIPTION_MAX): string {
   const clean = text.replace(/\s+/g, " ").trim();
@@ -28,9 +28,8 @@ export function snippet(text: string, max = DESCRIPTION_MAX): string {
     if (next.length > max) break;
     out = next;
   }
-  if (out.length >= 70) return out;
-  const cut = clean.slice(0, max - 1);
-  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:.\s]+$/, "")}…`;
+  if (out.length < DESCRIPTION_MIN) throw new Error(`Search description needs a whole sentence of ${max} characters or less: "${clean}"`);
+  return out;
 }
 
 export function pageMeta({

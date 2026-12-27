@@ -36,7 +36,8 @@
   composes: tap from global;
   display: inline-flex;
   align-items: center;
-  gap: var(--sp-3);
+  gap: var(--sp-2);
+  padding-inline-end: var(--sp-1);
   font-weight: var(--fw-bold);
   min-width: 0;
 }
@@ -44,13 +45,7 @@
 .brandMark {
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: var(--radius-md);
-  background: var(--gradient-accent);
-  color: var(--color-on-accent);
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-black);
+  color: var(--color-accent-bright);
 }
 
 .brandText {
@@ -76,6 +71,7 @@
 }
 
 .navLink {
+  display: block;
   position: relative;
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
@@ -92,7 +88,7 @@
   right: 0;
   bottom: 0;
   height: 2px;
-  background: var(--gradient-accent);
+  background: var(--color-accent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--dur-base) var(--ease-out-expo);
@@ -123,6 +119,8 @@
   align-items: center;
   gap: var(--sp-4);
   padding-inline-start: var(--sp-5);
+  /* The last icon, not its larger tap area, ends at the page's right edge. */
+  margin-inline-end: calc(-1 * var(--sp-3));
   /* Hairline zone break: identity | wayfinding | contact+utility — reads as
      three groups instead of one long row of equal-weight items. */
   border-inline-start: 1px solid var(--color-border);
@@ -132,6 +130,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
+  min-height: var(--tap-min);
   font-weight: var(--fw-semibold);
   font-size: var(--fs-sm);
   white-space: nowrap;
@@ -140,10 +139,11 @@
 
 .phone svg {
   color: var(--color-accent-bright);
+  fill: currentColor;
 }
 
 .phone:hover {
-  color: var(--color-accent-bright);
+  color: var(--color-accent-text);
 }
 
 .callNow {
@@ -155,8 +155,11 @@
   flex-shrink: 0;
   margin-inline-start: auto;
   border-radius: var(--control-radius);
-  background: var(--gradient-accent);
-  color: var(--color-on-accent);
+  color: var(--color-accent-bright);
+}
+
+.callNow svg {
+  fill: currentColor;
 }
 
 .toggle {
@@ -166,6 +169,7 @@
   width: var(--tap-min);
   height: var(--tap-min);
   flex-shrink: 0;
+  margin-inline-end: calc(-1 * var(--sp-3));
   color: var(--color-text);
   border-radius: var(--control-radius);
 }
@@ -312,6 +316,11 @@
 }
 
 @media (min-width: 1000px) and (max-width: 1179px) {
+  .phone {
+    justify-content: center;
+    min-width: var(--tap-min);
+  }
+
   .phoneText {
     position: absolute;
     width: 1px;

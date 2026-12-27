@@ -6,7 +6,6 @@
 // without executing JS. Keep it copy-safe (advertising language, no
 // definitive guarantees) and edit coverage here, not in components.
 //
-import type { ApplianceSlug } from "@/lib/brands";
 
 // In-home appliance service only — TV, audio and commercial microwave
 // work is done at the Lincoln shop regardless of zip (commercial microwaves
@@ -149,25 +148,17 @@ export const SERVED_COUNTIES: ServedPlace[] = [
  * per town or zip: near-identical per-town pages are the doorway-page pattern
  * Google demotes. Don't add one without real, area-specific facts to put on it.
  *
- * `record` comes from a sample of our 2025 repairs (lib/field-notes.ts SOURCE,
- * lib/shares.ts), handled the same way: aggregate numbers and hand-written lines only, never
- * the export itself. A ticket counts for an area when its zip is in one of the
- * area's ZIP_REGIONS lists and it was booked as an in-home service call.
- * lib/content-rules.ts enforces the under-20 rule on every published count.
+ * No figures here. What we see in our records is stated for all calls together
+ * (lib/in-home-mix.ts), never by town, zip or area (owner rule, 2026-12-26), and
+ * towns are never ranked. lib/content-rules.ts fails the build on either.
  */
-export interface AreaRecord {
-  /** Size band (lib/shares.ts) of 2025 in-home calls in this area. Internal. */
-  visits: number;
-  /** Projected in-home visits a year (May-Dec 2025 x 12/8), stored already rounded. */
-  pace: number;
-  /** Share (0-1) of visits per appliance, only where that appliance had 20+ visits. */
-  byAppliance: { appliance: ApplianceSlug; share: number }[];
-  /** Towns (never addresses) with 5+ visits in 2025, most visited first. */
-  towns: string[];
-  /** One hand-written line on what the mix shows. Softened, no brand claims. */
-  mix: string;
-  /** A past scheduling pattern, only where one is real. Never a promise. */
-  pattern?: string;
+export interface GasEmergency {
+  /** The place this company serves with natural gas, as its own site says. */
+  place: string;
+  company: string;
+  phone: string;
+  /** The company's own page with the number. Read 2026-12-26. */
+  href: string;
 }
 
 export interface ServiceAreaPage {
@@ -188,7 +179,12 @@ export interface ServiceAreaPage {
   rate?: "lincoln-omaha" | "extended";
   /** One owner-safe line about this area. Facts only. */
   intro: string;
-  record: AreaRecord;
+  /** The search description, written for this area. */
+  description: string;
+  /** Towns we come to: the area's own town first, then A to Z. Never by how often. */
+  towns: string[];
+  /** Left out where we haven't confirmed which gas company serves the area. */
+  gas?: GasEmergency;
 }
 
 export const SERVICE_AREA_PAGES: ServiceAreaPage[] = [
@@ -202,19 +198,14 @@ export const SERVICE_AREA_PAGES: ServiceAreaPage[] = [
     rate: "lincoln-omaha",
     intro:
       "Our shop is on North Cotner Blvd, so Lincoln is home base. In-home visits also reach the towns around it, from Waverly and Raymond out to Nebraska City, Seward and Wilber.",
-    record: {
-      visits: 50,
-      pace: 1100,
-      byAppliance: [
-        { appliance: "refrigerator", share: 0.31 },
-        { appliance: "washer", share: 0.25 },
-        { appliance: "dishwasher", share: 0.14 },
-        { appliance: "range", share: 0.13 },
-        { appliance: "dryer", share: 0.13 },
-      ],
-      towns: ["Lincoln", "Nebraska City", "Waverly", "Raymond", "Seward", "Roca", "Palmyra", "Wilber", "Union", "Sterling", "Milford"],
-      mix: "Refrigerators are the most common Lincoln-area call in our 2025 sample, with washers next. Dishwashers come up less often here than in Omaha.",
-      pattern: "About a third of Lincoln visits in our 2025 sample fell on a Monday. That's how the schedule has run, not a booking rule.",
+    description:
+      "In-home washer, dryer, refrigerator, dishwasher and range repair in Lincoln, Waverly, Seward and Nebraska City, from our shop on North Cotner Blvd.",
+    towns: ["Lincoln", "Milford", "Nebraska City", "Palmyra", "Raymond", "Roca", "Seward", "Sterling", "Union", "Waverly", "Wilber"],
+    gas: {
+      place: "Lincoln",
+      company: "Black Hills Energy",
+      phone: "888-890-5554",
+      href: "https://www.blackhillsenergy.com/safety/what-do-if-you-smell-natural-gas",
     },
   },
   {
@@ -226,20 +217,15 @@ export const SERVICE_AREA_PAGES: ServiceAreaPage[] = [
     counties: ["Douglas County"],
     rate: "lincoln-omaha",
     intro:
-      "Omaha and Lincoln are our two busiest in-home areas. Most Omaha-area visits are in the city itself, then Fremont, Papillion, Bellevue and Elkhorn, out to Blair, Wahoo and Gretna.",
-    record: {
-      visits: 50,
-      pace: 1000,
-      byAppliance: [
-        { appliance: "refrigerator", share: 0.26 },
-        { appliance: "dishwasher", share: 0.23 },
-        { appliance: "washer", share: 0.22 },
-        { appliance: "range", share: 0.12 },
-        { appliance: "dryer", share: 0.10 },
-      ],
-      towns: ["Omaha", "Fremont", "Papillion", "Bellevue", "Elkhorn", "Plattsmouth", "Bennington", "Ashland", "Blair", "Wahoo", "Gretna", "Ceresco", "Valley", "Yutan", "Valparaiso", "Cedar Bluffs", "Louisville", "Weston"],
-      mix: "No single appliance dominates in Omaha: refrigerators, dishwashers and washers each made up roughly a quarter of visits in our 2025 sample.",
-      pattern: "Mondays were the busiest Omaha day in our 2025 sample, with more than a quarter of visits. That's a past pattern, not a booking rule.",
+      "We come to homes in Omaha, Papillion, Bellevue and Elkhorn, and out to Fremont, Blair, Wahoo and Plattsmouth. You don't bring the appliance anywhere.",
+    description:
+      "In-home washer, dryer, refrigerator, dishwasher and range repair in Omaha, Papillion, Bellevue, Elkhorn, Fremont and nearby towns. Authorized for 10 brands.",
+    towns: ["Omaha", "Ashland", "Bellevue", "Bennington", "Blair", "Cedar Bluffs", "Ceresco", "Elkhorn", "Fremont", "Gretna", "Louisville", "Papillion", "Plattsmouth", "Valley", "Valparaiso", "Wahoo", "Weston", "Yutan"],
+    gas: {
+      place: "Omaha",
+      company: "Metropolitan Utilities District (M.U.D.)",
+      phone: "402-554-7777",
+      href: "https://www.mudomaha.com/safety/",
     },
   },
   {
@@ -250,18 +236,15 @@ export const SERVICE_AREA_PAGES: ServiceAreaPage[] = [
     cities: ["Council Bluffs"],
     counties: [],
     intro:
-      "Across the Missouri River in Iowa: Council Bluffs itself, plus Glenwood, Carter Lake, Underwood and Crescent. It's the one area where we cross a state line.",
-    record: {
-      visits: 50,
-      pace: 150,
-      byAppliance: [
-        { appliance: "dishwasher", share: 0.29 },
-        { appliance: "refrigerator", share: 0.28 },
-        { appliance: "washer", share: 0.25 },
-      ],
-      towns: ["Council Bluffs", "Glenwood", "Underwood", "Carter Lake", "McClelland", "Crescent"],
-      mix: "Dishwashers, refrigerators and washers were nearly tied as Council Bluffs calls in our 2025 sample, each about a quarter of visits.",
-      pattern: "More than half of the Council Bluffs visits in our 2025 sample fell on a Monday or a Wednesday. That's how the route has run, so ask when you call.",
+      "Council Bluffs and the Iowa towns around it: Glenwood, Underwood and Crescent, plus Carter Lake, which sits on the Omaha side of the Missouri River. It's the one area where we cross a state line.",
+    description:
+      "In-home washer, dryer, refrigerator, dishwasher and range repair in Council Bluffs, Glenwood, Underwood, Crescent and Carter Lake, Iowa.",
+    towns: ["Council Bluffs", "Carter Lake", "Crescent", "Glenwood", "Underwood"],
+    gas: {
+      place: "Council Bluffs",
+      company: "Black Hills Energy",
+      phone: "888-890-5554",
+      href: "https://www.blackhillsenergy.com/safety/what-do-if-you-smell-natural-gas",
     },
   },
   {
@@ -273,16 +256,15 @@ export const SERVICE_AREA_PAGES: ServiceAreaPage[] = [
     counties: [],
     rate: "extended",
     intro:
-      "Our farthest regular stop, out west along I-80. Most visits are in Grand Island itself, with a few in Aurora and North Bend.",
-    record: {
-      visits: 50,
-      pace: 130,
-      byAppliance: [
-        { appliance: "refrigerator", share: 0.26 },
-        { appliance: "washer", share: 0.26 },
-      ],
-      towns: ["Grand Island", "North Bend", "Aurora"],
-      mix: "Grand Island has the smallest sample of the five areas, so read the mix loosely: refrigerators and washers lead, and the rest is spread across ranges, dishwashers and dryers.",
+      "Our farthest regular stop, out west along I-80. We come to homes in Grand Island and Aurora, and to North Bend.",
+    description:
+      "In-home washer, dryer, refrigerator, dishwasher and range repair in Grand Island, Aurora and North Bend. We come to you from our Lincoln shop.",
+    towns: ["Grand Island", "Aurora", "North Bend"],
+    gas: {
+      place: "Grand Island",
+      company: "NorthWestern Energy",
+      phone: "800-245-6977",
+      href: "https://www.northwesternenergy.com/safety/natural-gas-propane-safety/natural-gas-emergency",
     },
   },
   {
@@ -293,17 +275,10 @@ export const SERVICE_AREA_PAGES: ServiceAreaPage[] = [
     cities: ["Crete", "Beatrice"],
     counties: [],
     intro:
-      "A ring of smaller towns past Lincoln's edge. Hickman, Crete, Beatrice, Eagle and Bennet lead our 2025 visits, with Firth, Garland and Davey behind them.",
-    record: {
-      visits: 50,
-      pace: 190,
-      byAppliance: [
-        { appliance: "refrigerator", share: 0.34 },
-        { appliance: "washer", share: 0.33 },
-      ],
-      towns: ["Hickman", "Crete", "Beatrice", "Eagle", "Bennet", "Firth", "Garland", "Davey"],
-      mix: "Refrigerators and washers made up about two-thirds of southeast Nebraska calls in our 2025 sample, a more concentrated mix than in our other areas.",
-    },
+      "The smaller towns past Lincoln's edge: Beatrice, Crete, Hickman, Eagle and Bennet, plus Firth, Garland and Davey.",
+    description:
+      "In-home washer, dryer, refrigerator, dishwasher and range repair in Beatrice, Crete, Hickman, Eagle, Bennet and other southeast Nebraska towns.",
+    towns: ["Beatrice", "Bennet", "Crete", "Davey", "Eagle", "Firth", "Garland", "Hickman"],
   },
 ];
 

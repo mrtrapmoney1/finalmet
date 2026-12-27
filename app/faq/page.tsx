@@ -42,7 +42,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "Do you use original manufacturer parts?",
-    a: "Yes, for the brands we're authorized to service we repair with original manufacturer (OEM) parts and service documentation. Older audio gear is the exception: some originals are no longer made, so a belt, capacitor or transistor may be a matching part instead. Ask, and we'll tell you what goes in.",
+    a: "Yes for appliances and commercial microwaves: we repair them with original manufacturer (OEM) parts. For a TV or audio gear, ask and we'll tell you what goes in. On older audio gear some originals are no longer made, so a belt, capacitor or transistor may be a matching part instead.",
   },
   {
     q: "Do you offer in-home service for TVs and audio gear?",

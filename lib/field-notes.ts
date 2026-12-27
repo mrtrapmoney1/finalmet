@@ -1,18 +1,17 @@
 // Field notes: what our own repair records say about a symptom.
 //
-// SOURCE. The shop's own 2025 repair tickets (A SAMPLE OF OUR 2025 REPAIRS).
+// SOURCE. The shop's own repair tickets.
 // Only hand-written copy, shares and size bands live here (lib/shares.ts
 // header): no exact counts, and no customer data ever enters the repo.
 //
 // RULES for anything added to this file:
-//  - No raw tallies on the page (owner rule, lib/shares.ts). `n`, `repaired`
-//    and `pace` are internal: gates, sorting and the rounded yearly
-//    projection. Shares are numbers (0-1) of `repaired` and render through
-//    ShareBars as rounded percentages with a meter. A matcher pass finds `n`
-//    tickets by the customer's complaint text; `repaired` = those with a
-//    replaced part we could classify into one of the causes.
-//  - Shares exist only when `repaired` >= 20; below that, omit `n`,
-//    `repaired`, `pace` and every `share`, and the page lists causes in order.
+//  - No counts or volumes on the page (owner rule, lib/shares.ts). `n` and
+//    `repaired` are internal size bands used as gates. Shares are numbers (0-1)
+//    of `repaired` and render through ShareBars as rounded percentages. A
+//    matcher pass finds `n` tickets by the customer's complaint text;
+//    `repaired` = those with a replaced part we could classify.
+//  - Shares exist only when `repaired` >= 20; below that, omit `n`, `repaired`
+//    and every `share`, soften the copy ("common causes"), and never say why.
 //  - No brand reliability claims. The brand mix follows our warranty contracts,
 //    not failure rates, so "brand X breaks more" would be false.
 //  - No dollar figures (CLAUDE.md pricing rule), no quoted customer text, no
@@ -23,15 +22,14 @@
 //    and waveguide cover, unplugged). Never behind a panel: microwave
 //    internals, gas components, sealed refrigerant systems or TV/receiver
 //    power supplies.
-//  - Softened language: "in our 2025 sample", "usually", "often". These are
+//  - Softened language: "usually", "often", "common". No year, no "sample". These are
 //    the machines people called us about, not a national failure rate. A
-//    TL;DR that ranks causes must match the 2025 order below it.
+//    TL;DR that ranks causes must match the order below it.
 
 export interface Cause {
   /** Plain-language name of what failed. */
   name: string;
-  /** Share (0-1) of `repaired` that involved it. Omitted when the sample is
-   *  too small to rank honestly (see `n`). Never rendered raw: ShareBars rounds it. */
+  /** Share (0-1) of `repaired` that involved it. Never rendered raw: ShareBars rounds it. */
   share?: number;
   /** One line on what it means for the owner. */
   note: string;
@@ -40,15 +38,12 @@ export interface Cause {
 export interface FieldNote {
   /** The two-sentence answer. Shown first everywhere the symptom appears. */
   tldr: string;
-  /** Size band of 2025 tickets matching this complaint (lib/shares.ts: a band,
-   *  never a count). Internal: never rendered. Omitted
-   *  (with `repaired`, `pace`) when `repaired` < 20: too few to publish shares,
-   *  so the page says the guide is written from technician notes instead. */
+  /** Size band of tickets matching this complaint (lib/shares.ts: a band, never
+   *  a count). Internal: never rendered. Omitted (with `repaired`) when the
+   *  note publishes no shares. */
   n?: number;
   /** Size band of those with a classifiable part replaced. Internal. */
   repaired?: number;
-  /** Projected calls a year (May-Dec 2025 x 12/8), stored already rounded. */
-  pace?: number;
   /** Ranked by how often each showed up in `repaired`. */
   causes: Cause[];
   /** Things that turned out NOT to be a broken machine, from real tickets. */
@@ -65,7 +60,6 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
       "Before you blame the dryer, check the vent. In our records, when a dryer that tumbles but won't heat needed parts, it was usually the heating element, often along with the thermal fuse that blew to protect it. A clogged vent is a common reason that fuse blows.",
     n: 50,
     repaired: 20,
-    pace: 80,
     causes: [
       {
         name: "Heating element",
@@ -89,8 +83,8 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
       "In one building, the ducting couldn't carry the air away. The dryer itself was fine.",
     ],
     checks: [
-      "Clean the lint screen, then run the dryer and feel the outside vent hood. The air should be strong, even if it isn't warm. Weak air usually means a blocked vent. Stop using the dryer until it's cleared: it's a fire risk, and a gas dryer can also leak carbon monoxide.",
-      "Look behind the dryer for a crushed or kinked duct. If it's electric, unplug it before you move it. If it's gas, leave it where it is: moving it can damage the gas line.",
+      "If you smell burning, unplug the dryer and don't run it. If you smell gas, leave it alone, get everyone out, and call 911 or the gas company from outside. Otherwise, clean the lint screen, then run the dryer and feel the outside vent hood. The air should be strong, even if it isn't warm. Weak air usually means a blocked vent. Stop using the dryer until it's cleared: it's a fire risk, and a gas dryer can also leak carbon monoxide.",
+      "If your dryer is stacked on the washer, or they're one tall unit, skip this step: it's heavy and can tip. If it's gas, don't move it: that can damage the gas line. If it's electric, unplug it before you move it. Then look behind the dryer for a crushed or kinked duct, as far as you can see.",
       "Check the breaker. An electric dryer uses a double breaker, and if one half trips, the drum can still turn with no heat. Switch it fully off and on once. If it trips again, leave it off.",
       "Have the whole vent run cleaned if it hasn't been done in the past year, especially if it's long or goes through the roof.",
     ],
@@ -100,10 +94,9 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "fridge-not-cooling": {
     tldr:
-      "If the freezer is cold but the fridge is warm, a common cause is frost blocking the air path between them. In our 2025 sample, when a fridge that wasn't cooling needed parts, it was most often a control board or temperature sensor, then a fan, then defrost parts. If neither side is cold, it can be more serious, so take care of the food first.",
+      "If the freezer is cold but the fridge is warm, a common cause is frost blocking the air path between them. When a fridge that wasn't cooling needed parts, it was most often a control board or temperature sensor, then a fan, then defrost parts. If neither side is cold, it can be more serious, so take care of the food first.",
     n: 50,
     repaired: 20,
-    pace: 140,
     causes: [
       {
         name: "Control board or temperature sensor",
@@ -146,10 +139,9 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "washer-not-spinning": {
     tldr:
-      "Many washers that won't spin actually can't drain, and the machine won't spin a full tub. In our 2025 sample, worn suspension parts and the drain pump were replaced about equally often.",
+      "Many washers that won't spin actually can't drain, and the machine won't spin a full tub. In our repairs, worn suspension parts and the drain pump were replaced about equally often.",
     n: 50,
     repaired: 50,
-    pace: 160,
     causes: [
       {
         name: "Suspension (dampers, springs, rods)",
@@ -179,7 +171,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     ],
     checks: [
       "Run a Drain & Spin cycle with the tub empty. If it drains and spins empty, the load was probably unbalanced or too big.",
-      "Check behind the washer that the drain hose isn't kinked and is hooked into the standpipe, not lying on the floor. Unplug it before you move it, and get help: washers are heavy.",
+      "With a dryer on top, don't pull the washer out, because both could fall. Without one, unplug the washer and get help before you move it: washers are heavy. Then check that the drain hose isn't kinked and is hooked into the standpipe, not lying on the floor.",
       "On front-loaders with a drain filter at the bottom front: unplug the washer, let hot water cool, and put down towels and a shallow pan. Open it slowly, because a lot of water can come out. Then clear anything caught in it.",
       "Check that the washer is level and all four feet are firm on the floor.",
       "Write down any error code on the display. It saves a lot of time.",
@@ -190,10 +182,9 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "dishwasher-not-draining": {
     tldr:
-      "Check the filter and the drain hose before anything else. If it still won't drain, it's usually the drain pump: it was in most of the repairs that needed parts in our 2025 sample.",
+      "Check the filter and the drain hose before anything else. If it still won't drain, it's usually the drain pump: it was in most of our repairs that needed parts.",
     n: 20,
     repaired: 20,
-    pace: 40,
     causes: [
       {
         name: "Drain pump",
@@ -228,10 +219,9 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "dishwasher-not-cleaning": {
     tldr:
-      "Poor cleaning is often setup, not a broken part: a clogged filter, water that isn't hot yet, a missing high loop. When parts were needed in our 2025 sample, it was usually the wash pump or motor, then the control board.",
+      "Poor cleaning is often setup, not a broken part: a clogged filter, water that isn't hot yet, a missing high loop. When parts were needed, it was usually the wash pump or motor, then the control board.",
     n: 20,
     repaired: 20,
-    pace: 50,
     causes: [
       {
         name: "Wash pump, motor or sump",
@@ -276,7 +266,6 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     "Check the drain hose for a kink and clear the drain filter before assuming the worst. In our records, when a washer that wouldn't drain needed parts, the drain pump was replaced in most of them, well ahead of control-board or wiring faults and worn suspension parts.",
   n: 50,
   repaired: 20,
-  pace: 80,
   causes: [
     {
       name: "Drain pump",
@@ -306,7 +295,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
   ],
   checks: [
     "If the lid opens, or there's no water behind the door glass, take the clothes out and run a Drain & Spin cycle. If the water goes, the load may have been too big or bunched up. If you can see water behind the glass, leave the door shut.",
-    "Unplug the washer before moving it, then check that the drain hose isn't kinked or lying flat, and that it rises before it goes down into the standpipe.",
+    "Dryer mounted above the washer, or both in one tall cabinet? Leave this check to a technician, because it can tip. For a washer on its own, unplug it and get help before you move it. Then check that the drain hose isn't kinked or lying flat, and that it rises before it goes down into the standpipe.",
     "Many front-loaders have a drain filter behind a small door at the bottom front. Unplug the washer, let the water cool, and put down towels and a shallow pan. With a full tub, a lot of water can come out, so use the small drain hose first if yours has one. Then open the filter slowly and clear what's caught in it.",
     "Check that the washer is level and all four feet sit firmly on the floor.",
     "Write down any error code on the display before calling.",
@@ -320,7 +309,6 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     "Before assuming the worst, check for leftover shipping bolts and make sure the washer is level; both are common causes of a new or newly moved machine banging or shaking. When parts were needed in our records, worn suspension (dampers) was the most common repair, followed by drive parts like the gearcase, clutch or belt.",
   n: 50,
   repaired: 50,
-  pace: 150,
   causes: [
     {
       name: "Suspension (dampers)",
@@ -350,8 +338,8 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     "Water moving inside the balance ring, which is how that washer is built to work.",
   ],
   checks: [
-    "If the washer was just installed or moved, unplug it and check the back panel for shipping bolts or a lock bar. Take them out the way the manual shows, and keep them for the next move.",
-    "Check that all four feet sit level and firm on the floor, and adjust them if the machine rocks.",
+    "Was the washer just installed or moved? If a dryer is stacked on top, call us instead of moving it. Otherwise, unplug the washer and check the back panel for shipping bolts or a lock bar. Take them out the way the manual shows, and keep them for the next move.",
+    "Check that all four feet sit level and firm on the floor. If the machine rocks, adjust them, unless a dryer is stacked on top: then leave it to a technician, because both could fall.",
     "Redistribute or reduce a heavy, unbalanced load and run the spin cycle again.",
     "If it's a stacked washer and dryer, run the dryer alone to see if the noise is actually coming from it.",
   ],
@@ -361,10 +349,9 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "washer-wont-start": {
   tldr:
-    "Make sure the door or lid is fully closed and try a full unplug-and-reset before assuming a part has failed; both are common fixes for a washer that won't start. In our 2025 sample, when parts were needed, the control board or user interface was replaced most often, with the drain pump and the door lock or latch next.",
+    "Make sure the door or lid is fully closed and try a full unplug-and-reset before assuming a part has failed; both are common fixes for a washer that won't start. In our repairs, when parts were needed, the control board or user interface was replaced most often, with the drain pump and the door lock or latch next.",
   n: 50,
   repaired: 50,
-  pace: 90,
   causes: [
     {
       name: "Control board or user interface",
@@ -404,10 +391,9 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "washer-leaking": {
   tldr:
-    "Check the water hoses and the detergent drawer first; a leak often starts there rather than inside the machine. In our 2025 sample, when parts were needed, the drain pump or its hose came up most, then the water inlet valve, with the detergent dispenser and the door boot behind them.",
+    "Check the water hoses and the detergent drawer first; a leak often starts there rather than inside the machine. In our repairs, when parts were needed, the drain pump or its hose came up most, then the water inlet valve, with the detergent dispenser and the door boot behind them.",
   n: 50,
   repaired: 20,
-  pace: 80,
   causes: [
     {
       name: "Drain pump or hose",
@@ -437,23 +423,22 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     "Plugged drain holes in the rubber door gasket on a front-loader.",
   ],
   checks: [
-    "Look at the floor before you step in. If water is near an outlet or a cord, stay out of it and switch the power off at the breaker. If you'd have to stand in water to reach the breaker, call your electric company instead.",
-    "Check the water inlet hoses at the wall and at the back of the machine for a loose connection or a worn washer.",
+    "Look at the floor before you step in. If water is near an outlet or a cord, stay out of it. If you'd have to stand in water to reach the breaker, call your electric company. If not, switch the power off there.",
+    "Check the water inlet hoses at the wall and at the back of the machine for a loose connection or a worn rubber washer. If a dryer is stacked on top, check only what you can see without moving the pair.",
     "Pull out the detergent drawer and check for buildup or a crack around the housing.",
     "Look at the rubber door boot on front-loaders for a tear or debris caught in the fold.",
     "Run the washer empty and watch where the water first appears; that narrows down which end to check.",
     "Make sure the washer is level and the drain hose isn't overflowing the standpipe.",
   ],
   stop:
-    "If water is near the outlet or the cord, don't step in it: switch the power off at the breaker. If you'd have to stand in water to reach the breaker, call your electric company instead. If the leak is coming from underneath and you can't trace it to a hose or the dispenser, close the two water valves and stop using the washer. A cracked tub seal, drain pump or door boot needs a technician, and running it further risks water damage.",
+    "If water is near the outlet or the cord, stay out of it. If you'd have to stand in water to reach the breaker, call your electric company. If not, switch the power off there. If the leak is coming from underneath and you can't trace it to a hose or the dispenser, close the two water valves and stop using the washer. A cracked tub seal, drain pump or door boot needs a technician, and running it further risks water damage.",
   },
 
   "dryer-wont-start": {
   tldr:
-    "Make sure the door is fully closed and try a full unplug-and-reset before assuming a part has failed. In our 2025 sample, when parts were needed, the control board, timer or user interface was replaced most often, with the door latch or start button and the drive parts next.",
+    "Make sure the door is fully closed and try a full unplug-and-reset before assuming a part has failed. In our repairs, when parts were needed, the control board, timer or user interface was replaced most often, with the door latch or start button and the drive parts next.",
   n: 20,
   repaired: 20,
-  pace: 30,
   causes: [
     {
       name: "Control board, timer, or UI",
@@ -495,7 +480,6 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     "Clean the lint screen and run the dryer empty for a minute to hear whether the noise needs a load to happen. In our records, when parts were needed, the idler, rollers or belt that support the drum were replaced by far the most often, with the rear drum bearing and duct trap next.",
   n: 50,
   repaired: 50,
-  pace: 100,
   causes: [
     {
       name: "Idler, rollers, or belt",
@@ -536,10 +520,9 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
   // ---- Kitchen (written from ticket packs, see DECISIONS.md 2026-09-23) ----
   "fridge-leaking": {
   tldr:
-    "In our 2025 sample, when a leaking refrigerator needed parts, it was most often the ice maker or the water route that feeds it. Defrost parts, the water valve and the control board came next. A clogged drain can also leak, and clearing it may be the whole repair.",
+    "In our repairs, when a leaking refrigerator needed parts, it was most often the ice maker or the water route that feeds it. Defrost parts, the water valve and the control board came next. A clogged drain can also leak, and clearing it may be the whole repair.",
   n: 50,
   repaired: 20,
-  pace: 90,
   causes: [
     {
       name: "Ice maker assembly and its water route",
@@ -568,26 +551,25 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     "A leak that never came back while we were there, with every connection we checked dry.",
   ],
   checks: [
-    "Look at the floor before you step in. If water is near an outlet or a cord, stay out of it and switch the power off at the breaker. If you'd have to stand in water to reach the breaker, call your electric company instead.",
+    "Look at the floor before you step in. If water is near an outlet or a cord, stay out of it. If you'd have to stand in water to reach the breaker, call your electric company. If not, switch the power off there.",
     "If the fridge has ice or water, find the small valve that feeds it, usually under the sink, behind the fridge or in the basement. Closing it is the fastest way to limit the damage.",
     "Open the freezer and look at the floor and the back wall behind the ice maker for ice buildup or standing water.",
     "Check that the fridge is sitting level. A tilt toward the front can make normal condensation pool and run out instead of draining away.",
     "Look under the fridge for water pooling near the front, which can point to a clogged drain rather than the ice maker.",
   ],
   stop:
-    "If water is near an outlet or cord, stay out of it and switch the power off at the breaker, not at the plug. If you'd have to stand in water to reach the breaker, call your electric company instead. If the leak keeps coming back, close the water valve to the fridge and call. A cracked water line behind the fridge or a sealed-system leak both need a technician, and that side of the fridge is never a DIY repair.",
+    "If water is near an outlet or cord, stay out of it. If you'd have to stand in water to reach the breaker, call your electric company. If not, switch the power off there, not at the plug. If the leak keeps coming back, close the water valve to the fridge and call. A cracked water line behind the fridge or a sealed-system leak both need a technician, and that side of the fridge is never a DIY repair.",
   },
 
   "fridge-noisy": {
   tldr:
-    "When a noisy refrigerator needed parts in our 2025 sample, it was most often the ice maker's motor and gears, or a fan. Some clicks, hums and ticks are normal. A rattle that stops when you open the door is usually a fan.",
+    "When a noisy refrigerator needed parts, it was most often the ice maker's motor and gears, or a fan. Some clicks, hums and ticks are normal. A rattle that stops when you open the door is usually a fan.",
   n: 50,
   repaired: 20,
-  pace: 100,
   causes: [
     {
       name: "Ice maker (motor, auger, gears)",
-      share: 0.55,
+      share: 0.54,
       note: "Auger-style ice makers are a common source of knocking or grinding noise, especially when water from the fill tube splashes and refreezes where it shouldn't.",
     },
     {
@@ -621,7 +603,6 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     "Most ice makers that stop producing in our records need a part inside the ice maker itself: the motor, ejector arm or gears that make and drop the cubes. Slow or small ice, though, is often just weak water pressure or an old water filter, not a broken machine.",
   n: 50,
   repaired: 50,
-  pace: 320,
   causes: [
     {
       name: "Ice maker head assembly (motor, mold, ejector arm)",
@@ -662,10 +643,9 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "dishwasher-wont-start": {
   tldr:
-    "Check the breaker and any GFCI outlet first: a tripped one looks just like a dead dishwasher. In our 2025 sample, when a dishwasher that wouldn't start needed parts, it was usually the control board or the button panel.",
+    "Check the breaker and any GFCI outlet first: a tripped one looks just like a dead dishwasher. In our repairs, when a dishwasher that wouldn't start needed parts, it was usually the control board or the button panel.",
   n: 20,
   repaired: 20,
-  pace: 60,
   causes: [
     {
       name: "Control board or user interface",
@@ -700,14 +680,13 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "dishwasher-leaking": {
   tldr:
-    "Check that the dishwasher is sitting level and that the door gasket is free of trapped food before assuming a part failed. When parts were needed in our 2025 sample, the door seal was the most common one, followed closely by the spray arm, dispenser or diverter.",
+    "Check that the dishwasher is sitting level and that the door gasket is free of trapped food before assuming a part failed. When parts were needed, the door seal was the most common one, followed closely by the spray arm, dispenser or diverter.",
   n: 50,
   repaired: 20,
-  pace: 80,
   causes: [
     {
       name: "Door gasket or seal",
-      share: 0.65,
+      share: 0.64,
       note: "A torn, warped or dirty door seal lets water past the door edge during the wash, usually showing up as a puddle at the front.",
     },
     {
@@ -732,7 +711,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     "A problem with how it was installed, not with a part inside it.",
   ],
   checks: [
-    "Look at the floor before you step in. If water is near an outlet or a cord, stay out of it and switch the power off at the breaker. If you'd have to stand in water to reach the breaker, call your electric company instead.",
+    "Look at the floor before you step in. If water is near an outlet or a cord, stay out of it. If you'd have to stand in water to reach the breaker, call your electric company. If not, switch the power off there.",
     "Run a hand along the door gasket for trapped food or debris, and wipe it clean.",
     "Check that the dishwasher is level side to side and front to back.",
     "Look under the sink for a kinked, loose or disconnected water line or drain hose.",
@@ -740,15 +719,14 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     "Check the floor under and around the dishwasher right after a cycle to narrow down where the water is actually coming from.",
   ],
   stop:
-    "If water is near an outlet or cord, stay out of it and switch the power off at the breaker. If you'd have to stand in water to reach the breaker, call your electric company instead. If the leak seems to come from inside the machine rather than around the door, stop running it, close the water valve under the sink, and call. A leaking dishwasher can also damage the cabinet and floor underneath it the longer it runs.",
+    "If water is near an outlet or cord, stay out of it. If you'd have to stand in water to reach the breaker, call your electric company. If not, switch the power off there. If the leak seems to come from inside the machine rather than around the door, stop running it, close the water valve under the sink, and call. A leaking dishwasher can also damage the cabinet and floor underneath it the longer it runs.",
   },
 
   "range-not-heating": {
   tldr:
-    "Start with the basics: on electric ranges, check the breaker (it's a double one), and on gas ranges, confirm the burner cap and head are seated correctly after cleaning. Beyond that, the heating element led in our 2025 sample, followed by the burner switch and the control board.",
+    "Start with the basics: on electric ranges, check the breaker (it's a double one), and on gas ranges, confirm the burner cap and head are seated correctly after cleaning. Beyond that, the heating element leads in our repairs, followed by the burner switch and the control board.",
   n: 50,
   repaired: 50,
-  pace: 140,
   causes: [
     {
       name: "Heating element (surface or bake)",
@@ -794,10 +772,9 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "appliance-error-code": {
   tldr:
-    "A code narrows down what to check, but it rarely names the exact part. In our 2025 sample, a code was cleared most often by a new control board, with the drain pump close behind and the water valve next. Unplugging the appliance can clear the code from the display without fixing what caused it, so a code that comes back after a reset still needs a look.",
+    "A code narrows down what to check, but it rarely names the exact part. In our repairs, a code was cleared most often by a new control board, with the drain pump close behind and the water valve next. Unplugging the appliance can clear the code from the display without fixing what caused it, so a code that comes back after a reset still needs a look.",
   n: 50,
   repaired: 50,
-  pace: 210,
   causes: [
     {
       name: "Control board",
@@ -841,15 +818,15 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "tv-no-power": {
   tldr:
-    "In our records, when a TV that won't turn on needed parts, the power supply board and the main board were about equally likely culprits, with backlight or LED failures showing up less often. Before assuming the worst, plug the TV straight into a wall outlet, not a power strip, and rule out the outlet itself.",
+    "When a TV won't turn on and needs parts, common causes are the main board, the power supply board and the backlight. Before assuming the worst, plug the TV straight into a wall outlet, not a power strip, and rule out the outlet itself.",
   causes: [
-    {
-      name: "Power supply board",
-      note: "This is the board that turns wall power into everything else the TV needs. When it fails, the set can look completely dead or blink a code on the standby light.",
-    },
     {
       name: "Main board",
       note: "Handles the TV's processing and often the connection to the panel and inputs. A bad one can leave the set stuck on a logo or blinking with no picture at all.",
+    },
+    {
+      name: "Power supply board",
+      note: "This is the board that turns wall power into everything else the TV needs. When it fails, the set can look completely dead or blink a code on the standby light.",
     },
     {
       name: "Backlight (LED strips)",
@@ -869,11 +846,11 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "tv-sound-no-picture": {
   tldr:
-    "If you can hear the TV but the screen stays black, check the backlight and picture settings first, since an energy-saving mode or a bumped setting can make it very dark. In our records, when the picture didn't come back on its own, it was usually the backlight or power supply, sometimes the main board or the panel itself.",
+    "If you can hear the TV but the screen stays black, check the backlight and picture settings first, since an energy-saving mode or a bumped setting can make it very dark. If the picture doesn't come back, common causes are the backlight or power supply, the panel itself and the main board.",
   causes: [
     {
       name: "Backlight or LED strips",
-      note: "The most common finding when there's sound but no picture at all. The backlight is a separate circuit from the panel, so it can fail while everything else keeps working.",
+      note: "A common finding when there's sound but no picture at all. The backlight is a separate circuit from the panel, so it can fail while everything else keeps working.",
     },
     {
       name: "Panel",
@@ -897,11 +874,11 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "tv-no-sound": {
   tldr:
-    "Some no-sound calls in our records tested fine: the cable box, its cable or a weak signal was the likelier cause. When a repair was actually needed, it was usually the main board.",
+    "Some no-sound calls in our records tested fine: the cable box, its cable or a weak signal was the likelier cause. When a repair is needed, the main board is a common cause.",
   causes: [
     {
       name: "Main board",
-      note: "Audio circuits typically live on the main board, so when sound fails but picture is fine, this is usually where it traces to.",
+      note: "Audio circuits typically live on the main board, so when sound fails but picture is fine, this is often where it traces to.",
     },
     {
       name: "Power supply or panel",
@@ -923,11 +900,11 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "tv-lines-on-screen": {
   tldr:
-    "Lines or bars across the screen usually point to the display panel in our records, sometimes along with the main board. No setting fixes a failing panel. A new panel can cost more than the TV is worth, so call with the model number and ask before you bring it in.",
+    "Lines or bars across the screen often point to the display panel, sometimes along with the main board. No setting fixes a failing panel. A new panel can cost more than the TV is worth, so call with the model number and ask before you bring it in.",
   causes: [
     {
       name: "Panel",
-      note: "By far the most common finding. Lines, jumping sections, or a shifting picture usually mean the panel or its ribbon connections have failed.",
+      note: "A common finding. Lines, jumping sections, or a shifting picture usually mean the panel or its ribbon connections have failed.",
     },
     {
       name: "Main board",
@@ -947,7 +924,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "tv-half-dark": {
   tldr:
-    "When one side of a screen looks dim, dark, or shows a shadow while the rest looks fine, our records point to failing backlight LED strips most often, with a full panel replacement needed less often. There's no setting that fixes uneven backlight failure.",
+    "When one side of a screen looks dim, dark, or shows a shadow while the rest looks fine, a common cause is failing backlight LED strips, and sometimes the panel itself. There's no setting that fixes uneven backlight failure.",
   causes: [
     {
       name: "Backlight (LED strips)",
@@ -971,7 +948,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "tv-flickering": {
   tldr:
-    "Flickering usually traces to the backlight or power supply in our records, with the panel itself needing replacement in some cases. A power cycle is worth trying first, since it's quick and safe.",
+    "Common causes of flickering are the backlight or power supply, and sometimes the panel itself. A power cycle is worth trying first, since it's quick and safe.",
   causes: [
     {
       name: "Backlight or power supply",
@@ -997,11 +974,11 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "tv-color-distorted": {
   tldr:
-    "In our records, color problems (an overall tint, colors that shift, or a discolored picture) usually traced to failing backlight LED strips, with the display panel the next most common cause. There's no user setting that reliably fixes a hardware color shift.",
+    "Color problems (an overall tint, colors that shift, or a discolored picture) can come from failing backlight LED strips or the display panel. There's no user setting that reliably fixes a hardware color shift.",
   causes: [
     {
       name: "Backlight (LED strips)",
-      note: "The most common finding for an overall color cast or tint across the whole screen.",
+      note: "A common finding for an overall color cast or tint across the whole screen.",
     },
     {
       name: "Panel",
@@ -1027,7 +1004,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "tv-keeps-restarting": {
   tldr:
-    "A TV that keeps shutting itself off usually points to the power supply or main board in our records, though a failing panel was suspected in a few cases too. A power cycle and a check of the outlet are worth trying before assuming the worst.",
+    "Common causes of a TV that keeps shutting itself off are the power supply, the main board and sometimes the panel. A power cycle and a check of the outlet are worth trying before assuming the worst.",
   causes: [
     {
       name: "Power supply or main board",
@@ -1035,7 +1012,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     },
     {
       name: "Panel",
-      note: "Suspected in a few records, usually once the power supply and main board tested fine.",
+      note: "Sometimes suspected, once the power supply and main board tested fine.",
     },
   ],
   notBroken: [],
@@ -1051,7 +1028,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "microwave-no-power": {
   tldr:
-    "Before assuming the worst, check the outlet, breaker, and GFCI (a tripped GFCI is a common cause: reset it once, and stop if it trips again), and make sure the door is closing and latching fully, since the door switches have to confirm that before the unit will run. In our records, when a commercial microwave that wouldn't turn on needed parts, it was usually more than one: a high-voltage part, a blown fuse, a door interlock switch or the control board, often replaced together.",
+    "Before assuming the worst, check the outlet, breaker, and GFCI (a tripped GFCI is a common cause: reset it once, and stop if it trips again), and make sure the door is closing and latching fully, since the door switches have to confirm that before the unit will run. Common causes in a commercial microwave are a high-voltage part, a blown fuse, a door interlock switch or the control board, often replaced together.",
   causes: [
     {
       name: "High-voltage circuit (magnetron, capacitor, diode)",
@@ -1085,7 +1062,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "microwave-not-heating": {
   tldr:
-    "When a commercial microwave runs but won't heat, our records point to the magnetron itself as the single most common part replaced, often along with the high-voltage diode, capacitor, or transformer that feeds it. Worn door interlock switches came up often too, since they have to confirm the door is shut before the unit is allowed to heat.",
+    "When a commercial microwave runs but won't heat, a common cause is the magnetron itself, often along with the high-voltage diode, capacitor, or transformer that feeds it. Worn door interlock switches are another, since they have to confirm the door is shut before the unit is allowed to heat.",
   causes: [
     {
       name: "Magnetron",
@@ -1120,7 +1097,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "microwave-sparking": {
   tldr:
-    "Sparking or arcing inside a microwave means stop using it right away. In our records, it was usually the magnetron or the antenna and waveguide cover arcing against grease and food buildup, sometimes along with a high-voltage part that failed at the same time.",
+    "Sparking or arcing inside a microwave means stop using it right away. Common causes are the magnetron, or the antenna and waveguide cover arcing against grease and food buildup, sometimes along with a high-voltage part that failed at the same time.",
   causes: [
     {
       name: "Magnetron",
@@ -1150,11 +1127,11 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "microwave-keypad-dead": {
   tldr:
-    "When the buttons or touchpad stop responding, our records usually point to the control panel or touchpad, and sometimes to the main control board behind it.",
+    "When the buttons or touchpad stop responding, common causes are the control panel or touchpad, and the main control board behind it.",
   causes: [
     {
       name: "Control panel or touchpad assembly",
-      note: "By far the most common cause. The buttons and the small circuit board behind them wear out with heavy use.",
+      note: "A common cause. The buttons and the small circuit board behind them wear out with heavy use.",
     },
     {
       name: "Main control board",
@@ -1176,7 +1153,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "microwave-uneven-heating": {
   tldr:
-    "Cold spots or a turntable that won't turn usually point to the turntable drive motor or its coupler in our records, not the heating circuit itself. A door interlock switch caused it less often.",
+    "A common cause of cold spots or a turntable that won't turn is the turntable drive motor or its coupler, not the heating circuit itself. A door interlock switch can also cause it.",
   causes: [
     {
       name: "Turntable drive motor or coupler",
@@ -1184,7 +1161,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
     },
     {
       name: "Door interlock switches",
-      note: "Less often, a failing interlock affected both the turntable and the heating.",
+      note: "A failing interlock can affect both the turntable and the heating.",
     },
   ],
   notBroken: [
@@ -1203,7 +1180,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
   // ---- Audio (written from ticket packs, see DECISIONS.md 2026-09-23) ----
   "receiver-no-power": {
     tldr:
-      "Check the speaker wiring before assuming the receiver has failed. A short or a stray strand of bare speaker wire can put a receiver into protect mode, and testing with the speakers disconnected helps tell wiring apart from a real fault. When it is the receiver itself, our records point most often to the power supply or the output stage, and parts for older or discontinued models aren't always available.",
+      "Check the speaker wiring before assuming the receiver has failed. A short or a stray strand of bare speaker wire can put a receiver into protect mode, and testing with the speakers disconnected helps tell wiring apart from a real fault. When it is the receiver itself, common causes are the power supply and the output stage, and parts for older or discontinued models aren't always available.",
     causes: [
       {
         name: "Power supply",
@@ -1211,7 +1188,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
       },
       {
         name: "Output stage transistors or amplifier board",
-        note: "When a unit trips into protect mode and stays there, our records often point to the output transistors or the amplifier board behind them. On older or discontinued models, that board isn't always available from the manufacturer, which can mean the unit isn't repairable.",
+        note: "When a unit trips into protect mode and stays there, common causes are the output transistors or the amplifier board behind them. On older or discontinued models, that board isn't always available from the manufacturer, which can mean the unit isn't repairable.",
       },
       {
         name: "Loose connection or a cold solder joint",
@@ -1231,11 +1208,11 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "receiver-one-channel": {
     tldr:
-      "Before assuming a channel has failed, unplug the receiver and swap the left and right speaker wires at the back. If the same speaker stays silent, it's that speaker or its wire. If the silence moves to the other speaker, it's the receiver or the source. In our records, some of these units played fine on both sides once they were on the bench. When a channel really is out, it's usually a blown fuse, a cracked solder joint, or a worn switch on that channel's circuit.",
+      "Before assuming a channel has failed, unplug the receiver and swap the left and right speaker wires at the back. If the same speaker stays silent, it's that speaker or its wire. If the silence moves to the other speaker, it's the receiver or the source. In our records, some of these units played fine on both sides once they were on the bench. When a channel really is out, common causes are a blown fuse, a cracked solder joint and a worn switch on that channel's circuit.",
     causes: [
       {
         name: "Blown fuse or cracked solder joint",
-        note: "A fuse on one channel's output, sometimes paired with a solder joint cracked by heat and vibration, is one of the more repairable causes we see. Testing catches both.",
+        note: "A fuse on one channel's output, sometimes paired with a solder joint cracked by heat and vibration, is a repairable cause we see. Testing catches both.",
       },
       {
         name: "Speaker selector switch or volume control",
@@ -1265,7 +1242,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "receiver-intermittent-sound": {
     tldr:
-      "Check every cable connection first, speaker wires and input cables both, since a loose connection is one of the most common causes of sound that cuts in and out. In our records, a number of these complaints never reproduced even after we ran the unit for a full day or more on the bench. When we do find something, it's usually a worn switch or control, a cold solder joint, or a failing capacitor on the amplifier board.",
+      "Check every cable connection first, speaker wires and input cables both, since a loose connection is a common cause of sound that cuts in and out. Some of these complaints never reproduced even after we ran the unit for a full day or more on the bench. When we do find something, common causes are a worn switch or control, a cold solder joint, or a failing capacitor on the amplifier board.",
     causes: [
       {
         name: "Worn switches or controls",
@@ -1299,19 +1276,19 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "phono-hum": {
     tldr:
-      "Hum or buzz from a phono setup is very often the ground: check that the turntable's ground wire is attached to the receiver, amp or preamp's ground post, not left loose. In the smaller number of phono repairs in our records, a failing capacitor was the most common part-level cause we found, usually in the preamp stage itself. If the grounding and cables check out, the phono preamp may need to be looked at.",
+      "Hum or buzz from a phono setup is very often the ground: check that the turntable's ground wire is attached to the receiver, amp or preamp's ground post, not left loose. A common part-level cause is a failing capacitor in the preamp stage. If the grounding and cables check out, the phono preamp may need to be looked at.",
     causes: [
       {
         name: "Failing capacitors in the phono preamp",
-        note: "A capacitor going bad in the preamp stage is the clearest part-level cause we've seen for a hum or buzz that shows up specifically in the phono input.",
+        note: "A capacitor going bad in the preamp stage is a common cause of a hum or buzz that shows up only on the phono input.",
       },
       {
         name: "Preamp or input circuit board",
-        note: "In our records, a fault in the input or amplifier board itself has also turned up, though on older or less common models the part isn't always available.",
+        note: "A fault in the input or amplifier board itself also turns up, though on older or less common models the part isn't always available.",
       },
       {
         name: "Impedance or cable mismatch",
-        note: "A mismatch between the turntable's output and the preamp's input has been suspected as a contributor in at least one case, alongside worn or poorly shielded interconnect cables.",
+        note: "A mismatch between the turntable's output and the preamp's input can contribute, as can worn or poorly shielded interconnect cables.",
       },
     ],
     notBroken: [],
@@ -1327,11 +1304,11 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "amp-distortion": {
     tldr:
-      "Distortion that only shows up above a certain volume, or crackling that comes and goes, often traces to a dirty or worn control rather than a bad part; several of these complaints in our records cleared up after cleaning the controls, or never reproduced on an extended test at all. When a part is involved, we most often find capacitors, a worn selector switch, or a cold solder joint.",
+      "Distortion that only shows up above a certain volume, or crackling that comes and goes, often traces to a dirty or worn control rather than a bad part; some of these complaints cleared up after cleaning the controls, or never reproduced on an extended test at all. When a part is involved, common causes are capacitors, a cold solder joint or a worn selector switch.",
     causes: [
       {
         name: "Dirty or worn volume, tone or selector controls",
-        note: "Cleaning the controls resolved more than one distortion complaint outright, with no part needed. A scratchy or noisy control is often the first sign.",
+        note: "Cleaning the controls can resolve a distortion complaint outright, with no part needed. A scratchy or noisy control is often the first sign.",
       },
       {
         name: "Failing capacitors",
@@ -1362,11 +1339,11 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "turntable-speed": {
     tldr:
-      "A turntable that runs fast, slow, or with wavering pitch is usually a belt, motor, or lubrication issue rather than anything wrong with the records or cartridge. In our records this was fixed with a speed adjustment or a cleaning and relubrication of the motor and drive mechanism at least as often as with a new part, though a stretched or worn belt is a common replacement on belt-drive models.",
+      "Common causes of a turntable that runs fast, slow or with wavering pitch are the belt, the motor and old lubrication. A speed adjustment, or cleaning and relubricating the motor and drive mechanism, can fix it without a new part, though a stretched or worn belt is a common replacement on belt-drive models.",
     causes: [
       {
         name: "Worn or stretched drive belt",
-        note: "On belt-drive turntables, a belt that's stretched, glazed or slipping is one of the most common reasons speed drifts or wavers.",
+        note: "On belt-drive turntables, a belt that's stretched, glazed or slipping is a common reason speed drifts or wavers.",
       },
       {
         name: "Dirty or dried motor and mechanism lubrication",
@@ -1390,7 +1367,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "turntable-skipping": {
     tldr:
-      "Skipping or mistracking is most often the stylus or the tracking setup, not the record. In our records, a worn or missing stylus and a tonearm that wasn't cueing or setting down correctly were the most common causes we found, ahead of anything wrong with the motor or platter.",
+      "Skipping or mistracking is often the stylus or the tracking setup, not the record. Common causes we find are a worn or missing stylus and a tonearm that isn't cueing or setting down correctly.",
     causes: [
       {
         name: "Worn, damaged or missing stylus",
@@ -1418,7 +1395,7 @@ export const FIELD_NOTES: Record<string, FieldNote> = {
 
   "turntable-wont-spin": {
     tldr:
-      "A platter that won't turn at all is usually the belt or idler wheel, or dried-out lubrication in the motor and drive mechanism, rather than the motor itself failing outright. In our records, cleaning and relubricating the mechanism, alone or together with a new idler wheel, tire or belt, fixed most of these.",
+      "A platter that won't turn at all is often the belt or idler wheel, or dried-out lubrication in the motor and drive mechanism, rather than the motor itself failing outright. A common fix is cleaning and relubricating the mechanism, alone or together with a new idler wheel, tire or belt.",
     causes: [
       {
         name: "Worn idler wheel or tire",

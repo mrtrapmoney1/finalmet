@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     siteName: BUSINESS.name,
     title: `${BUSINESS.name} | Authorized Repair, Lincoln NE`,
     description:
-      "Appliance, TV, audio & commercial microwave repair in Lincoln, NE. We diagnose to the root cause with original manufacturer parts. BBB A+ accredited. Serving Nebraska since 1947.",
+      "Appliance, TV, audio & commercial microwave repair in Lincoln, NE. We find the cause before we replace a part. BBB A+ accredited. Serving Nebraska since 1947.",
   },
   twitter: {
     card: "summary_large_image",
@@ -147,7 +147,6 @@ export default function RootLayout({
         <script {...jsonLdScript(localBusinessJsonLd())} />
       </head>
       <body>
-        <div id="reading-progress" className="reading-progress" aria-hidden="true" />
         <a href="#main" className="skip-link">
           Skip to content
         </a>

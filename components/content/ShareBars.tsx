@@ -5,9 +5,9 @@ import styles from "./ShareBars.module.css";
 
 export interface ShareRow {
   label: string;
-  /** 0-1. Omitted when the sample is too small to rank honestly: the row then shows order only. */
+  /** 0-1. Without it the row shows its place in the list and no figure. */
   share?: number;
-  /** Precomputed value (mixDisplay rounds a part-to-whole list together). Wins over `share`. */
+  /** Precomputed value (mixDisplay adds an "Everything else" row). Wins over `share`. */
   shown?: ShareDisplay;
   note?: ReactNode;
 }
@@ -18,10 +18,10 @@ export interface ShareRow {
  * in words, a full-width meter under them (so it fits a phone), and an optional
  * note. The meter is decorative (aria-hidden): the text always carries the
  * value. Cause shares need not sum to 100% (one repair can involve several
- * parts), so each bar is measured against the whole sample. Part-to-whole
- * mixes pass `shown` from mixDisplay(), which makes them add up to 100%.
+ * parts), so each bar is measured against all the repairs. Part-to-whole
+ * mixes pass `shown` from mixDisplay(), which adds the remainder row.
  */
-export function ShareBars({ rows, sample, className }: { rows: ShareRow[]; sample: number; className?: string }) {
+export function ShareBars({ rows, sample = 0, className }: { rows: ShareRow[]; sample?: number; className?: string }) {
   return (
     <ol className={`${styles.list} ${className ?? ""}`}>
       {rows.map((row) => {

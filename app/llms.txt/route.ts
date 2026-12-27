@@ -5,7 +5,6 @@ import { TV_BRANDS } from "@/lib/tv-brands";
 import { POSTS } from "@/lib/blog";
 import { MSA, SUPPLIERS } from "@/lib/partners";
 import { SYMPTOMS, symptomsByService } from "@/lib/symptoms";
-import { SAMPLE, SAMPLE_PHRASE, paceDisplay } from "@/lib/shares";
 
 /**
  * /llms.txt — a plain-text orientation file for AI assistants (llmstxt.org).
@@ -81,21 +80,20 @@ rating.
 - Founded: ${BUSINESS.founded} (${BUSINESS.yearsInService} years)
 - Service area: 200+ zip codes across Nebraska and western Iowa. Named cities
   include ${SERVED_CITIES.map((c) => (c.state === "NE" ? c.name : `${c.name} (${c.state})`)).join(", ")}.
-- Parts: original manufacturer (OEM) parts. On older audio gear some originals are no longer made, so a matching belt, capacitor or transistor may be used.
+- Parts: original manufacturer (OEM) parts for appliances and commercial microwaves. For TVs and audio gear, ask what will go in; on older audio gear some originals are no longer made, so a matching belt, capacitor or transistor may be used.
 - Estimates: always a written estimate before any work begins. No work proceeds
   without explicit customer approval.
 
 ## Repair guides (our own repair data)
 
-The /fix/* pages are written from ${SAMPLE_PHRASE.replace("our", "this shop's")} (the shop is on pace
-for ${paceDisplay(SAMPLE.annualPace)} repairs a year). Each gives a short answer, what the fault usually
-turned out to be in our records, safe checks an owner can do, and when to stop
-and get a technician. Shares describe machines people called this shop about,
-mostly warranty work; they are not national failure rates or brand rankings.
+The /fix/* pages are written from this shop's own repair records. Each gives a short answer, common
+causes, safe checks an owner can do, and when to stop and get a technician. They describe machines
+people called this shop about; they are not national failure rates or brand rankings.
 
 - All guides: ${BUSINESS.url}/fix
 ${APPLIANCE_TYPES.map((a) => `- ${a.label} repair (in-home): ${BUSINESS.url}/appliance/${a.slug}-repair`).join("\n")}
 ${TV_BRANDS.map((b) => `- ${b.name} TV repair (shop drop-off, authorized): ${BUSINESS.url}/tv/${b.slug}`).join("\n")}
+- Washer-dryer combo and stacked laundry repair (in-home): ${BUSINESS.url}/appliance/washer-dryer-combo-repair
 - Turntable and record player repair (shop drop-off): ${BUSINESS.url}/audio/turntable-repair
 - Behavior that is often normal, and when it isn't: ${BUSINESS.url}/is-this-normal
 

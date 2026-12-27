@@ -87,7 +87,7 @@ export const DANGER: Record<DangerId, { title: string; body: string }> = {
   },
   water: {
     title: "Stay out of the water.",
-    body: "Switch the power off at the breaker before you touch anything. If you'd have to stand in water to reach the breaker, call your electric company instead. Once the power is off, close the water valve.",
+    body: "If you'd have to stand in water to reach the breaker, call your electric company. If not, switch the power off there before you touch anything. Once the power is off, close the water valve.",
   },
 };
 

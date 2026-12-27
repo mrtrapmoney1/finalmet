@@ -7,7 +7,6 @@ export const metadata: Metadata = {
   description:
     "How Metro TV & Appliances collects, uses, and protects the information you share when you contact us or request service, and the choices you have.",
   alternates: { canonical: `${BUSINESS.url}/privacy-policy` },
-  robots: { index: false, follow: true },
 };
 
 const UPDATED = "December 24, 2026";

@@ -14,6 +14,8 @@
 //    PARTNER_PROVIDERS, describe the claim route without the company's name.
 //  - Every claim step traces to `sources`, read on `checked`. No dollar figures.
 
+import type { WarrantyContact } from "@/lib/brands";
+
 export const RETAILER_DISCLAIMER =
   "Metro TV & Appliances is an independent repair shop. We aren't affiliated with or endorsed by any retailer named here. Store names are used only to describe where an appliance was bought.";
 
@@ -21,18 +23,16 @@ export const RETAILER_DISCLAIMER =
 export const PARTNER_PROVIDERS = ["Allstate", "SquareTrade", "Asurion"] as const;
 
 /**
- * How often a store shows up as "where it was bought" on our own tickets
- * (the ticket export described in lib/field-notes.ts SOURCE). Aggregate counts
- * only. Only stores with 20+ tickets get a record (content-rules checks every
- * published number). Most tickets leave the field blank, so a missing record
- * means "not enough data", never "we don't see this store".
+ * What appliance mix our own tickets show for a store named as "where it was
+ * bought" (the export described in lib/field-notes.ts SOURCE). Shares only, and
+ * only stores with 20+ tickets get a record (content-rules checks it).
  */
 export interface RetailerRecord {
-  /** Size band (lib/shares.ts) of 2025 tickets naming this store. Internal. */
+  /** Size band (lib/shares.ts) of tickets naming this store. Internal. */
   tickets: number;
   /** Share (0-1) of those tickets per appliance, only rows with 20+ tickets. */
   byAppliance: { label: string; share: number }[];
-  /** One hand-written line on what the count shows. No quality claims. */
+  /** One hand-written line on what the records show. No quality claims. */
   line: string;
 }
 
@@ -46,6 +46,8 @@ export interface Retailer {
   partner: boolean;
   /** One plain sentence: how a claim on this store's plan starts. */
   summary: string;
+  /** Search description, where the summary is too long for one. */
+  description?: string;
   /** Lead-in to the claim steps, specific to this store. */
   claimLede: string;
   steps: string[];
@@ -53,7 +55,7 @@ export interface Retailer {
   /** Short, retailer-specific context. */
   note?: string;
   record?: RetailerRecord;
-  sources: string[];
+  sources: WarrantyContact[];
   checked: string;
 }
 
@@ -80,8 +82,8 @@ export const RETAILERS: Retailer[] = [
       { label: "833-763-0688", href: "tel:+18337630688" },
     ],
     sources: [
-      "https://www.squaretrade.com/thd/",
-      "https://www.homedepot.com/hdus/en_US/DTCCOMNEW/fetch/Global_Assets/PDFs/HDPP-MA-ENGLISH-BROCHURE-FINAL-071723.pdf",
+      { label: "SquareTrade's Home Depot page", href: "https://www.squaretrade.com/thd/" },
+      { label: "Home Depot plan brochure (PDF)", href: "https://www.homedepot.com/hdus/en_US/DTCCOMNEW/fetch/Global_Assets/PDFs/HDPP-MA-ENGLISH-BROCHURE-FINAL-071723.pdf" },
     ],
     checked: CHECKED,
   },
@@ -107,9 +109,9 @@ export const RETAILERS: Retailer[] = [
       { label: "Costco protection plan help", href: "https://productsupport.costco.com/customer/article/allstateprotectionplanfaqs" },
     ],
     sources: [
-      "https://productsupport.costco.com/customer/article/allstateprotectionplanfaqs",
-      "https://customerservice.costco.com/app/answers/answer_view/a_id/1213",
-      "https://www.frigidaire.com/en/costco-warranty-policy",
+      { label: "Costco protection plan questions", href: "https://productsupport.costco.com/customer/article/allstateprotectionplanfaqs" },
+      { label: "Costco's major appliance policy", href: "https://customerservice.costco.com/app/answers/answer_view/a_id/1213" },
+      { label: "Frigidaire warranty at Costco", href: "https://www.frigidaire.com/en/costco-warranty-policy" },
     ],
     checked: CHECKED,
   },
@@ -120,6 +122,8 @@ export const RETAILERS: Retailer[] = [
     partner: true,
     summary:
       "Allstate's own NFM page says the store's protection plans are administered and serviced by SquareTrade, an Allstate company, one of the warranty providers we repair for.",
+    description:
+      "Appliance from Nebraska Furniture Mart broke? Its protection plans are serviced by SquareTrade, an Allstate company we repair for. How the claim works.",
     claimLede:
       "NFM major-appliance plans carry a few extras beyond the repair itself, so read yours before you file.",
     steps: [
@@ -132,9 +136,11 @@ export const RETAILERS: Retailer[] = [
     record: {
       tickets: 20,
       byAppliance: [],
-      line: "Nebraska Furniture Mart purchases come up on our tickets regularly, refrigerators and washers most often. It records where an appliance was bought, not how well anything holds up.",
+      line: "We repair appliances bought at Nebraska Furniture Mart, including refrigerators and washers. That shows where an appliance was bought, not how well it holds up.",
     },
-    sources: ["https://www.squaretrade.com/nfm"],
+    sources: [
+      { label: "SquareTrade's NFM page", href: "https://www.squaretrade.com/nfm" },
+    ],
     checked: CHECKED,
   },
   {
@@ -153,7 +159,9 @@ export const RETAILERS: Retailer[] = [
       "For in-home service, Allstate wants you at the appliance for troubleshooting during the claim, so file from home.",
     ],
     contacts: [{ label: "Menards plan claims (Allstate)", href: "https://www.squaretrade.com/menards/" }],
-    sources: ["https://www.squaretrade.com/menards/"],
+    sources: [
+      { label: "SquareTrade's Menards page", href: "https://www.squaretrade.com/menards/" },
+    ],
     checked: CHECKED,
   },
   {
@@ -177,9 +185,12 @@ export const RETAILERS: Retailer[] = [
         { label: "Refrigerators", share: 0.35 },
         { label: "Washers", share: 0.31 },
       ],
-      line: "In our 2025 sample, Lowe's was the store our tickets named most often, and refrigerators and washers lead its list.",
+      line: "Lowe's purchases come up often in our repairs, and refrigerators and washers lead the list.",
     },
-    sources: ["https://www.lowes.com/l/help/lowes-protection-plan", "https://www.lowes.com/pdf/Lowes_Protection_Plan_Details_Major_Appliances.pdf"],
+    sources: [
+      { label: "Lowe's protection plans", href: "https://www.lowes.com/l/help/lowes-protection-plan" },
+      { label: "Lowe's major appliance plan (PDF)", href: "https://www.lowes.com/pdf/Lowes_Protection_Plan_Details_Major_Appliances.pdf" },
+    ],
     checked: CHECKED,
   },
   {
@@ -197,7 +208,10 @@ export const RETAILERS: Retailer[] = [
       "No plan, or a claim that was turned down? Call us directly. TVs come to our Lincoln shop; appliances are fixed in your home.",
     ],
     contacts: [{ label: "Geek Squad Protection help", href: "https://www.bestbuy.com/GSPFAQ" }],
-    sources: ["https://www.bestbuy.com/GSPFAQ", "https://storage.bestbuy.com/geeksquad/terms/gs_protection_plan/gsp_current_english.pdf"],
+    sources: [
+      { label: "Best Buy plan questions", href: "https://www.bestbuy.com/GSPFAQ" },
+      { label: "Best Buy plan terms (PDF)", href: "https://storage.bestbuy.com/geeksquad/terms/gs_protection_plan/gsp_current_english.pdf" },
+    ],
     checked: CHECKED,
   },
   {
@@ -220,8 +234,8 @@ export const RETAILERS: Retailer[] = [
       { label: "844-868-5817", href: "tel:+18448685817" },
     ],
     sources: [
-      "https://www.fergusonhome.com/true-blue",
-      "https://www.fergusonhome.com/showroom/branch/omaha-ne-showroom-2715",
+      { label: "Ferguson Home plan page", href: "https://www.fergusonhome.com/true-blue" },
+      { label: "Ferguson Omaha showroom", href: "https://www.fergusonhome.com/showroom/branch/omaha-ne-showroom-2715" },
     ],
     checked: CHECKED,
   },

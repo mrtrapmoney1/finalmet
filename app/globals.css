@@ -91,6 +91,14 @@ p {
   padding-block: clamp(var(--sp-16), 9vw, var(--sp-32));
 }
 
+/* A page's title block, on the .container itself: the words stay at a readable
+   width but start at the page's left edge, under the logo and in line with the
+   sections below. (A narrow .container centers itself, which pushed them right.)
+   :where() keeps this weaker than any width a component sets. */
+:where(.head-measure) > * {
+  max-width: var(--head-measure);
+}
+
 /* Display headline helper — bold, uppercase (Prometheus signature).
    Size is set by the consuming component so there's no cascade ambiguity. */
 .display {
@@ -212,20 +220,6 @@ html:not(.js) .js-only {
 
 .skip-link:focus {
   top: var(--sp-4);
-}
-
-/* Reading-progress bar (top of viewport) */
-.reading-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3px;
-  width: 100%;
-  transform: scaleX(var(--progress, 0));
-  transform-origin: left;
-  background: var(--gradient-accent);
-  z-index: var(--z-toast);
-  transition: transform var(--dur-fast) linear;
 }
 
 /* Visually hidden but available to screen readers */

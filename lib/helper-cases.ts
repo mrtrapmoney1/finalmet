@@ -44,6 +44,8 @@ export const HELPER_CASES: readonly (readonly [said: string, want: string | null
   ["ice maker won't stop", "fridge-ice-overflow"],
   ["washer won't fill", "washer-wont-fill"],
   ["washer door locked", "washer-locked"],
+  ["washer dryer combo not drying", "combo-not-drying"],
+  ["combo not drying", "combo-not-drying"],
   ["dryer takes forever", "dryer-damp"],
   ["dryer drum not turning", "dryer-drum"],
   ["dishwasher not drying", "dishwasher-not-drying"],

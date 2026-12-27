@@ -20,6 +20,8 @@ import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { CTA } from "@/components/sections/CTA";
+import { ProductRecords } from "@/components/content/ProductRecords";
+import { PRODUCTS, productRecords } from "@/lib/product-records";
 import { WarrantySteps } from "@/components/content/WarrantySteps";
 import { tvBrandBySlug } from "@/lib/tv-brands";
 import styles from "@/components/content/GuidePage.module.css";
@@ -38,10 +40,9 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const brand = brandBySlug((await params).brand);
   if (!brand) return {};
-  const kinds = joinList(brand.appliances.map((a) => applianceBySlug(a)!.plural));
   return pageMeta({
     title: `${withAppliance(brand.name)} repair in Lincoln & Omaha`,
-    description: `Authorized in-home ${brand.name} repair for ${kinds} across 200+ Nebraska and western Iowa zip codes, plus how ${withArticle(brand)} warranty claim works.`,
+    description: `Authorized in-home ${brand.name} repair in Lincoln, Omaha and 200+ zip codes, and how to start ${withArticle(brand)} warranty claim.`,
     path: `/brands/${brand.slug}`,
   });
 }
@@ -115,9 +116,8 @@ export default async function BrandPage({ params }: Params) {
               Which {brand.name} machine<span className="dot">?</span>
             </h2>
             <p className={`${styles.lede} reveal`}>
-              Each page ranks the parts we replace most on that {brand.name} machine, from a sample
-              of our 2025 repairs. The mix follows the warranty work we&apos;re sent, not how often a
-              brand fails.
+              Each page lists the parts we replace on that {brand.name} machine, from our own
+              repair records. They show what we find on machines people call us about, not how often a brand fails.
             </p>
             <ul className={styles.relatedList}>
               {withPages.map((k) => (
@@ -142,7 +142,7 @@ export default async function BrandPage({ params }: Params) {
               What&apos;s your {brand.name} doing<span className="dot">?</span>
             </h2>
             <p className={`${styles.lede} reveal`}>
-              {`${brand.name} ${joinList(withoutPages.map((k) => k.plural))} are a small share of our tickets, too few for ${brand.name}-only findings. These guides draw on every brand we repair.`}
+              {`These guides for ${brand.name} ${joinList(withoutPages.map((k) => k.plural))} cover every brand we repair.`}
             </p>
             {withoutPages.map((k) => (
               <div key={k.slug} className="reveal">
@@ -164,6 +164,8 @@ export default async function BrandPage({ params }: Params) {
           </div>
         </section>
       )}
+
+      <ProductRecords records={productRecords((r) => r.brand === brand.slug && PRODUCTS[r.product].service === "appliance")} />
 
       <WarrantySteps
         id="warranty"

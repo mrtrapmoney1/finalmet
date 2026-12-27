@@ -1,15 +1,15 @@
 import { ImageResponse } from "next/og";
 import { BOLT_IN_TILE_PATH, MARK_BOX } from "@/lib/brand-mark";
 
-// iOS home-screen icon (180x180). The awning's white
-// bolt on brand red. iOS rounds the corners itself, so the square is full-bleed.
+// iOS home-screen icon (180x180). The awning's bolt in brand red on
+// white. iOS rounds the corners itself, so the square is full-bleed.
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
 const MARK =
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${MARK_BOX} ${MARK_BOX}">` +
-  `<rect width="${MARK_BOX}" height="${MARK_BOX}" fill="#de1f27"/>` +
-  `<path d="${BOLT_IN_TILE_PATH}" fill="#fff"/></svg>`;
+  `<rect width="${MARK_BOX}" height="${MARK_BOX}" fill="#fff"/>` +
+  `<path d="${BOLT_IN_TILE_PATH}" fill="#de1f27"/></svg>`;
 
 export default function AppleIcon() {
   return new ImageResponse(

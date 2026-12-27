@@ -40,7 +40,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--gradient-accent);
+  background: var(--color-accent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--dur-base) var(--ease-out-expo);
@@ -73,11 +73,11 @@
 
 /* Accent — the primary red CTA */
 .accent {
-  background: var(--gradient-accent);
+  background: var(--color-accent);
   color: var(--color-on-accent);
 }
 .accent::before {
-  background: linear-gradient(135deg, var(--c-red-300) 0%, var(--c-red-500) 100%);
+  background: var(--color-accent-hover);
 }
 .accent:hover {
   box-shadow: var(--glow-red);

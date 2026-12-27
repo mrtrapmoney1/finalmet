@@ -13,7 +13,7 @@ import {
   withArticle,
 } from "@/lib/brands";
 import { brandApplianceRecord } from "@/lib/brand-records";
-import { SAMPLE, MIN_SAMPLE, paceDisplay } from "@/lib/shares";
+import { SOURCE_PHRASE, MIN_SAMPLE } from "@/lib/shares";
 import { ShareBars } from "@/components/content/ShareBars";
 import { SYMPTOMS } from "@/lib/symptoms";
 import { photoForBrand } from "@/lib/photos";
@@ -114,8 +114,8 @@ export default async function BrandAppliancePage({ params }: Params) {
           </div>
           <dl className={styles.meta}>
             <div className={styles.metaItem}>
-              <dt className={styles.metaLabel}>Calls a year</dt>
-              <dd className={styles.metaValue}>{paceDisplay(record.pace, true)}</dd>
+              <dt className={styles.metaLabel}>How it works</dt>
+              <dd className={styles.metaValue}>We come to you</dd>
             </div>
             <div className={styles.metaItem}>
               <dt className={styles.metaLabel}>Parts</dt>
@@ -140,13 +140,9 @@ export default async function BrandAppliancePage({ params }: Params) {
             rows={record.parts.map((part) => ({ label: part.name, share: showShares ? part.share : undefined }))}
           />
           <p className={styles.method}>
-            From a sample of our {SAMPLE.year} {brand.name} {kind} repairs, counting the ones with a
-            part we could identify.{" "}
             {showShares
-              ? `Shares are rounded, and one ${brand.name} ${kind} repair can need more than one part, so they add up to more than 100%. Calls a year is projected from May to December ${SAMPLE.year}.`
-              : `That sample is too small for shares, so the ${brand.name} ${kind} list shows order only.`}{" "}
-            It shows what we fix on the {brand.name} {plural} people call us about, not how often
-            {" "}{brand.name} {plural}{" "}fail; our brand mix follows the warranty work we&apos;re sent.
+              ? `From ${SOURCE_PHRASE} of ${brand.name} ${kind} work. Percentages are rounded, and one repair can need more than one part, so they can add up to more than 100%. They show what we find on ${brand.name} ${plural} people call us about, not how often ${brand.name} ${plural} fail.`
+              : `From ${SOURCE_PHRASE} of ${brand.name} ${kind} work. The list shows what we find on machines people call us about, not how often ${brand.name} ${plural} fail.`}
           </p>
         </div>
       </section>

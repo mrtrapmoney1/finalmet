@@ -13,7 +13,7 @@ import styles from "@/components/content/GuidePage.module.css";
 export const metadata = pageMeta({
   title: "Bought it at a big store? Who handles the repair",
   description:
-    "Home Depot, Costco, Nebraska Furniture Mart, Menards, Lowe's, Best Buy or Ferguson Home: who to call when an appliance breaks, manufacturer warranty first, then the store's protection plan.",
+    "Appliance from Home Depot, Costco, Lowe's, Menards or another store broke? Call the manufacturer's warranty first, then the store's protection plan.",
   path: "/bought-at",
 });
 

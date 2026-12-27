@@ -191,7 +191,7 @@
   min-height: var(--tap-min);
   padding: 0 var(--sp-6);
   border-radius: var(--control-radius);
-  background: var(--gradient-accent);
+  background: var(--color-accent);
   color: var(--color-on-accent);
   font-size: var(--fs-base);
   font-weight: var(--fw-bold);

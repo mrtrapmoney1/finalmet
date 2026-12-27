@@ -7,8 +7,8 @@ import { SERVICE_AREA_PAGES } from "@/lib/service-area";
 import { TV_BRANDS } from "@/lib/tv-brands";
 import { POSTS } from "@/lib/blog";
 
-// Generates /sitemap.xml: indexable canonical pages only. The noindex legal
-// pages (privacy, terms) are left out on purpose.
+// Generates /sitemap.xml: every page on the site. The build fails if a page is missing here
+// or says noindex (tools/google-errors.mjs).
 //
 // No `lastModified`: there is no honest per-page source for it, and build time
 // would claim every page changed on every deploy (same rule as `dateModified`
@@ -31,7 +31,10 @@ const STATIC_PATHS = [
   "/faq",
   "/glossary",
   "/contact",
+  "/privacy-policy",
+  "/terms",
   "/audio/turntable-repair",
+  "/appliance/washer-dryer-combo-repair",
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {

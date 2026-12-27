@@ -11,7 +11,7 @@ import { firstSentence, type HelperData, type HelperProblem } from "@/lib/helper
  * pages, plus the wider list in lib/situations.ts. Server-only: app/helper-data/route.ts serves it once, at
  * build time, and the browser fetches it when someone opens the helper.
  *
- * Only copy goes out. Sample sizes, paces and shares (`n`, `repaired`, `pace`,
+ * Only copy goes out. Size bands and shares (`n`, `repaired`,
  * `share`) are internal and never leave lib/field-notes.ts.
  */
 

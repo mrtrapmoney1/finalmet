@@ -42,7 +42,7 @@ export function HeaderBar({ menu }: HeaderBarProps) {
       <div className={`container ${styles.bar}`}>
         <Link href="/" className={styles.brand}>
           <span className={styles.brandMark} aria-hidden="true">
-            <BrandMark size={28} />
+            <BrandMark size={36} />
           </span>
           <span className={styles.brandText}>
             Metro TV <span className={styles.brandAmp}>&amp;</span> Appliances
@@ -86,7 +86,7 @@ export function HeaderBar({ menu }: HeaderBarProps) {
 
         {/* Phones: one tap to call from every page, without opening the menu. */}
         <a href={BUSINESS.phoneHref} className={styles.callNow} aria-label={`Call ${BUSINESS.phone}`}>
-          <Icon name="phone" size={20} />
+          <Icon name="phone" size={26} />
         </a>
 
         <button

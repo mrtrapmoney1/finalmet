@@ -10,9 +10,16 @@ import { serviceJsonLd, breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
 import { FromTheBlog } from "@/components/content/FromTheBlog";
 import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import type { ImageName } from "@/lib/images";
-import { cssVars } from "@/lib/css-vars";
-import { APPLIANCE_TYPES } from "@/lib/brands";
+import { APPLIANCE_TYPES, BRANDS } from "@/lib/brands";
+import { SYMPTOMS, symptomsByService } from "@/lib/symptoms";
+import { guideHeading } from "@/lib/guide-text";
+import { termLinker } from "@/lib/autolink";
+import { LinkedText } from "@/components/content/LinkedText";
+import { Pictogram } from "@/components/ui/Pictogram";
 import { TV_BRANDS } from "@/lib/tv-brands";
+import { ProductRecords } from "@/components/content/ProductRecords";
+import { PRODUCTS, productRecords } from "@/lib/product-records";
+import guide from "@/components/content/GuidePage.module.css";
 import styles from "./ServiceDetail.module.css";
 
 const PHOTO_BY_SLUG: Record<string, ImageName> = {
@@ -29,6 +36,81 @@ const CTA_PHOTO_BY_SLUG: Record<string, ImageName> = {
   audio: "bookshelf-speakers",
 };
 
+/** Page headings: the service and the place, the way people search for it. */
+const HEADING: Record<string, string> = {
+  appliance: "Appliance repair in Lincoln & Omaha",
+  tv: "TV repair in Lincoln",
+  commercial: "Commercial microwave repair in Lincoln",
+  audio: "Audio equipment repair in Lincoln",
+};
+
+/** TV and audio: not every part is an original, so the page says to ask (FAQ #do-you-use-original-manufacturer-parts). */
+const PARTS_LINE: Record<string, string> = {
+  tv: "Ask what parts will go in before you approve the estimate.",
+  audio: "Ask what will go in. On older gear some originals are no longer made, so a matching part may be used.",
+};
+
+/** Guides listed under each appliance. The appliance's own page lists them all. */
+const GUIDES_PER_APPLIANCE = 4;
+
+/** "Fault-code diagnostics" -> "fault-code diagnostics" inside a sentence. "ECM", "T-Con" and "BJT" keep their capitals. */
+const plainCap = (cap: string) => (/^[A-Z][a-z]/.test(cap) ? cap.charAt(0).toLowerCase() + cap.slice(1) : cap);
+
+/** Where a brand name leads: its TV page, its appliance page, or nowhere when it has neither. */
+function brandHref(serviceSlug: string, name: string): string | undefined {
+  if (serviceSlug === "tv") {
+    const tv = TV_BRANDS.find((t) => t.name === name);
+    return tv && `/tv/${tv.slug}`;
+  }
+  if (serviceSlug === "appliance") {
+    const brand = BRANDS.find((b) => b.serviceBrands.includes(name));
+    return brand && `/brands/${brand.slug}`;
+  }
+  return undefined;
+}
+
+/** What breaks, appliance by appliance, each problem linked to its guide. */
+function AppliancesWeFix() {
+  return (
+    <ul className={styles.machines}>
+      {APPLIANCE_TYPES.map((a) => (
+        <li key={a.slug} className={`${styles.machine} reveal`}>
+          <h3 className={styles.machineName}>
+            <Pictogram name={a.slug} className={styles.machineIcon} />
+            <Link href={`/appliance/${a.slug}-repair`} className={styles.machineLink}>
+              {a.slug === "range" ? "Range and oven repair" : `${a.label} repair`}
+            </Link>
+          </h3>
+          <ul className={styles.problems}>
+            {a.symptoms
+              .filter((slug) => slug !== "appliance-error-code")
+              .slice(0, GUIDES_PER_APPLIANCE)
+              .map((slug) => (
+                <li key={slug}>
+                  <Link href={`/fix/${slug}`} className={styles.problem}>
+                    {guideHeading(SYMPTOMS.find((s) => s.slug === slug)!)}
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </li>
+      ))}
+      <li className={`${styles.machine} reveal`}>
+        <h3 className={styles.machineName}>
+          <Pictogram name="washer" className={styles.machineIcon} />
+          <Link href="/appliance/washer-dryer-combo-repair" className={styles.machineLink}>
+            Washer-dryer combo repair
+          </Link>
+        </h3>
+        <p className={styles.machineNote}>
+          All-in-one machines that wash and dry in one drum, and stacked pairs. Don&apos;t move a stacked pair
+          yourself: it can tip.
+        </p>
+      </li>
+    </ul>
+  );
+}
+
 export function ServiceDetail({ slug }: { slug: string }) {
   const service = SERVICES.find((s) => s.slug === slug);
   if (!service) notFound();
@@ -36,6 +118,11 @@ export function ServiceDetail({ slug }: { slug: string }) {
   const inHome = service.delivery === "in-home";
   const isAudio = service.slug === "audio";
   const isTV = service.slug === "tv";
+  const link = termLinker(service.slug);
+  const records = service.slug === "appliance" ? [] : productRecords(
+    // A TV brand with its own page shows its list there.
+    (r) => PRODUCTS[r.product].service === service.slug && !(isTV && TV_BRANDS.some((t) => t.slug === r.brand)),
+  );
 
   // One trail feeds both the visible <Breadcrumbs> and the JSON-LD, so the two
   // can't drift. Closes audit §4h.
@@ -56,7 +143,7 @@ export function ServiceDetail({ slug }: { slug: string }) {
             {deliveryLabel(service)}
           </p>
           <h1 className={`${styles.title} display`}>
-            {service.title}<span className="dot">.</span>
+            {HEADING[service.slug] ?? service.title}<span className="dot">.</span>
           </h1>
           <p className={styles.tagline}>{service.tagline}</p>
           <p className={styles.body}>{service.description}</p>
@@ -64,7 +151,7 @@ export function ServiceDetail({ slug }: { slug: string }) {
             {/* There is no online booking: the button names what it does. */}
             <Button href={BUSINESS.phoneHref} variant="accent" size="lg">
               <Icon name="phone" size={20} />
-              {inHome ? "Call to schedule" : `Call ${BUSINESS.phone}`}
+              Call {BUSINESS.phone}
             </Button>
             {inHome ? (
               <Button href={`mailto:${BUSINESS.email}`} variant="outline" size="lg">
@@ -90,14 +177,12 @@ export function ServiceDetail({ slug }: { slug: string }) {
               <dt className={styles.metaLabel}>Diagnostic</dt>
               <dd className={styles.metaValue}>Usually free if covered</dd>
             </div>
-            <div className={styles.metaItem}>
-              <dt className={styles.metaLabel}>
-                {isAudio ? "Turnaround" : "Parts"}
-              </dt>
-              <dd className={styles.metaValue}>
-                {isAudio ? "1–3 months" : "Original (OEM)"}
-              </dd>
-            </div>
+            {!isTV && (
+              <div className={styles.metaItem}>
+                <dt className={styles.metaLabel}>{isAudio ? "Turnaround" : "Parts"}</dt>
+                <dd className={styles.metaValue}>{isAudio ? "1–3 months" : "Original (OEM)"}</dd>
+              </div>
+            )}
             {isTV && (
               <div className={styles.metaItem}>
                 <dt className={styles.metaLabel}>Serves</dt>
@@ -120,32 +205,57 @@ export function ServiceDetail({ slug }: { slug: string }) {
       <section className={`section ${styles.specs}`}>
         <div className="container">
           <div className={`${styles.specsHead} reveal`}>
-            <p className="eyebrow">Under the hood</p>
             <h2 className={`${styles.h2} display`}>
-              What we actually repair<span className="dot">.</span>
+              What we fix<span className="dot">.</span>
             </h2>
             <p className={styles.lede}>
-              We diagnose to the root cause first, down to the board, instead of swapping parts and hoping. A sample of the work this
-              bench handles:
+              Pick what yours is doing. Each guide has common causes, what you can safely check, and when to stop and
+              call.
             </p>
           </div>
 
-          <ul className={styles.specGrid}>
+          {service.slug === "appliance" ? (
+            <AppliancesWeFix />
+          ) : (
+            <ul className={guide.relatedList}>
+              {symptomsByService(service.slug).map((s) => (
+                <li key={s.slug} className={`${guide.relatedItem} reveal`}>
+                  <Link href={`/fix/${s.slug}`} className={guide.relatedLink}>
+                    {guideHeading(s)}
+                    <span className={guide.relatedArrow} aria-hidden="true">
+                      <Icon name="arrow" size={18} />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {service.slug === "appliance" && (
+            <p className={styles.codeLine}>
+              Any machine showing a code?{" "}
+              <Link href="/fix/appliance-error-code" className={styles.cardLink}>
+                What an error code usually means
+              </Link>
+              .
+            </p>
+          )}
+
+          <p className={guide.method}>
+            We find the cause before we order parts. That work includes{" "}
             {service.capabilities.map((cap, i) => (
-              <li
-                key={cap}
-                className={`${styles.spec} reveal`}
-                style={cssVars({ "--reveal-delay": `${i * 60}ms` })}
-              >
-                <span className={styles.specIndex} aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className={styles.specLabel}>{cap}</span>
-              </li>
+              <span key={cap}>
+                {i > 0 && (i === service.capabilities.length - 1 ? " and " : ", ")}
+                <LinkedText>{link(plainCap(cap))}</LinkedText>
+              </span>
             ))}
-          </ul>
+            .
+          </p>
+          {isTV && <ProductRecords records={records} compact />}
         </div>
       </section>
+
+      {!isTV && <ProductRecords records={records} />}
 
       <section className={`section ${styles.detail}`}>
         <div className={`container ${styles.grid}`}>
@@ -174,7 +284,7 @@ export function ServiceDetail({ slug }: { slug: string }) {
               </li>
               <li className={styles.point}>
                 <Icon name="check" size={22} />
-                <span>{isAudio ? "Original parts where the maker still supplies them. We tell you when a matching part is used instead." : "Repairs completed with original manufacturer parts."}</span>
+                <span>{PARTS_LINE[service.slug] ?? "Repairs completed with original manufacturer parts."}</span>
               </li>
               {isAudio && (
                 <li className={styles.point}>
@@ -182,22 +292,6 @@ export function ServiceDetail({ slug }: { slug: string }) {
                   <span>
                     Audio is our deepest specialty and stays in high demand,
                     so turnaround typically runs 1–3 months.
-                  </span>
-                </li>
-              )}
-              {service.slug === "appliance" && (
-                <li className={styles.point}>
-                  <Icon name="arrow" size={22} />
-                  <span>
-                    By appliance:{" "}
-                    {APPLIANCE_TYPES.map((a, i) => (
-                      <span key={a.slug}>
-                        {i > 0 && ", "}
-                        <Link href={`/appliance/${a.slug}-repair`} className={styles.cardLink}>
-                          {a.label.toLowerCase()} repair
-                        </Link>
-                      </span>
-                    ))}
                   </span>
                 </li>
               )}
@@ -237,11 +331,11 @@ export function ServiceDetail({ slug }: { slug: string }) {
             <p className={styles.cardLabel}>Authorized brands</p>
             <ul className={styles.brandList}>
               {service.brands.map((b) => {
-                const tvPage = isTV ? TV_BRANDS.find((t) => t.name === b) : undefined;
+                const href = brandHref(service.slug, b);
                 return (
                   <li key={b} className={styles.brand}>
-                    {tvPage ? (
-                      <Link href={`/tv/${tvPage.slug}`} className={styles.cardLink}>
+                    {href ? (
+                      <Link href={href} className={styles.cardLink}>
                         {b}
                       </Link>
                     ) : (
@@ -278,7 +372,7 @@ export function ServiceDetail({ slug }: { slug: string }) {
                 <li className={styles.point}>
                   <Icon name="clock" size={22} />
                   <span>
-                    A diagnosis and a written estimate first, so you can compare the repair with a new screen before you spend anything on it.
+                    A diagnosis and a written estimate first, so you can compare the repair with a new screen before you approve it. The diagnostic fee goes toward the repair if you go ahead, and normally still applies if you don&apos;t.
                   </span>
                 </li>
                 <li className={styles.point}>
@@ -316,8 +410,8 @@ export function ServiceDetail({ slug }: { slug: string }) {
               We fix more than this<span className="dot">.</span>
             </h2>
             <p className={styles.lede}>
-              One bench, four specialties. If something else around the house, or
-              in the kitchen, has stopped working, it probably lands here too.
+              One shop, four specialties. If something else at home or in a business kitchen has stopped working, ask
+              us about that too.
             </p>
           </div>
 

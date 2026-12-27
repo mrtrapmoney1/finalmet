@@ -12,7 +12,7 @@ import styles from "@/components/content/GuidePage.module.css";
 export const metadata = pageMeta({
   title: "Appliance brands we're authorized for",
   description:
-    "Authorized in-home repair for Samsung, LG, GE Appliances, Frigidaire, Electrolux, Speed Queen, Haier, Midea, Fisher & Paykel and Kenmore, plus how each brand's warranty claim works.",
+    "Authorized in-home repair for Samsung, LG, GE Appliances, Speed Queen, Frigidaire, Electrolux and more, and how each brand's warranty claim works.",
   path: "/brands",
 });
 
@@ -34,9 +34,9 @@ export default function BrandsPage() {
             Brands we&apos;re authorized for<span className="dot">.</span>
           </h1>
           <p className={styles.body}>
-            Warranty repair on these brands goes through the manufacturer, and we&apos;re
-            one of their authorized servicers here. Pick yours to see how its claim
-            works and what we see most.
+            Warranty repair on most of these brands starts with the manufacturer.
+            We&apos;re an authorized servicer for all of them. Pick yours to see how its claim
+            works.
           </p>
           <div className={styles.actions}>
             <Button href={BUSINESS.phoneHref} variant="accent" size="lg">

@@ -156,7 +156,7 @@ export function localServiceJsonLd(
     name: string;
     state: "NE" | "IA";
     cities: string[];
-    record: { towns: string[] };
+    towns: string[];
   },
   /** Authorized appliance brands, named on the page so the markup matches it. */
   brands: string[],
@@ -169,7 +169,7 @@ export function localServiceJsonLd(
     serviceType: "Appliance Repair",
     provider: businessRef(),
     serviceOutput: "In-home repair",
-    areaServed: [...new Set([...area.cities, ...area.record.towns])].map((c) => ({
+    areaServed: [...new Set([...area.cities, ...area.towns])].map((c) => ({
       "@type": "City",
       name: c,
       containedInPlace: { "@type": "State", name: stateName },
@@ -217,8 +217,8 @@ export function faqJsonLd(items: { q: string; a: string }[]) {
  */
 export function articleJsonLd(
   post: Pick<BlogPost, "slug" | "title" | "dek" | "photo">,
-  /** The true publish date (`FIRST_PUBLISHED`), or null before launch. */
-  published: string | null,
+  /** The true publish date, from `publishedOn()`. */
+  published: string,
 ) {
   const url = `${BUSINESS.url}/blog/${post.slug}`;
   return {
@@ -230,7 +230,7 @@ export function articleJsonLd(
     image: (img(post.photo).shapes ?? [img(post.photo).src]).map((src) => `${BUSINESS.url}${src}`),
     url,
     mainEntityOfPage: url,
-    ...(published && { datePublished: published }),
+    datePublished: published,
     author: businessRef(),
     publisher: businessRef(),
   };

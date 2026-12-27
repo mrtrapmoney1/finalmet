@@ -37,7 +37,7 @@ const PRINCIPLES = [
   {
     icon: "shield" as const,
     title: "Original parts first",
-    body: "We repair with original manufacturer (OEM) parts and the service documentation for your model. For older audio gear, some originals are no longer made, so ask what will go in.",
+    body: "We repair appliances and commercial microwaves with original manufacturer (OEM) parts, and we work from the service documentation for your model. For a TV or audio gear, ask what will go in.",
   },
   {
     icon: "wrench" as const,

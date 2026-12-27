@@ -23,7 +23,7 @@ export function WarrantySteps({
   summary: string;
   steps: string[];
   contacts: { label: string; href: string }[];
-  sources: string[];
+  sources: { label: string; href: string }[];
   checked: string;
 }) {
   const checkedLabel = new Date(`${checked}T12:00:00`).toLocaleDateString("en-US", {
@@ -52,10 +52,11 @@ export function WarrantySteps({
             Taken from the company&apos;s own pages, checked {checkedLabel}. Coverage
             decisions belong to the manufacturer or plan provider, and terms
             change, so check yours before you file.{" "}
+            {sources.length > 1 ? "Sources: " : "Source: "}
             {sources.map((src, i) => (
-              <span key={src}>
-                <a href={src} className={styles.cardLink} rel="noopener noreferrer">
-                  Source{sources.length > 1 ? ` ${i + 1}` : ""}
+              <span key={src.href}>
+                <a href={src.href} className={styles.cardLink} rel="noopener noreferrer">
+                  {src.label}
                 </a>
                 {i < sources.length - 1 ? ", " : "."}
               </span>

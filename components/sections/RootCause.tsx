@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FIELD_NOTES } from "@/lib/field-notes";
 import { symptomBySlug } from "@/lib/symptoms";
-import { SAMPLE_PHRASE } from "@/lib/shares";
+import { SOURCE_PHRASE } from "@/lib/shares";
 import { ShareBars } from "@/components/content/ShareBars";
 import { Icon } from "@/components/ui/Icon";
 import styles from "./RootCause.module.css";
@@ -35,7 +35,7 @@ export function RootCause() {
           <ul className={styles.points}>
             <li>Written estimate before any work</li>
             <li>Diagnostic fee credited toward the repair</li>
-            <li>Original manufacturer (OEM) parts</li>
+            <li>Original manufacturer (OEM) parts for appliances</li>
           </ul>
         </div>
 
@@ -52,8 +52,8 @@ export function RootCause() {
           ))}
           <p className={styles.source}>
             Share of these repairs that involved each part, rounded, from{" "}
-            {SAMPLE_PHRASE}. One repair can need several parts, so the shares
-            don&apos;t add up to 100%.
+            {SOURCE_PHRASE}. One repair can need several parts, so the percentages can add up to
+            more than 100%.
           </p>
         </div>
       </div>

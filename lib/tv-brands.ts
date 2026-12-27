@@ -9,8 +9,6 @@
 //  - TVs are never repaired in the home by us. A manufacturer may route its own
 //    warranty service however it likes; say that it decides, never promise
 //    where the repair happens.
-//
-// Not here yet: Sony. Its steps have been read; the page waits on the owner.
 
 import type { WarrantyContact } from "@/lib/brands";
 
@@ -22,12 +20,12 @@ export interface TvBrand {
     summary: string;
     steps: string[];
     contacts: WarrantyContact[];
-    sources: string[];
+    sources: WarrantyContact[];
     checked: string;
   };
 }
 
-const CHECKED = "2026-12-24";
+const CHECKED = "2026-12-26";
 
 export const TV_BRANDS: TvBrand[] = [
   {
@@ -46,7 +44,11 @@ export const TV_BRANDS: TvBrand[] = [
         { label: "Request a Samsung repair", href: "https://www.samsung.com/us/support/service/" },
         { label: "Check Samsung warranty", href: "https://www.samsung.com/us/support/warranty/" },
       ],
-      sources: ["https://www.samsung.com/us/support/service/", "https://www.samsung.com/us/support/warranty/"],
+      sources: [
+        { label: "Samsung service page", href: "https://www.samsung.com/us/support/service/" },
+        { label: "Samsung warranty page", href: "https://www.samsung.com/us/support/warranty/" },
+        { label: "Samsung home electronics terms", href: "https://www.samsung.com/us/support/legal/LGL10000312/" },
+      ],
       checked: CHECKED,
     },
   },
@@ -58,13 +60,43 @@ export const TV_BRANDS: TvBrand[] = [
         "LG takes TV warranty repair requests online: you pick the TV and the symptom, then a date and time.",
       steps: [
         "On LG's repair page, choose Start Warranty Repair, then the TV and what it's doing.",
-        "Have the model number and your receipt ready.",
+        "Have the model number, serial number and receipt ready.",
         "Enter your address, then choose a date and time.",
         "On LG Premium Care? LG gives Premium Care customers their own line to start a repair: 1-855-549-0540.",
       ],
       contacts: [{ label: "Start an LG warranty repair", href: "https://www.lg.com/us/support/repair-service/schedule-repair" }],
-      sources: ["https://www.lg.com/us/support/repair-service/schedule-repair"],
+      sources: [
+        { label: "LG repair requests", href: "https://www.lg.com/us/support/repair-service/schedule-repair" },
+        { label: "LG TV warranty example (PDF)", href: "https://www.lg.com/us/PDF/warranty/he/TV/UR8000AUA_UT7550AUA_UT8000AUA_TV_warranty.pdf" },
+      ],
       checked: CHECKED,
+    },
+  },
+  {
+    slug: "sony",
+    name: "Sony",
+    warranty: {
+      summary:
+        "A Sony BRAVIA warranty repair starts with Sony, by chat, phone or text. What happens next depends on the TV and the problem: a part sent to you, a technician sent to your home, or the set sent to a service center.",
+      steps: [
+        "Talk to Sony before you pay anyone to look at it. Its contact page can offer chat, phone and text, and its TV warranty card lists 1-800-222-7669. Sony won't pay for parts or labor from a shop it hasn't authorized.",
+        "Find the original receipt or a copy of the bill of sale. It should show the dealer, the date, the model, the price and any conditions of sale. A credit card statement doesn't count.",
+        "Read the warranty card that came with the TV. It says how long you're covered. It covers sets bought from Sony or a Sony authorized dealer. Power surges, liquid and accidental damage are among the things it doesn't cover.",
+        "Look for the original box. If the set has to go to a service center, getting it there is up to you, in that box or in packaging just as protective.",
+        "Before any repair, at home or away, back up what you can from the TV and make sure you know your app logins. Sony warns that media, data and software will likely be lost or reformatted during service.",
+        "File the repair paperwork. Sony covers the work for 90 days, or to the end of your warranty if that comes later.",
+      ],
+      contacts: [
+        { label: "Contact Sony support", href: "https://us.esupport.sony.com/support/s/support-contact" },
+        { label: "Sony repair questions", href: "https://www.sony.com/electronics/support/articles/S1F1356" },
+      ],
+      sources: [
+        { label: "Sony repair questions", href: "https://www.sony.com/electronics/support/articles/S1F1356" },
+        { label: "Sony limited warranty (PDF)", href: "https://www.sony.com/electronics/support/res/manuals/BL25/a2b126e88fae6581e2252f85d96fc80d/BL251001M.pdf" },
+        { label: "Sony warranty update notice", href: "https://www.sony.com/electronics/support/televisions-projectors/articles/00230321" },
+        { label: "Sony contact page", href: "https://us.esupport.sony.com/support/s/support-contact" },
+      ],
+      checked: "2026-12-26",
     },
   },
   {
@@ -76,11 +108,13 @@ export const TV_BRANDS: TvBrand[] = [
       steps: [
         "Contact Vizio Customer Support: support.vizio.com, then Contact Us, or call (855) 209-4106.",
         "Get pre-authorization before sending the TV anywhere. Vizio may ask for the purchase receipt.",
+        "Before any service, write down your apps and settings. Vizio warns that all ship-in service, and some in-home service, deletes user data and downloaded apps.",
         "Vizio says displays 30 inches and larger are usually serviced in the home, and other products go to a Vizio service center. You pay to ship it there; Vizio pays to send it back.",
-        "Note your apps and settings first: Vizio warns that some service deletes user data and downloaded apps.",
       ],
       contacts: [{ label: "Vizio warranty and returns", href: "https://www.vizio.com/en/terms/warranty-and-returns" }],
-      sources: ["https://www.vizio.com/en/terms/warranty-and-returns"],
+      sources: [
+        { label: "Vizio warranty and returns", href: "https://www.vizio.com/en/terms/warranty-and-returns" },
+      ],
       checked: CHECKED,
     },
   },
@@ -97,7 +131,9 @@ export const TV_BRANDS: TvBrand[] = [
         "TCL chooses the fix: a service center, an exchange, or possibly in-home service for screens of 44 inches and up. You pay to ship a TV to the service center.",
       ],
       contacts: [{ label: "TCL limited warranty", href: "https://us.tcl.com/pages/tcl-north-america-limited-product-warranty" }],
-      sources: ["https://us.tcl.com/pages/tcl-north-america-limited-product-warranty"],
+      sources: [
+        { label: "TCL limited warranty", href: "https://us.tcl.com/pages/tcl-north-america-limited-product-warranty" },
+      ],
       checked: CHECKED,
     },
   },
@@ -116,12 +152,12 @@ export const TV_BRANDS: TvBrand[] = [
       ],
       contacts: [
         { label: "Hisense TV support", href: "https://www.hisense.com/us/en/support/tv" },
-        { label: "Hisense warranty periods", href: "https://www.hisense.com/us/en/support/warranty-information" },
+        { label: "Hisense warranty information", href: "https://www.hisense.com/us/en/support/warranty-information" },
       ],
       sources: [
-        "https://files.hisense-usa.com/download/f2565e0d62cd0586",
-        "https://www.hisense.com/us/en/support/warranty-information",
-        "https://www.hisense.com/us/en/support/tv",
+        { label: "Hisense TV warranty card (PDF)", href: "https://files.hisense-usa.com/download/f2565e0d62cd0586" },
+        { label: "Hisense warranty information", href: "https://www.hisense.com/us/en/support/warranty-information" },
+        { label: "Hisense TV support", href: "https://www.hisense.com/us/en/support/tv" },
       ],
       checked: CHECKED,
     },

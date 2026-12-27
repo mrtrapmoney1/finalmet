@@ -29,7 +29,7 @@ const SITUATIONS = [
     id: "cod",
     icon: "wrench" as const,
     label: "Paying out of pocket",
-    body: "No problem. We repair plenty of equipment without coverage, with original manufacturer parts and a written estimate before any work begins.",
+    body: "No problem. We repair plenty of equipment without coverage, and you get a written estimate before any work begins.",
     href: "/faq#what-does-a-diagnostic-cost",
     action: "See diagnostic pricing",
   },

@@ -5,7 +5,7 @@
 }
 
 .heroInner {
-  max-width: 46rem;
+  composes: head-measure from global;
   padding-block: clamp(var(--sp-8), 8vw, var(--sp-32));
 }
 
@@ -112,6 +112,13 @@
   margin-bottom: var(--sp-4);
 }
 
+/* "REFRIGERATORS." is wider than a 320px phone at the full size. */
+@media (max-width: 22rem) {
+  .h2 {
+    font-size: var(--fs-2xl);
+  }
+}
+
 .lede {
   font-size: var(--fs-lg);
   color: var(--color-text-muted);
@@ -186,6 +193,11 @@
 .cardLink {
   color: var(--color-accent-text);
   font-weight: var(--fw-bold);
+}
+
+/* A phone number never breaks across two lines. */
+.phone {
+  white-space: nowrap;
 }
 
 .cardLink:hover {
@@ -285,6 +297,11 @@
   grid-template-columns: 1fr;
   gap: 0;
   border-top: 1px solid var(--color-border);
+}
+
+/* Words straight above the list keep clear of its top line. */
+.lede + .relatedList {
+  margin-top: var(--sp-6);
 }
 
 .relatedItem {

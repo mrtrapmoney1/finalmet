@@ -10,6 +10,8 @@ import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { CTA } from "@/components/sections/CTA";
+import { ProductRecords } from "@/components/content/ProductRecords";
+import { productRecords } from "@/lib/product-records";
 import { WarrantySteps } from "@/components/content/WarrantySteps";
 import styles from "@/components/content/GuidePage.module.css";
 
@@ -91,6 +93,8 @@ export default async function TvBrandPage({ params }: { params: Promise<{ brand:
           </div>
         </div>
       </section>
+
+      <ProductRecords records={productRecords((r) => r.product === "tv" && r.brand === brand.slug)} />
 
       <WarrantySteps
         id="warranty"

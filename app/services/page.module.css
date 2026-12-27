@@ -5,7 +5,7 @@
 }
 
 .headInner {
-  max-width: 52rem;
+  composes: head-measure from global;
   padding-block: clamp(var(--sp-16), 8vw, var(--sp-32));
 }
 
@@ -59,7 +59,7 @@
   gap: var(--sp-5);
 }
 
-/* 320px phones: "MICROWAVE" at --fs-3xl plus the 56px icon overflowed the
+/* 320px phones: "MICROWAVE" at --fs-3xl plus the icon beside it overflowed the
    viewport by 20px. Stack the icon above the text there. */
 @media (max-width: 359px) {
   .rowMain {
@@ -68,15 +68,8 @@
 }
 
 .icon {
-  display: grid;
-  place-items: center;
   flex-shrink: 0;
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
   color: var(--color-accent-bright);
-  border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
 }
 
 .delivery {
@@ -113,11 +106,22 @@
 /* What the technicians can do. Facts, not controls, so a plain list. */
 .caps {
   display: grid;
-  gap: var(--sp-1);
   margin-bottom: var(--sp-6);
-  padding-left: var(--sp-5);
-  color: var(--color-text-muted);
-  list-style: disc;
+}
+
+.guideLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-underline-offset: 3px;
+}
+
+.guideLink:hover {
+  color: var(--color-accent-text);
+  text-decoration-color: currentColor;
 }
 
 .rowLink {

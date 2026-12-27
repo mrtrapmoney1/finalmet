@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { BUSINESS } from "@/lib/business";
 import { RETAILERS, RETAILER_DISCLAIMER, retailerBySlug } from "@/lib/retailers";
 import { photoForRetailer } from "@/lib/photos";
-import { SAMPLE, mixDisplay } from "@/lib/shares";
+import { SOURCE_PHRASE, mixDisplay } from "@/lib/shares";
 import { ShareBars } from "@/components/content/ShareBars";
 import { pageMeta } from "@/lib/seo";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/schema";
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!r) return {};
   return pageMeta({
     title: `Bought at ${r.name}? Appliance repair, Lincoln NE`,
-    description: `${r.summary} How the claim works, and when Metro TV & Appliances can do the repair in Lincoln, Omaha and 200+ zip codes.`,
+    description: r.description ?? `${r.summary} How the claim works, and when Metro TV & Appliances can do the repair in Lincoln, Omaha and 200+ zip codes.`,
     path: `/bought-at/${r.slug}`,
   });
 }
@@ -96,9 +96,8 @@ export default async function RetailerPage({ params }: Params) {
               />
             )}
             <p className={styles.method}>
-              From a sample of our {SAMPLE.year} repair tickets that name {r.name} as where the item
-              was bought. Most tickets leave that field blank, so this shows the mix, not how many
-              appliances from {r.name} we fix. Appliances with too few tickets to rank aren&apos;t listed.
+              From {SOURCE_PHRASE} that name {r.name} as where the item was bought.
+              {r.record.byAppliance.length > 0 && " It shows the mix of appliances in those repairs, in rounded percentages that may not total 100%."}
             </p>
           </div>
         </section>

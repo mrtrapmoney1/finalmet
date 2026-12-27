@@ -7,5 +7,5 @@ export const MARK_BOX = 64;
 /** The bolt alone, filling the box. */
 export const BOLT_PATH = "M61 5L29 22.75L36.75 23.75L12 42.75L20.25 43.75L3 59L35 41.25L27.25 40.25L52 21.25L43.75 20.25Z";
 
-/** The bolt as it sits inside the red tile. */
-export const BOLT_IN_TILE_PATH = "M55.78 9.86L29.54 24.41L35.89 25.23L15.6 40.81L22.37 41.63L8.22 54.14L34.46 39.59L28.11 38.77L48.4 23.19L41.63 22.37Z";
+/** The bolt as it sits inside the white square of a phone icon. */
+export const BOLT_IN_TILE_PATH = "M52.3 13.1L29.9 25.52L35.33 26.23L18 39.52L23.77 40.23L11.7 50.9L34.1 38.48L28.68 37.77L46 24.48L40.23 23.77Z";

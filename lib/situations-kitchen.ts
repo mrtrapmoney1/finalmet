@@ -63,14 +63,14 @@ const FRIDGE: readonly Situation[] = [
       "Check that the water valve feeding the fridge is fully open.",
       "Check that the filter is the right one, fully seated, and not overdue.",
     ],
-    stop: "If the dispenser won't stop, look for water near a plug or outlet. If there is any, stay out of it and switch the power off at the breaker. Then close the water valve to the fridge and call.",
+    stop: "If the dispenser won't stop, look for water near a plug or outlet. If there is any, stay out of it. If you'd have to stand in water to reach the breaker, call your electric company. If not, switch the power off there, close the water valve to the fridge and call us.",
     look: ["Water valve", "Dispenser switch or door", "A frozen water line"],
   },
   {
     slug: "fridge-ice-overflow", item: "refrigerator", machine: "icewater", label: "Ice maker overfills or won't stop",
     aka: ["ice maker won't stop making ice", "ice everywhere", "ice maker overflowing", "too much ice", "ice maker leaking water into the bin", "ice maker keeps filling"],
-    answer: "If water has reached a plug or an outlet, stay out of it and switch the power off at the breaker first. Then switch the ice maker off and close the water valve that feeds the fridge.",
-    stop: "If you'd have to stand in water to reach the breaker, call your electric company instead.",
+    answer: "If water has reached a plug or an outlet, stay out of it. If you'd have to stand in water to reach the breaker, call your electric company. If not, switch the power off there. Once the power is off, close the water valve that feeds the fridge. If everything near the plug is dry, leave the fridge on, switch the ice maker off and close that valve.",
+    stop: "Leave the water valve closed until the ice maker has been looked at, and don't switch the power back on while anything near the plug is wet.",
     look: ["Water valve", "Shutoff arm or ice sensor", "Ice maker"], off: true,
   },
   {
@@ -195,7 +195,7 @@ const DISHWASHER: readonly Situation[] = [
     aka: ["stops in the middle", "shuts off during the cycle", "won't finish", "keeps stopping", "turns itself off", "dishwasher quits mid cycle", "stuck on one cycle", "keeps running", "won't stop running"],
     answer: "It may be a door that isn't latched, a leak sensor doing its job, or a part that lost power.",
     checks: [
-      "Look at the floor under the front edge. If there's water, stay out of it, switch the dishwasher off at the breaker, close the valve under the sink and call.",
+      "Look at the floor under the front edge. If there's water, stay out of it. If you'd have to stand in water to reach the breaker, call your electric company. If not, switch the dishwasher off there. Once the power is off, close the valve under the sink and call.",
       "Close the door until it clicks, and check that nothing in the rack pushes on it.",
       "Switch it off at the breaker for one minute, then try again.",
     ],
